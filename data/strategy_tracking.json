@@ -1,72 +1,185 @@
 {
   "meta": {
-    "updatedAt": "2026-11-24 06:41:08",
+    "updatedAt": "2026-12-04 13:02:21",
     "version": "strategy-tracking-v4",
-    "activeCount": 9,
-    "endedCount": 939,
+    "activeCount": 12,
+    "endedCount": 946,
     "invalidAtCreationCount": 19,
-    "liveEndedCount": 553,
-    "trackingAsOfDate": "2026-11-23",
+    "liveEndedCount": 555,
+    "trackingAsOfDate": "2026-12-03",
     "maxWaitingTradingDays": 15,
-    "legacyLocksImported": 311,
-    "legacySnapshotStocksImported": 376,
-    "lifecycleHistoriesEvaluated": 946
+    "legacyLocksImported": 319,
+    "legacySnapshotStocksImported": 383,
+    "lifecycleHistoriesEvaluated": 950
   },
   "records": [
     {
-      "trackingId": "台股:1477:2026-11-20",
+      "trackingId": "台股:2367:2026-12-03",
       "market": "台股",
-      "stockCode": "1477",
-      "stockName": "聚陽",
-      "firstSignalDate": "2026-11-20",
-      "strategyDataDate": "2026-11-20",
-      "trackingCreatedDate": "2026-11-20",
+      "stockCode": "2367",
+      "stockName": "燿華",
+      "firstSignalDate": "2026-12-03",
+      "strategyDataDate": "2026-12-03",
+      "trackingCreatedDate": "2026-12-03",
       "trackingOrigin": "LIVE_SIGNAL",
-      "lastUpdateDate": "2026-11-23",
+      "lastUpdateDate": "2026-12-03",
       "endDate": null,
       "endedAt": null,
       "endReason": "",
       "endPriority": null,
-      "maxHighDuringTracking": 226.5,
+      "maxHighDuringTracking": 46.0,
       "targetHitDate": null,
       "stopLossHitDate": null,
       "finalTrackingStatus": null,
-      "currentProfitPct": -2.08,
-      "maxProfitPct": 0.13,
+      "currentProfitPct": -0.07,
+      "maxProfitPct": -0.07,
       "result": "",
-      "trackingStatus": "PULLBACK_CONFIRM",
-      "trackingStatusText": "回踩不破，可持續追蹤",
+      "trackingStatus": "WAIT_CONFIRM",
+      "trackingStatusText": "接近買點，等待收盤確認",
       "originalStrategy": {
-        "originalStage": "回踩頸線不破",
-        "originalSignal": "回踩買點",
-        "originalNeckline": 218.5,
-        "originalWatchPrice": 220.0,
-        "originalBuyZoneLow": 222.87,
-        "originalBuyZoneHigh": 229.56,
-        "originalStopLoss": 211.94,
-        "originalTarget": 248.5,
-        "originalRiskReward": 3.54,
-        "originalSafetyScore": 100,
+        "originalStage": "突破確認",
+        "originalSignal": "突破買點",
+        "originalNeckline": 45.35,
+        "originalWatchPrice": 46.0,
+        "originalBuyZoneLow": 45.35,
+        "originalBuyZoneHigh": 46.71,
+        "originalStopLoss": 44.44,
+        "originalTarget": 52.9,
+        "originalRiskReward": 3.63,
+        "originalSafetyScore": 60,
         "originalMarketRegime": "STOP",
         "originalMarketRegimeImpact": "STOP 停止進場"
       },
       "latestStatus": {
-        "latestClose": 221.5,
-        "latestHigh": 223.0,
-        "latestLow": 216.5,
-        "latestVolume": 1869153,
-        "latestMA5": 223.2,
-        "latestMA10": 221.0,
-        "latestMA20": 214.7,
+        "latestClose": 46.0,
+        "latestHigh": 46.5,
+        "latestLow": 44.0,
+        "latestVolume": 110145809,
+        "latestMA5": 40.84,
+        "latestMA10": 36.3,
+        "latestMA20": 36.49,
         "latestSafetyScore": 60,
-        "latestRiskReward": 3.68,
+        "latestRiskReward": 3.63,
         "latestMarketRegime": "STOP",
-        "latestSignal": "回踩買點",
+        "latestSignal": "突破買點",
         "adjustedSignal": "取消新進場，只保留觀察",
         "holderAction": "只看續抱、停利或停損，不新增部位。",
         "cashAction": "停止新進場，先保留現金。",
         "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
-        "latestDataDate": "2026-11-23"
+        "latestDataDate": "2026-12-03"
+      },
+      "progress": {
+        "brokeNeckline": true,
+        "closeHeldNeckline": true,
+        "inBuyZone": true,
+        "aboveBuyZoneHigh": false,
+        "pullbackHeld": false,
+        "stopBroken": false,
+        "nearTarget": false,
+        "targetHit": false,
+        "patternFailed": false,
+        "expired": false,
+        "everBrokeNeckline": true,
+        "trackingDays": 1
+      },
+      "notes": {
+        "systemNotes": [
+          {
+            "date": "2026-12-03",
+            "text": "產生主升段安全觀察策略卡；風報比達 2 以上；距離頸線在 0%～5%；停損距離小於 5.5%"
+          }
+        ],
+        "manualNote": ""
+      },
+      "trackingDates": [
+        "2026-12-03"
+      ],
+      "statusHistory": [
+        {
+          "date": "2026-12-03",
+          "status": "WAIT_CONFIRM",
+          "close": 46.0,
+          "latestStatus": {
+            "latestClose": 46.0,
+            "latestHigh": 46.5,
+            "latestLow": 44.0,
+            "latestVolume": 110145809,
+            "latestMA5": 40.84,
+            "latestMA10": 36.3,
+            "latestMA20": 36.49,
+            "latestSafetyScore": 60,
+            "latestRiskReward": 3.63,
+            "latestMarketRegime": "STOP",
+            "latestSignal": "突破買點",
+            "adjustedSignal": "取消新進場，只保留觀察",
+            "holderAction": "只看續抱、停利或停損，不新增部位。",
+            "cashAction": "停止新進場，先保留現金。",
+            "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
+            "latestDataDate": "2026-12-03"
+          }
+        }
+      ],
+      "manualRemoved": false,
+      "manualRemovedAt": null,
+      "maxCloseDuringTracking": 46.0,
+      "activeStop": 44.44,
+      "exitPriceBasis": "close",
+      "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
+    },
+    {
+      "trackingId": "台股:2464:2026-12-03",
+      "market": "台股",
+      "stockCode": "2464",
+      "stockName": "盟立",
+      "firstSignalDate": "2026-12-03",
+      "strategyDataDate": "2026-12-03",
+      "trackingCreatedDate": "2026-12-03",
+      "trackingOrigin": "LEGACY_IMPORT",
+      "lastUpdateDate": "2026-12-03",
+      "endDate": null,
+      "endedAt": null,
+      "endReason": "",
+      "endPriority": null,
+      "maxHighDuringTracking": 180.0,
+      "targetHitDate": null,
+      "stopLossHitDate": null,
+      "finalTrackingStatus": null,
+      "currentProfitPct": -0.93,
+      "maxProfitPct": -0.93,
+      "result": "",
+      "trackingStatus": "PULLBACK_CONFIRM",
+      "trackingStatusText": "回踩不破，可持續追蹤",
+      "originalStrategy": {
+        "originalStage": "收盤突破前20日高點",
+        "originalSignal": "三燈通過，只觀察。",
+        "originalNeckline": 179.0,
+        "originalWatchPrice": 180.0,
+        "originalBuyZoneLow": 179.0,
+        "originalBuyZoneHigh": 184.37,
+        "originalStopLoss": 175.42,
+        "originalTarget": 207.0,
+        "originalRiskReward": 4.6,
+        "originalSafetyScore": 60,
+        "originalMarketRegime": "NO_DATA",
+        "originalMarketRegimeImpact": "資料不足"
+      },
+      "latestStatus": {
+        "latestClose": 180.0,
+        "latestHigh": 182.5,
+        "latestLow": 170.0,
+        "latestVolume": 20773632,
+        "latestMA5": 159.4,
+        "latestMA10": 145.55,
+        "latestMA20": 146.28,
+        "latestSafetyScore": 60,
+        "latestRiskReward": 4.6,
+        "latestMarketRegime": "STOP",
+        "latestSignal": "突破買點",
+        "adjustedSignal": "取消新進場，只保留觀察",
+        "holderAction": "只看續抱、停利或停損，不新增部位。",
+        "cashAction": "停止新進場，先保留現金。",
+        "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
+        "latestDataDate": "2026-12-03"
       },
       "progress": {
         "brokeNeckline": true,
@@ -80,241 +193,96 @@
         "patternFailed": false,
         "expired": false,
         "everBrokeNeckline": true,
-        "trackingDays": 2
-      },
-      "notes": {
-        "systemNotes": [
-          {
-            "date": "2026-11-20",
-            "text": "產生主升段安全觀察策略卡；安全分達 85 以上；風報比達 2 以上；距離頸線在 0%～5%；停損距離小於 5.5%"
-          },
-          {
-            "date": "2026-11-20",
-            "text": "今日重新出現新觀察訊號，但既有持股仍以原始策略為準。新策略僅供空手者參考。"
-          },
-          {
-            "date": "2026-11-23",
-            "text": "今日重新出現新觀察訊號，但既有持股仍以原始策略為準。新策略僅供空手者參考。"
-          }
-        ],
-        "manualNote": ""
-      },
-      "trackingDates": [
-        "2026-11-20",
-        "2026-11-23"
-      ],
-      "statusHistory": [
-        {
-          "date": "2026-11-20",
-          "status": "PULLBACK_CONFIRM",
-          "close": 220.0,
-          "latestStatus": {
-            "latestClose": 220.0,
-            "latestHigh": 226.5,
-            "latestLow": 219.0,
-            "latestVolume": 4420338,
-            "latestMA5": 223.8,
-            "latestMA10": 220.45,
-            "latestMA20": 214.07,
-            "latestSafetyScore": 20,
-            "latestRiskReward": 4.43,
-            "latestMarketRegime": "STOP",
-            "latestSignal": "觀察",
-            "adjustedSignal": "取消新進場，只保留觀察",
-            "holderAction": "只看續抱、停利或停損，不新增部位。",
-            "cashAction": "停止新進場，先保留現金。",
-            "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
-            "latestDataDate": "2026-11-20"
-          }
-        },
-        {
-          "date": "2026-11-23",
-          "status": "PULLBACK_CONFIRM",
-          "close": 221.5,
-          "latestStatus": {
-            "latestClose": 221.5,
-            "latestHigh": 223.0,
-            "latestLow": 216.5,
-            "latestVolume": 1869153,
-            "latestMA5": 223.2,
-            "latestMA10": 221.0,
-            "latestMA20": 214.7,
-            "latestSafetyScore": 60,
-            "latestRiskReward": 3.68,
-            "latestMarketRegime": "STOP",
-            "latestSignal": "回踩買點",
-            "adjustedSignal": "取消新進場，只保留觀察",
-            "holderAction": "只看續抱、停利或停損，不新增部位。",
-            "cashAction": "停止新進場，先保留現金。",
-            "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
-            "latestDataDate": "2026-11-23"
-          }
-        }
-      ],
-      "manualRemoved": false,
-      "manualRemovedAt": null,
-      "maxCloseDuringTracking": 226.5,
-      "activeStop": 211.94,
-      "exitPriceBasis": "close",
-      "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
-    },
-    {
-      "trackingId": "台股:5457:2026-11-23",
-      "market": "台股",
-      "stockCode": "5457",
-      "stockName": "宣德",
-      "firstSignalDate": "2026-11-23",
-      "strategyDataDate": "2026-11-23",
-      "trackingCreatedDate": "2026-11-23",
-      "trackingOrigin": "LEGACY_IMPORT",
-      "lastUpdateDate": "2026-11-23",
-      "endDate": null,
-      "endedAt": null,
-      "endReason": "",
-      "endPriority": null,
-      "maxHighDuringTracking": 26.1,
-      "targetHitDate": null,
-      "stopLossHitDate": null,
-      "finalTrackingStatus": null,
-      "currentProfitPct": 4.97,
-      "maxProfitPct": 4.97,
-      "result": "",
-      "trackingStatus": "PULLBACK_CONFIRM",
-      "trackingStatusText": "回踩不破，可持續追蹤",
-      "originalStrategy": {
-        "originalStage": "收盤突破前20日高點",
-        "originalSignal": "三燈通過，只觀察。",
-        "originalNeckline": 24.5,
-        "originalWatchPrice": 24.5,
-        "originalBuyZoneLow": 24.5,
-        "originalBuyZoneHigh": 25.23,
-        "originalStopLoss": 25.06,
-        "originalTarget": 30.02,
-        "originalRiskReward": 3.14,
-        "originalSafetyScore": 60,
-        "originalMarketRegime": "NO_DATA",
-        "originalMarketRegimeImpact": "資料不足"
-      },
-      "latestStatus": {
-        "latestClose": 26.1,
-        "latestHigh": 26.1,
-        "latestLow": 22.15,
-        "latestVolume": 9467001,
-        "latestMA5": 22.92,
-        "latestMA10": 21.55,
-        "latestMA20": 21.6,
-        "latestSafetyScore": 60,
-        "latestRiskReward": 3.14,
-        "latestMarketRegime": "STOP",
-        "latestSignal": "突破買點",
-        "adjustedSignal": "取消新進場，只保留觀察",
-        "holderAction": "只看續抱、停利或停損，不新增部位。",
-        "cashAction": "停止新進場，先保留現金。",
-        "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
-        "latestDataDate": "2026-11-23"
-      },
-      "progress": {
-        "brokeNeckline": true,
-        "closeHeldNeckline": true,
-        "inBuyZone": true,
-        "aboveBuyZoneHigh": true,
-        "pullbackHeld": true,
-        "stopBroken": false,
-        "nearTarget": false,
-        "targetHit": false,
-        "patternFailed": false,
-        "expired": false,
-        "everBrokeNeckline": true,
         "trackingDays": 1
       },
       "notes": {
         "systemNotes": [
           {
-            "date": "2026-11-23",
+            "date": "2026-12-03",
             "text": "由舊版近 5 日策略紀錄建立追蹤，原始欄位以最早一筆保存。"
           },
           {
-            "date": "2026-11-23",
+            "date": "2026-12-03",
             "text": "已匯入舊版近 5 日策略紀錄 1 筆，原始策略維持不變。"
           },
           {
-            "date": "2026-11-24",
+            "date": "2026-12-04",
             "text": "已匯入舊版策略鎖定資料，原始策略維持不變。"
           },
           {
-            "date": "2026-11-23",
+            "date": "2026-12-03",
             "text": "今日重新出現新觀察訊號，但既有持股仍以原始策略為準。新策略僅供空手者參考。"
           }
         ],
         "manualNote": "",
         "legacySnapshots": [
           {
-            "date": "2026-11-23",
+            "date": "2026-12-03",
             "market": "台股",
-            "code": "5457",
-            "name": "宣德",
+            "code": "2464",
+            "name": "盟立",
             "grade": "觀察",
             "safeScore": 60,
-            "riskRewardRatio": 3.14,
+            "riskRewardRatio": 4.6,
             "category": "收盤突破前20日高點",
-            "close": 26.1,
-            "neckline": 24.5,
-            "buyLow": 24.5,
-            "buyHigh": 25.23,
-            "stopLoss": 25.06,
-            "target": 30.02,
+            "close": 180.0,
+            "neckline": 179.0,
+            "buyLow": 179.0,
+            "buyHigh": 184.37,
+            "stopLoss": 175.42,
+            "target": 207.0,
             "action": "三燈通過，只觀察。"
           }
         ],
         "legacyLock": {
-          "strategyDate": "2026-11-23",
+          "strategyDate": "2026-12-03",
           "market": "台股",
-          "code": "5457",
-          "name": "宣德",
+          "code": "2464",
+          "name": "盟立",
           "originalStage": "突破確認",
           "originalSignal": "策略追蹤中",
-          "originalNeckline": 24.5,
-          "originalBuyLow": 24.5,
-          "originalBuyHigh": 25.23,
-          "originalStopLoss": 25.06,
-          "originalTarget": 30.02,
+          "originalNeckline": 179.0,
+          "originalBuyLow": 179.0,
+          "originalBuyHigh": 184.37,
+          "originalStopLoss": 175.42,
+          "originalTarget": 207.0,
           "legacyStatus": "active",
           "trackingStatus": "策略追蹤中",
-          "updatedAt": "2026-11-24 02:45:24"
+          "updatedAt": "2026-12-04 13:01:28"
         }
       },
       "trackingDates": [
-        "2026-11-23"
+        "2026-12-03"
       ],
       "statusHistory": [
         {
-          "date": "2026-11-23",
+          "date": "2026-12-03",
           "status": "PULLBACK_CONFIRM",
-          "close": 26.1,
+          "close": 180.0,
           "latestStatus": {
-            "latestClose": 26.1,
-            "latestHigh": 26.1,
-            "latestLow": 22.15,
-            "latestVolume": 9467001,
-            "latestMA5": 22.92,
-            "latestMA10": 21.55,
-            "latestMA20": 21.6,
+            "latestClose": 180.0,
+            "latestHigh": 182.5,
+            "latestLow": 170.0,
+            "latestVolume": 20773632,
+            "latestMA5": 159.4,
+            "latestMA10": 145.55,
+            "latestMA20": 146.28,
             "latestSafetyScore": 60,
-            "latestRiskReward": 3.14,
+            "latestRiskReward": 4.6,
             "latestMarketRegime": "STOP",
             "latestSignal": "突破買點",
             "adjustedSignal": "取消新進場，只保留觀察",
             "holderAction": "只看續抱、停利或停損，不新增部位。",
             "cashAction": "停止新進場，先保留現金。",
             "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
-            "latestDataDate": "2026-11-23"
+            "latestDataDate": "2026-12-03"
           }
         }
       ],
       "manualRemoved": false,
       "manualRemovedAt": null,
-      "maxCloseDuringTracking": 26.1,
-      "activeStop": 25.06,
+      "maxCloseDuringTracking": 180.0,
+      "activeStop": 175.42,
       "exitPriceBasis": "close",
       "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
     },
@@ -327,17 +295,17 @@
       "strategyDataDate": "2026-11-23",
       "trackingCreatedDate": "2026-11-23",
       "trackingOrigin": "LEGACY_IMPORT",
-      "lastUpdateDate": "2026-11-23",
+      "lastUpdateDate": "2026-12-03",
       "endDate": null,
       "endedAt": null,
       "endReason": "",
       "endPriority": null,
-      "maxHighDuringTracking": 30.1,
+      "maxHighDuringTracking": 30.5,
       "targetHitDate": null,
       "stopLossHitDate": null,
       "finalTrackingStatus": null,
-      "currentProfitPct": 0.17,
-      "maxProfitPct": 0.17,
+      "currentProfitPct": 1.5,
+      "maxProfitPct": 1.5,
       "result": "",
       "trackingStatus": "WAIT_CONFIRM",
       "trackingStatusText": "接近買點，等待收盤確認",
@@ -356,26 +324,26 @@
         "originalMarketRegimeImpact": "資料不足"
       },
       "latestStatus": {
-        "latestClose": 30.1,
-        "latestHigh": 30.1,
-        "latestLow": 29.8,
-        "latestVolume": 13046,
-        "latestMA5": 30.15,
-        "latestMA10": 30.17,
-        "latestMA20": 30.04,
-        "latestSafetyScore": 60,
-        "latestRiskReward": 6.37,
+        "latestClose": 30.5,
+        "latestHigh": 30.5,
+        "latestLow": 30.3,
+        "latestVolume": 13000,
+        "latestMA5": 30.5,
+        "latestMA10": 30.35,
+        "latestMA20": 30.25,
+        "latestSafetyScore": 20,
+        "latestRiskReward": 5.57,
         "latestMarketRegime": "STOP",
-        "latestSignal": "回踩買點",
+        "latestSignal": "觀察",
         "adjustedSignal": "取消新進場，只保留觀察",
         "holderAction": "只看續抱、停利或停損，不新增部位。",
         "cashAction": "停止新進場，先保留現金。",
         "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
-        "latestDataDate": "2026-11-23"
+        "latestDataDate": "2026-12-03"
       },
       "progress": {
-        "brokeNeckline": false,
-        "closeHeldNeckline": false,
+        "brokeNeckline": true,
+        "closeHeldNeckline": true,
         "inBuyZone": true,
         "aboveBuyZoneHigh": false,
         "pullbackHeld": false,
@@ -384,8 +352,8 @@
         "targetHit": false,
         "patternFailed": false,
         "expired": false,
-        "everBrokeNeckline": false,
-        "trackingDays": 1
+        "everBrokeNeckline": true,
+        "trackingDays": 2
       },
       "notes": {
         "systemNotes": [
@@ -444,7 +412,8 @@
         }
       },
       "trackingDates": [
-        "2026-11-23"
+        "2026-11-23",
+        "2026-12-03"
       ],
       "statusHistory": [
         {
@@ -469,12 +438,308 @@
             "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
             "latestDataDate": "2026-11-23"
           }
+        },
+        {
+          "date": "2026-12-03",
+          "status": "WAIT_CONFIRM",
+          "close": 30.5,
+          "latestStatus": {
+            "latestClose": 30.5,
+            "latestHigh": 30.5,
+            "latestLow": 30.3,
+            "latestVolume": 13000,
+            "latestMA5": 30.5,
+            "latestMA10": 30.35,
+            "latestMA20": 30.25,
+            "latestSafetyScore": 20,
+            "latestRiskReward": 5.57,
+            "latestMarketRegime": "STOP",
+            "latestSignal": "觀察",
+            "adjustedSignal": "取消新進場，只保留觀察",
+            "holderAction": "只看續抱、停利或停損，不新增部位。",
+            "cashAction": "停止新進場，先保留現金。",
+            "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
+            "latestDataDate": "2026-12-03"
+          }
         }
       ],
       "manualRemoved": false,
       "manualRemovedAt": null,
-      "maxCloseDuringTracking": 30.1,
+      "maxCloseDuringTracking": 30.5,
       "activeStop": 29.6,
+      "exitPriceBasis": "close",
+      "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
+    },
+    {
+      "trackingId": "台股:5903:2026-12-03",
+      "market": "台股",
+      "stockCode": "5903",
+      "stockName": "全家",
+      "firstSignalDate": "2026-12-03",
+      "strategyDataDate": "2026-12-03",
+      "trackingCreatedDate": "2026-12-03",
+      "trackingOrigin": "LEGACY_IMPORT",
+      "lastUpdateDate": "2026-12-03",
+      "endDate": null,
+      "endedAt": null,
+      "endReason": "",
+      "endPriority": null,
+      "maxHighDuringTracking": 191.0,
+      "targetHitDate": null,
+      "stopLossHitDate": null,
+      "finalTrackingStatus": null,
+      "currentProfitPct": 1.03,
+      "maxProfitPct": 1.03,
+      "result": "",
+      "trackingStatus": "PULLBACK_CONFIRM",
+      "trackingStatusText": "回踩不破，可持續追蹤",
+      "originalStrategy": {
+        "originalStage": "突破後縮量回測支撐",
+        "originalSignal": "四燈通過。缺的那一燈未過或未核實，不是正式訊號。",
+        "originalNeckline": 190.0,
+        "originalWatchPrice": 191.0,
+        "originalBuyZoneLow": 186.2,
+        "originalBuyZoneHigh": 191.9,
+        "originalStopLoss": 186.2,
+        "originalTarget": 219.65,
+        "originalRiskReward": 4.65,
+        "originalSafetyScore": 80,
+        "originalMarketRegime": "NO_DATA",
+        "originalMarketRegimeImpact": "資料不足"
+      },
+      "latestStatus": {
+        "latestClose": 191.0,
+        "latestHigh": 191.0,
+        "latestLow": 188.5,
+        "latestVolume": 52334,
+        "latestMA5": 190.4,
+        "latestMA10": 189.0,
+        "latestMA20": 186.62,
+        "latestSafetyScore": 80,
+        "latestRiskReward": 4.65,
+        "latestMarketRegime": "STOP",
+        "latestSignal": "回踩買點",
+        "adjustedSignal": "取消新進場，只保留觀察",
+        "holderAction": "只看續抱、停利或停損，不新增部位。",
+        "cashAction": "停止新進場，先保留現金。",
+        "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
+        "latestDataDate": "2026-12-03"
+      },
+      "progress": {
+        "brokeNeckline": true,
+        "closeHeldNeckline": true,
+        "inBuyZone": true,
+        "aboveBuyZoneHigh": false,
+        "pullbackHeld": true,
+        "stopBroken": false,
+        "nearTarget": false,
+        "targetHit": false,
+        "patternFailed": false,
+        "expired": false,
+        "everBrokeNeckline": true,
+        "trackingDays": 1
+      },
+      "notes": {
+        "systemNotes": [
+          {
+            "date": "2026-12-03",
+            "text": "由舊版近 5 日策略紀錄建立追蹤，原始欄位以最早一筆保存。"
+          },
+          {
+            "date": "2026-12-03",
+            "text": "已匯入舊版近 5 日策略紀錄 1 筆，原始策略維持不變。"
+          },
+          {
+            "date": "2026-12-04",
+            "text": "已匯入舊版策略鎖定資料，原始策略維持不變。"
+          },
+          {
+            "date": "2026-12-03",
+            "text": "今日重新出現新觀察訊號，但既有持股仍以原始策略為準。新策略僅供空手者參考。"
+          }
+        ],
+        "manualNote": "",
+        "legacySnapshots": [
+          {
+            "date": "2026-12-03",
+            "market": "台股",
+            "code": "5903",
+            "name": "全家",
+            "grade": "觀察",
+            "safeScore": 80,
+            "riskRewardRatio": 4.65,
+            "category": "突破後縮量回測支撐",
+            "close": 191.0,
+            "neckline": 190.0,
+            "buyLow": 186.2,
+            "buyHigh": 191.9,
+            "stopLoss": 186.2,
+            "target": 219.65,
+            "action": "四燈通過。缺的那一燈未過或未核實，不是正式訊號。"
+          }
+        ],
+        "legacyLock": {
+          "strategyDate": "2026-12-03",
+          "market": "台股",
+          "code": "5903",
+          "name": "全家",
+          "originalStage": "回踩確認",
+          "originalSignal": "策略追蹤中",
+          "originalNeckline": 190.0,
+          "originalBuyLow": 186.2,
+          "originalBuyHigh": 191.9,
+          "originalStopLoss": 186.2,
+          "originalTarget": 219.65,
+          "legacyStatus": "active",
+          "trackingStatus": "策略追蹤中",
+          "updatedAt": "2026-12-04 13:01:28"
+        }
+      },
+      "trackingDates": [
+        "2026-12-03"
+      ],
+      "statusHistory": [
+        {
+          "date": "2026-12-03",
+          "status": "PULLBACK_CONFIRM",
+          "close": 191.0,
+          "latestStatus": {
+            "latestClose": 191.0,
+            "latestHigh": 191.0,
+            "latestLow": 188.5,
+            "latestVolume": 52334,
+            "latestMA5": 190.4,
+            "latestMA10": 189.0,
+            "latestMA20": 186.62,
+            "latestSafetyScore": 80,
+            "latestRiskReward": 4.65,
+            "latestMarketRegime": "STOP",
+            "latestSignal": "回踩買點",
+            "adjustedSignal": "取消新進場，只保留觀察",
+            "holderAction": "只看續抱、停利或停損，不新增部位。",
+            "cashAction": "停止新進場，先保留現金。",
+            "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
+            "latestDataDate": "2026-12-03"
+          }
+        }
+      ],
+      "manualRemoved": false,
+      "manualRemovedAt": null,
+      "maxCloseDuringTracking": 191.0,
+      "activeStop": 186.2,
+      "exitPriceBasis": "close",
+      "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
+    },
+    {
+      "trackingId": "台股:6190:2026-12-03",
+      "market": "台股",
+      "stockCode": "6190",
+      "stockName": "萬泰科",
+      "firstSignalDate": "2026-12-03",
+      "strategyDataDate": "2026-12-03",
+      "trackingCreatedDate": "2026-12-03",
+      "trackingOrigin": "LIVE_SIGNAL",
+      "lastUpdateDate": "2026-12-03",
+      "endDate": null,
+      "endedAt": null,
+      "endReason": "",
+      "endPriority": null,
+      "maxHighDuringTracking": 79.2,
+      "targetHitDate": null,
+      "stopLossHitDate": null,
+      "finalTrackingStatus": null,
+      "currentProfitPct": 1.47,
+      "maxProfitPct": 1.47,
+      "result": "",
+      "trackingStatus": "BREAKOUT_CONFIRMED",
+      "trackingStatusText": "突破確認，策略成立",
+      "originalStrategy": {
+        "originalStage": "突破確認",
+        "originalSignal": "突破買點",
+        "originalNeckline": 76.9,
+        "originalWatchPrice": 79.2,
+        "originalBuyZoneLow": 76.9,
+        "originalBuyZoneHigh": 79.21,
+        "originalStopLoss": 75.36,
+        "originalTarget": 91.08,
+        "originalRiskReward": 2.65,
+        "originalSafetyScore": 60,
+        "originalMarketRegime": "STOP",
+        "originalMarketRegimeImpact": "STOP 停止進場"
+      },
+      "latestStatus": {
+        "latestClose": 79.2,
+        "latestHigh": 79.2,
+        "latestLow": 71.8,
+        "latestVolume": 20360573,
+        "latestMA5": 73.16,
+        "latestMA10": 65.74,
+        "latestMA20": 62.68,
+        "latestSafetyScore": 60,
+        "latestRiskReward": 2.65,
+        "latestMarketRegime": "STOP",
+        "latestSignal": "突破買點",
+        "adjustedSignal": "取消新進場，只保留觀察",
+        "holderAction": "只看續抱、停利或停損，不新增部位。",
+        "cashAction": "停止新進場，先保留現金。",
+        "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
+        "latestDataDate": "2026-12-03"
+      },
+      "progress": {
+        "brokeNeckline": true,
+        "closeHeldNeckline": true,
+        "inBuyZone": true,
+        "aboveBuyZoneHigh": false,
+        "pullbackHeld": false,
+        "stopBroken": false,
+        "nearTarget": false,
+        "targetHit": false,
+        "patternFailed": false,
+        "expired": false,
+        "everBrokeNeckline": true,
+        "trackingDays": 1
+      },
+      "notes": {
+        "systemNotes": [
+          {
+            "date": "2026-12-03",
+            "text": "產生主升段安全觀察策略卡；風報比達 2 以上；距離頸線在 0%～5%；停損距離小於 5.5%"
+          }
+        ],
+        "manualNote": ""
+      },
+      "trackingDates": [
+        "2026-12-03"
+      ],
+      "statusHistory": [
+        {
+          "date": "2026-12-03",
+          "status": "BREAKOUT_CONFIRMED",
+          "close": 79.2,
+          "latestStatus": {
+            "latestClose": 79.2,
+            "latestHigh": 79.2,
+            "latestLow": 71.8,
+            "latestVolume": 20360573,
+            "latestMA5": 73.16,
+            "latestMA10": 65.74,
+            "latestMA20": 62.68,
+            "latestSafetyScore": 60,
+            "latestRiskReward": 2.65,
+            "latestMarketRegime": "STOP",
+            "latestSignal": "突破買點",
+            "adjustedSignal": "取消新進場，只保留觀察",
+            "holderAction": "只看續抱、停利或停損，不新增部位。",
+            "cashAction": "停止新進場，先保留現金。",
+            "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
+            "latestDataDate": "2026-12-03"
+          }
+        }
+      ],
+      "manualRemoved": false,
+      "manualRemovedAt": null,
+      "maxCloseDuringTracking": 79.2,
+      "activeStop": 75.36,
       "exitPriceBasis": "close",
       "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
     },
@@ -487,17 +752,17 @@
       "strategyDataDate": "2026-10-07",
       "trackingCreatedDate": "2026-10-07",
       "trackingOrigin": "LIVE_SIGNAL",
-      "lastUpdateDate": "2026-11-23",
+      "lastUpdateDate": "2026-12-03",
       "endDate": null,
       "endedAt": null,
       "endReason": "",
       "endPriority": null,
-      "maxHighDuringTracking": 172.5,
+      "maxHighDuringTracking": 176.0,
       "targetHitDate": null,
       "stopLossHitDate": null,
       "finalTrackingStatus": null,
-      "currentProfitPct": 22.96,
-      "maxProfitPct": 22.96,
+      "currentProfitPct": 25.1,
+      "maxProfitPct": 25.46,
       "result": "",
       "trackingStatus": "NEAR_TARGET",
       "trackingStatusText": "接近目標，注意分批停利",
@@ -516,13 +781,13 @@
         "originalMarketRegimeImpact": "STOP 停止進場"
       },
       "latestStatus": {
-        "latestClose": 172.5,
-        "latestHigh": 173.0,
-        "latestLow": 171.5,
-        "latestVolume": 13128431,
-        "latestMA5": 171.2,
-        "latestMA10": 169.8,
-        "latestMA20": 165.7,
+        "latestClose": 175.5,
+        "latestHigh": 176.0,
+        "latestLow": 175.0,
+        "latestVolume": 9709171,
+        "latestMA5": 174.4,
+        "latestMA10": 173.25,
+        "latestMA20": 170.85,
         "latestSafetyScore": 40,
         "latestRiskReward": 5.57,
         "latestMarketRegime": "STOP",
@@ -531,7 +796,7 @@
         "holderAction": "接近原始第一目標，準備分批停利。",
         "cashAction": "接近目標，空手者不追高。",
         "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
-        "latestDataDate": "2026-11-23"
+        "latestDataDate": "2026-12-03"
       },
       "progress": {
         "brokeNeckline": true,
@@ -545,7 +810,7 @@
         "patternFailed": false,
         "expired": false,
         "everBrokeNeckline": true,
-        "trackingDays": 31
+        "trackingDays": 32
       },
       "notes": {
         "systemNotes": [
@@ -707,7 +972,8 @@
         "2026-11-18",
         "2026-11-19",
         "2026-11-20",
-        "2026-11-23"
+        "2026-11-23",
+        "2026-12-03"
       ],
       "statusHistory": [
         {
@@ -1422,635 +1688,98 @@
             "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
             "latestDataDate": "2026-11-23"
           }
+        },
+        {
+          "date": "2026-12-03",
+          "status": "NEAR_TARGET",
+          "close": 175.5,
+          "latestStatus": {
+            "latestClose": 175.5,
+            "latestHigh": 176.0,
+            "latestLow": 175.0,
+            "latestVolume": 9709171,
+            "latestMA5": 174.4,
+            "latestMA10": 173.25,
+            "latestMA20": 170.85,
+            "latestSafetyScore": 40,
+            "latestRiskReward": 5.57,
+            "latestMarketRegime": "STOP",
+            "latestSignal": "觀察",
+            "adjustedSignal": "取消新進場，只保留觀察",
+            "holderAction": "接近原始第一目標，準備分批停利。",
+            "cashAction": "接近目標，空手者不追高。",
+            "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
+            "latestDataDate": "2026-12-03"
+          }
         }
       ],
       "manualRemoved": false,
       "manualRemovedAt": null,
-      "maxCloseDuringTracking": 172.5,
-      "activeStop": 165.6,
+      "maxCloseDuringTracking": 176.0,
+      "activeStop": 168.48,
       "exitPriceBasis": "close",
       "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
     },
     {
-      "trackingId": "台股:6614:2026-11-23",
+      "trackingId": "台股:6272:2026-12-03",
       "market": "台股",
-      "stockCode": "6614",
-      "stockName": "資拓宏宇",
-      "firstSignalDate": "2026-11-23",
-      "strategyDataDate": "2026-11-23",
-      "trackingCreatedDate": "2026-11-23",
+      "stockCode": "6272",
+      "stockName": "驊陞",
+      "firstSignalDate": "2026-12-03",
+      "strategyDataDate": "2026-12-03",
+      "trackingCreatedDate": "2026-12-03",
       "trackingOrigin": "LEGACY_IMPORT",
-      "lastUpdateDate": "2026-11-23",
+      "lastUpdateDate": "2026-12-03",
       "endDate": null,
       "endedAt": null,
       "endReason": "",
       "endPriority": null,
-      "maxHighDuringTracking": 44.75,
+      "maxHighDuringTracking": 23.95,
       "targetHitDate": null,
       "stopLossHitDate": null,
       "finalTrackingStatus": null,
-      "currentProfitPct": 0.2,
-      "maxProfitPct": 0.2,
+      "currentProfitPct": 4.4,
+      "maxProfitPct": 4.4,
       "result": "",
       "trackingStatus": "PULLBACK_CONFIRM",
       "trackingStatusText": "回踩不破，可持續追蹤",
       "originalStrategy": {
         "originalStage": "收盤突破前20日高點",
         "originalSignal": "三燈通過，只觀察。",
-        "originalNeckline": 44.0,
-        "originalWatchPrice": 44.75,
-        "originalBuyZoneLow": 44.0,
-        "originalBuyZoneHigh": 45.32,
-        "originalStopLoss": 43.12,
-        "originalTarget": 51.46,
-        "originalRiskReward": 3.41,
+        "originalNeckline": 22.6,
+        "originalWatchPrice": 22.6,
+        "originalBuyZoneLow": 22.6,
+        "originalBuyZoneHigh": 23.28,
+        "originalStopLoss": 22.15,
+        "originalTarget": 27.54,
+        "originalRiskReward": 1.78,
         "originalSafetyScore": 60,
         "originalMarketRegime": "NO_DATA",
         "originalMarketRegimeImpact": "資料不足"
       },
       "latestStatus": {
-        "latestClose": 44.75,
-        "latestHigh": 44.75,
-        "latestLow": 37.8,
-        "latestVolume": 4716064,
-        "latestMA5": 40.23,
-        "latestMA10": 37.54,
-        "latestMA20": 35.95,
+        "latestClose": 23.95,
+        "latestHigh": 23.95,
+        "latestLow": 22.45,
+        "latestVolume": 1842468,
+        "latestMA5": 20.02,
+        "latestMA10": 18.37,
+        "latestMA20": 18.75,
         "latestSafetyScore": 60,
-        "latestRiskReward": 3.41,
+        "latestRiskReward": 1.78,
         "latestMarketRegime": "STOP",
         "latestSignal": "突破買點",
         "adjustedSignal": "取消新進場，只保留觀察",
         "holderAction": "只看續抱、停利或停損，不新增部位。",
         "cashAction": "停止新進場，先保留現金。",
         "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
-        "latestDataDate": "2026-11-23"
+        "latestDataDate": "2026-12-03"
       },
       "progress": {
         "brokeNeckline": true,
         "closeHeldNeckline": true,
         "inBuyZone": true,
-        "aboveBuyZoneHigh": false,
-        "pullbackHeld": true,
-        "stopBroken": false,
-        "nearTarget": false,
-        "targetHit": false,
-        "patternFailed": false,
-        "expired": false,
-        "everBrokeNeckline": true,
-        "trackingDays": 1
-      },
-      "notes": {
-        "systemNotes": [
-          {
-            "date": "2026-11-23",
-            "text": "由舊版近 5 日策略紀錄建立追蹤，原始欄位以最早一筆保存。"
-          },
-          {
-            "date": "2026-11-23",
-            "text": "已匯入舊版近 5 日策略紀錄 1 筆，原始策略維持不變。"
-          },
-          {
-            "date": "2026-11-24",
-            "text": "已匯入舊版策略鎖定資料，原始策略維持不變。"
-          },
-          {
-            "date": "2026-11-23",
-            "text": "今日重新出現新觀察訊號，但既有持股仍以原始策略為準。新策略僅供空手者參考。"
-          }
-        ],
-        "manualNote": "",
-        "legacySnapshots": [
-          {
-            "date": "2026-11-23",
-            "market": "台股",
-            "code": "6614",
-            "name": "資拓宏宇",
-            "grade": "觀察",
-            "safeScore": 60,
-            "riskRewardRatio": 3.41,
-            "category": "收盤突破前20日高點",
-            "close": 44.75,
-            "neckline": 44.0,
-            "buyLow": 44.0,
-            "buyHigh": 45.32,
-            "stopLoss": 43.12,
-            "target": 51.46,
-            "action": "三燈通過，只觀察。"
-          }
-        ],
-        "legacyLock": {
-          "strategyDate": "2026-11-23",
-          "market": "台股",
-          "code": "6614",
-          "name": "資拓宏宇",
-          "originalStage": "突破確認",
-          "originalSignal": "策略追蹤中",
-          "originalNeckline": 44.0,
-          "originalBuyLow": 44.0,
-          "originalBuyHigh": 45.32,
-          "originalStopLoss": 43.12,
-          "originalTarget": 51.46,
-          "legacyStatus": "active",
-          "trackingStatus": "策略追蹤中",
-          "updatedAt": "2026-11-24 02:45:24"
-        }
-      },
-      "trackingDates": [
-        "2026-11-23"
-      ],
-      "statusHistory": [
-        {
-          "date": "2026-11-23",
-          "status": "PULLBACK_CONFIRM",
-          "close": 44.75,
-          "latestStatus": {
-            "latestClose": 44.75,
-            "latestHigh": 44.75,
-            "latestLow": 37.8,
-            "latestVolume": 4716064,
-            "latestMA5": 40.23,
-            "latestMA10": 37.54,
-            "latestMA20": 35.95,
-            "latestSafetyScore": 60,
-            "latestRiskReward": 3.41,
-            "latestMarketRegime": "STOP",
-            "latestSignal": "突破買點",
-            "adjustedSignal": "取消新進場，只保留觀察",
-            "holderAction": "只看續抱、停利或停損，不新增部位。",
-            "cashAction": "停止新進場，先保留現金。",
-            "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
-            "latestDataDate": "2026-11-23"
-          }
-        }
-      ],
-      "manualRemoved": false,
-      "manualRemovedAt": null,
-      "maxCloseDuringTracking": 44.75,
-      "activeStop": 43.12,
-      "exitPriceBasis": "close",
-      "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
-    },
-    {
-      "trackingId": "台股:7584:2026-11-13",
-      "market": "台股",
-      "stockCode": "7584",
-      "stockName": "樂意",
-      "firstSignalDate": "2026-11-13",
-      "strategyDataDate": "2026-11-13",
-      "trackingCreatedDate": "2026-11-13",
-      "trackingOrigin": "LEGACY_IMPORT",
-      "lastUpdateDate": "2026-11-23",
-      "endDate": null,
-      "endedAt": null,
-      "endReason": "",
-      "endPriority": null,
-      "maxHighDuringTracking": 48.5,
-      "targetHitDate": null,
-      "stopLossHitDate": null,
-      "finalTrackingStatus": null,
-      "currentProfitPct": 25.94,
-      "maxProfitPct": 25.94,
-      "result": "",
-      "trackingStatus": "NEAR_TARGET",
-      "trackingStatusText": "接近目標，注意分批停利",
-      "originalStrategy": {
-        "originalStage": "主升候選",
-        "originalSignal": "條件或風險不夠好，先不列入高關注。",
-        "originalNeckline": 37.2,
-        "originalWatchPrice": 37.94,
-        "originalBuyZoneLow": 37.94,
-        "originalBuyZoneHigh": 39.08,
-        "originalStopLoss": 36.08,
-        "originalTarget": 50.6,
-        "originalRiskReward": 6.8,
-        "originalSafetyScore": 85,
-        "originalMarketRegime": "NO_DATA",
-        "originalMarketRegimeImpact": "資料不足"
-      },
-      "latestStatus": {
-        "latestClose": 48.5,
-        "latestHigh": 51.3,
-        "latestLow": 47.85,
-        "latestVolume": 311889,
-        "latestMA5": 43.42,
-        "latestMA10": 39.17,
-        "latestMA20": 33.81,
-        "latestSafetyScore": 20,
-        "latestRiskReward": 3.14,
-        "latestMarketRegime": "STOP",
-        "latestSignal": "觀察",
-        "adjustedSignal": "取消新進場，只保留觀察",
-        "holderAction": "接近原始第一目標，準備分批停利。",
-        "cashAction": "接近目標，空手者不追高。",
-        "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
-        "latestDataDate": "2026-11-23"
-      },
-      "progress": {
-        "brokeNeckline": true,
-        "closeHeldNeckline": true,
-        "inBuyZone": false,
         "aboveBuyZoneHigh": true,
-        "pullbackHeld": false,
-        "stopBroken": false,
-        "nearTarget": true,
-        "targetHit": false,
-        "patternFailed": false,
-        "expired": false,
-        "everBrokeNeckline": true,
-        "trackingDays": 7
-      },
-      "notes": {
-        "systemNotes": [
-          {
-            "date": "2026-11-13",
-            "text": "由舊版近 5 日策略紀錄建立追蹤，原始欄位以最早一筆保存。"
-          },
-          {
-            "date": "2026-11-13",
-            "text": "已匯入舊版近 5 日策略紀錄 1 筆，原始策略維持不變。"
-          },
-          {
-            "date": "2026-11-13",
-            "text": "已匯入舊版策略鎖定資料，原始策略維持不變。"
-          },
-          {
-            "date": "2026-11-13",
-            "text": "今日重新出現新觀察訊號，但既有持股仍以原始策略為準。新策略僅供空手者參考。"
-          },
-          {
-            "date": "2026-11-16",
-            "text": "已匯入舊版近 5 日策略紀錄 1 筆，原始策略維持不變。"
-          },
-          {
-            "date": "2026-11-16",
-            "text": "今日重新出現新觀察訊號，但既有持股仍以原始策略為準。新策略僅供空手者參考。"
-          },
-          {
-            "date": "2026-11-18",
-            "text": "已匯入舊版近 5 日策略紀錄 1 筆，原始策略維持不變。"
-          },
-          {
-            "date": "2026-11-18",
-            "text": "今日重新出現新觀察訊號，但既有持股仍以原始策略為準。新策略僅供空手者參考。"
-          },
-          {
-            "date": "2026-11-19",
-            "text": "已匯入舊版近 5 日策略紀錄 1 筆，原始策略維持不變。"
-          },
-          {
-            "date": "2026-11-20",
-            "text": "已匯入舊版近 5 日策略紀錄 1 筆，原始策略維持不變。"
-          },
-          {
-            "date": "2026-11-20",
-            "text": "今日重新出現新觀察訊號，但既有持股仍以原始策略為準。新策略僅供空手者參考。"
-          }
-        ],
-        "manualNote": "",
-        "legacySnapshots": [
-          {
-            "date": "2026-11-20",
-            "market": "台股",
-            "code": "7584",
-            "name": "樂意",
-            "grade": "C",
-            "safeScore": 0,
-            "riskRewardRatio": 0.41,
-            "category": "禁止追高",
-            "close": 46.7,
-            "neckline": 37.4,
-            "buyLow": 38.15,
-            "buyHigh": 39.29,
-            "stopLoss": 36.28,
-            "target": 51.0,
-            "action": "已漲遠或接近目標，空手不追；持有者依策略分批處理。"
-          },
-          {
-            "date": "2026-11-19",
-            "market": "台股",
-            "code": "7584",
-            "name": "樂意",
-            "grade": "C",
-            "safeScore": 0,
-            "riskRewardRatio": 0.8,
-            "category": "禁止追高",
-            "close": 44.45,
-            "neckline": 37.4,
-            "buyLow": 38.15,
-            "buyHigh": 39.29,
-            "stopLoss": 36.28,
-            "target": 51.0,
-            "action": "已漲遠或接近目標，空手不追；持有者依策略分批處理。"
-          },
-          {
-            "date": "2026-11-18",
-            "market": "台股",
-            "code": "7584",
-            "name": "樂意",
-            "grade": "C",
-            "safeScore": 12,
-            "riskRewardRatio": 2.53,
-            "category": "禁止追高",
-            "close": 40.45,
-            "neckline": 37.4,
-            "buyLow": 38.15,
-            "buyHigh": 39.29,
-            "stopLoss": 36.28,
-            "target": 51.0,
-            "action": "已漲遠或接近目標，空手不追；持有者依策略分批處理。"
-          },
-          {
-            "date": "2026-11-16",
-            "market": "台股",
-            "code": "7584",
-            "name": "樂意",
-            "grade": "C",
-            "safeScore": 5,
-            "riskRewardRatio": 2.05,
-            "category": "禁止追高",
-            "close": 41.1,
-            "neckline": 37.4,
-            "buyLow": 38.15,
-            "buyHigh": 39.29,
-            "stopLoss": 36.28,
-            "target": 51.0,
-            "action": "已漲遠或接近目標，空手不追；持有者依策略分批處理。"
-          },
-          {
-            "date": "2026-11-13",
-            "market": "台股",
-            "code": "7584",
-            "name": "樂意",
-            "grade": "A",
-            "safeScore": 85,
-            "riskRewardRatio": 6.8,
-            "category": "主升候選",
-            "close": 37.4,
-            "neckline": 37.2,
-            "buyLow": 37.94,
-            "buyHigh": 39.08,
-            "stopLoss": 36.08,
-            "target": 50.6,
-            "action": "條件或風險不夠好，先不列入高關注。"
-          }
-        ],
-        "legacyLock": {
-          "strategyDate": "2026-11-13",
-          "market": "台股",
-          "code": "7584",
-          "name": "樂意",
-          "originalStage": "接近成形＋可觀察",
-          "originalSignal": "策略追蹤中",
-          "originalNeckline": 37.2,
-          "originalBuyLow": 37.94,
-          "originalBuyHigh": 39.08,
-          "originalStopLoss": 36.08,
-          "originalTarget": 50.6,
-          "legacyStatus": "active",
-          "trackingStatus": "策略追蹤中",
-          "updatedAt": "2026-11-13 22:54:32"
-        }
-      },
-      "trackingDates": [
-        "2026-11-13",
-        "2026-11-16",
-        "2026-11-17",
-        "2026-11-18",
-        "2026-11-19",
-        "2026-11-20",
-        "2026-11-23"
-      ],
-      "statusHistory": [
-        {
-          "date": "2026-11-13",
-          "status": "PULLBACK_CONFIRM",
-          "close": 37.4,
-          "latestStatus": {
-            "latestClose": 37.4,
-            "latestHigh": 37.4,
-            "latestLow": 35.0,
-            "latestVolume": 249922,
-            "latestMA5": 32.52,
-            "latestMA10": 29.94,
-            "latestMA20": 30.09,
-            "latestSafetyScore": 85,
-            "latestRiskReward": 6.8,
-            "latestMarketRegime": "STOP",
-            "latestSignal": "觀察",
-            "adjustedSignal": "取消新進場，只保留觀察",
-            "holderAction": "只看續抱、停利或停損，不新增部位。",
-            "cashAction": "停止新進場，先保留現金。",
-            "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
-            "latestDataDate": "2026-11-13"
-          }
-        },
-        {
-          "date": "2026-11-16",
-          "status": "IN_TREND",
-          "close": 41.1,
-          "latestStatus": {
-            "latestClose": 41.1,
-            "latestHigh": 41.1,
-            "latestLow": 41.1,
-            "latestVolume": 165388,
-            "latestMA5": 34.91,
-            "latestMA10": 31.01,
-            "latestMA20": 30.72,
-            "latestSafetyScore": 0,
-            "latestRiskReward": 2.05,
-            "latestMarketRegime": "STOP",
-            "latestSignal": "突破買點",
-            "adjustedSignal": "取消新進場，只保留觀察",
-            "holderAction": "只看續抱、停利或停損，不新增部位。",
-            "cashAction": "停止新進場，先保留現金。",
-            "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
-            "latestDataDate": "2026-11-16"
-          }
-        },
-        {
-          "date": "2026-11-17",
-          "status": "WAIT_CONFIRM",
-          "close": 37.0,
-          "latestStatus": {
-            "latestClose": 37.0,
-            "latestHigh": 45.2,
-            "latestLow": 37.0,
-            "latestVolume": 737929,
-            "latestMA5": 36.39,
-            "latestMA10": 31.92,
-            "latestMA20": 31.15,
-            "latestSafetyScore": 85,
-            "latestRiskReward": 6.87,
-            "latestMarketRegime": "STOP",
-            "latestSignal": "觀察",
-            "adjustedSignal": "取消新進場，只保留觀察",
-            "holderAction": "只看續抱、停利或停損，不新增部位。",
-            "cashAction": "停止新進場，先保留現金。",
-            "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
-            "latestDataDate": "2026-11-17"
-          }
-        },
-        {
-          "date": "2026-11-18",
-          "status": "PULLBACK_CONFIRM",
-          "close": 40.45,
-          "latestStatus": {
-            "latestClose": 40.45,
-            "latestHigh": 40.7,
-            "latestLow": 33.3,
-            "latestVolume": 312138,
-            "latestMA5": 37.99,
-            "latestMA10": 33.41,
-            "latestMA20": 31.75,
-            "latestSafetyScore": 0,
-            "latestRiskReward": 2.53,
-            "latestMarketRegime": "STOP",
-            "latestSignal": "突破買點",
-            "adjustedSignal": "取消新進場，只保留觀察",
-            "holderAction": "只看續抱、停利或停損，不新增部位。",
-            "cashAction": "停止新進場，先保留現金。",
-            "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
-            "latestDataDate": "2026-11-18"
-          }
-        },
-        {
-          "date": "2026-11-19",
-          "status": "IN_TREND",
-          "close": 44.45,
-          "latestStatus": {
-            "latestClose": 44.45,
-            "latestHigh": 44.45,
-            "latestLow": 39.5,
-            "latestVolume": 424228,
-            "latestMA5": 40.08,
-            "latestMA10": 35.33,
-            "latestMA20": 32.43,
-            "latestSafetyScore": 0,
-            "latestRiskReward": 0.8,
-            "latestMarketRegime": "STOP",
-            "latestSignal": "突破買點",
-            "adjustedSignal": "取消新進場，只保留觀察",
-            "holderAction": "只看續抱、停利或停損，不新增部位。",
-            "cashAction": "停止新進場，先保留現金。",
-            "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
-            "latestDataDate": "2026-11-19"
-          }
-        },
-        {
-          "date": "2026-11-20",
-          "status": "NEAR_TARGET",
-          "close": 46.7,
-          "latestStatus": {
-            "latestClose": 46.7,
-            "latestHigh": 47.8,
-            "latestLow": 40.05,
-            "latestVolume": 532753,
-            "latestMA5": 41.94,
-            "latestMA10": 37.23,
-            "latestMA20": 33.08,
-            "latestSafetyScore": 60,
-            "latestRiskReward": 2.51,
-            "latestMarketRegime": "STOP",
-            "latestSignal": "突破買點",
-            "adjustedSignal": "取消新進場，只保留觀察",
-            "holderAction": "接近原始第一目標，準備分批停利。",
-            "cashAction": "接近目標，空手者不追高。",
-            "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
-            "latestDataDate": "2026-11-20"
-          }
-        },
-        {
-          "date": "2026-11-23",
-          "status": "NEAR_TARGET",
-          "close": 48.5,
-          "latestStatus": {
-            "latestClose": 48.5,
-            "latestHigh": 51.3,
-            "latestLow": 47.85,
-            "latestVolume": 311889,
-            "latestMA5": 43.42,
-            "latestMA10": 39.17,
-            "latestMA20": 33.81,
-            "latestSafetyScore": 20,
-            "latestRiskReward": 3.14,
-            "latestMarketRegime": "STOP",
-            "latestSignal": "觀察",
-            "adjustedSignal": "取消新進場，只保留觀察",
-            "holderAction": "接近原始第一目標，準備分批停利。",
-            "cashAction": "接近目標，空手者不追高。",
-            "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
-            "latestDataDate": "2026-11-23"
-          }
-        }
-      ],
-      "manualRemoved": false,
-      "manualRemovedAt": null,
-      "maxCloseDuringTracking": 48.5,
-      "activeStop": 46.56,
-      "exitPriceBasis": "close",
-      "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
-    },
-    {
-      "trackingId": "台股:7736:2026-11-23",
-      "market": "台股",
-      "stockCode": "7736",
-      "stockName": "虎山",
-      "firstSignalDate": "2026-11-23",
-      "strategyDataDate": "2026-11-23",
-      "trackingCreatedDate": "2026-11-23",
-      "trackingOrigin": "LEGACY_IMPORT",
-      "lastUpdateDate": "2026-11-23",
-      "endDate": null,
-      "endedAt": null,
-      "endReason": "",
-      "endPriority": null,
-      "maxHighDuringTracking": 72.6,
-      "targetHitDate": null,
-      "stopLossHitDate": null,
-      "finalTrackingStatus": null,
-      "currentProfitPct": -0.52,
-      "maxProfitPct": -0.52,
-      "result": "",
-      "trackingStatus": "PULLBACK_CONFIRM",
-      "trackingStatusText": "回踩不破，可持續追蹤",
-      "originalStrategy": {
-        "originalStage": "收盤突破前20日高點",
-        "originalSignal": "三燈通過，只觀察。",
-        "originalNeckline": 71.9,
-        "originalWatchPrice": 72.6,
-        "originalBuyZoneLow": 71.9,
-        "originalBuyZoneHigh": 74.06,
-        "originalStopLoss": 70.46,
-        "originalTarget": 83.49,
-        "originalRiskReward": 4.08,
-        "originalSafetyScore": 60,
-        "originalMarketRegime": "NO_DATA",
-        "originalMarketRegimeImpact": "資料不足"
-      },
-      "latestStatus": {
-        "latestClose": 72.6,
-        "latestHigh": 72.6,
-        "latestLow": 66.0,
-        "latestVolume": 498370,
-        "latestMA5": 67.94,
-        "latestMA10": 68.03,
-        "latestMA20": 68.3,
-        "latestSafetyScore": 60,
-        "latestRiskReward": 4.08,
-        "latestMarketRegime": "STOP",
-        "latestSignal": "突破買點",
-        "adjustedSignal": "取消新進場，只保留觀察",
-        "holderAction": "只看續抱、停利或停損，不新增部位。",
-        "cashAction": "停止新進場，先保留現金。",
-        "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
-        "latestDataDate": "2026-11-23"
-      },
-      "progress": {
-        "brokeNeckline": true,
-        "closeHeldNeckline": true,
-        "inBuyZone": true,
-        "aboveBuyZoneHigh": false,
         "pullbackHeld": true,
         "stopBroken": false,
         "nearTarget": false,
@@ -2063,294 +1792,129 @@
       "notes": {
         "systemNotes": [
           {
-            "date": "2026-11-23",
+            "date": "2026-12-03",
             "text": "由舊版近 5 日策略紀錄建立追蹤，原始欄位以最早一筆保存。"
           },
           {
-            "date": "2026-11-23",
+            "date": "2026-12-03",
             "text": "已匯入舊版近 5 日策略紀錄 1 筆，原始策略維持不變。"
-          },
-          {
-            "date": "2026-11-24",
-            "text": "已匯入舊版策略鎖定資料，原始策略維持不變。"
-          },
-          {
-            "date": "2026-11-23",
-            "text": "今日重新出現新觀察訊號，但既有持股仍以原始策略為準。新策略僅供空手者參考。"
           }
         ],
         "manualNote": "",
         "legacySnapshots": [
           {
-            "date": "2026-11-23",
+            "date": "2026-12-03",
             "market": "台股",
-            "code": "7736",
-            "name": "虎山",
+            "code": "6272",
+            "name": "驊陞",
             "grade": "觀察",
             "safeScore": 60,
-            "riskRewardRatio": 4.08,
+            "riskRewardRatio": 1.78,
             "category": "收盤突破前20日高點",
-            "close": 72.6,
-            "neckline": 71.9,
-            "buyLow": 71.9,
-            "buyHigh": 74.06,
-            "stopLoss": 70.46,
-            "target": 83.49,
+            "close": 23.95,
+            "neckline": 22.6,
+            "buyLow": 22.6,
+            "buyHigh": 23.28,
+            "stopLoss": 22.15,
+            "target": 27.54,
             "action": "三燈通過，只觀察。"
           }
-        ],
-        "legacyLock": {
-          "strategyDate": "2026-11-23",
-          "market": "台股",
-          "code": "7736",
-          "name": "虎山",
-          "originalStage": "突破確認",
-          "originalSignal": "策略追蹤中",
-          "originalNeckline": 71.9,
-          "originalBuyLow": 71.9,
-          "originalBuyHigh": 74.06,
-          "originalStopLoss": 70.46,
-          "originalTarget": 83.49,
-          "legacyStatus": "active",
-          "trackingStatus": "策略追蹤中",
-          "updatedAt": "2026-11-24 02:45:23"
-        }
+        ]
       },
       "trackingDates": [
-        "2026-11-23"
+        "2026-12-03"
       ],
       "statusHistory": [
         {
-          "date": "2026-11-23",
+          "date": "2026-12-03",
           "status": "PULLBACK_CONFIRM",
-          "close": 72.6,
+          "close": 23.95,
           "latestStatus": {
-            "latestClose": 72.6,
-            "latestHigh": 72.6,
-            "latestLow": 66.0,
-            "latestVolume": 498370,
-            "latestMA5": 67.94,
-            "latestMA10": 68.03,
-            "latestMA20": 68.3,
+            "latestClose": 23.95,
+            "latestHigh": 23.95,
+            "latestLow": 22.45,
+            "latestVolume": 1842468,
+            "latestMA5": 20.02,
+            "latestMA10": 18.37,
+            "latestMA20": 18.75,
             "latestSafetyScore": 60,
-            "latestRiskReward": 4.08,
+            "latestRiskReward": 1.78,
             "latestMarketRegime": "STOP",
             "latestSignal": "突破買點",
             "adjustedSignal": "取消新進場，只保留觀察",
             "holderAction": "只看續抱、停利或停損，不新增部位。",
             "cashAction": "停止新進場，先保留現金。",
             "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
-            "latestDataDate": "2026-11-23"
+            "latestDataDate": "2026-12-03"
           }
         }
       ],
       "manualRemoved": false,
       "manualRemovedAt": null,
-      "maxCloseDuringTracking": 72.6,
-      "activeStop": 70.46,
+      "maxCloseDuringTracking": 23.95,
+      "activeStop": 22.15,
       "exitPriceBasis": "close",
       "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
     },
     {
-      "trackingId": "台股:8415:2026-11-20",
+      "trackingId": "台股:6925:2026-12-03",
       "market": "台股",
-      "stockCode": "8415",
-      "stockName": "大國鋼",
-      "firstSignalDate": "2026-11-20",
-      "strategyDataDate": "2026-11-20",
-      "trackingCreatedDate": "2026-11-20",
+      "stockCode": "6925",
+      "stockName": "意藍",
+      "firstSignalDate": "2026-12-03",
+      "strategyDataDate": "2026-12-03",
+      "trackingCreatedDate": "2026-12-03",
       "trackingOrigin": "LIVE_SIGNAL",
-      "lastUpdateDate": "2026-11-23",
+      "lastUpdateDate": "2026-12-03",
       "endDate": null,
       "endedAt": null,
       "endReason": "",
       "endPriority": null,
-      "maxHighDuringTracking": 41.85,
+      "maxHighDuringTracking": 142.0,
       "targetHitDate": null,
       "stopLossHitDate": null,
       "finalTrackingStatus": null,
-      "currentProfitPct": 1.01,
-      "maxProfitPct": 2.85,
-      "result": "",
-      "trackingStatus": "NEAR_TARGET",
-      "trackingStatusText": "接近目標，注意分批停利",
-      "originalStrategy": {
-        "originalStage": "回踩頸線不破",
-        "originalSignal": "回踩買點",
-        "originalNeckline": 39.3,
-        "originalWatchPrice": 39.85,
-        "originalBuyZoneLow": 40.09,
-        "originalBuyZoneHigh": 41.29,
-        "originalStopLoss": 38.12,
-        "originalTarget": 44.3,
-        "originalRiskReward": 2.57,
-        "originalSafetyScore": 100,
-        "originalMarketRegime": "STOP",
-        "originalMarketRegimeImpact": "STOP 停止進場"
-      },
-      "latestStatus": {
-        "latestClose": 41.1,
-        "latestHigh": 41.1,
-        "latestLow": 38.4,
-        "latestVolume": 2921962,
-        "latestMA5": 41.22,
-        "latestMA10": 39.51,
-        "latestMA20": 37.95,
-        "latestSafetyScore": 20,
-        "latestRiskReward": 3.14,
-        "latestMarketRegime": "STOP",
-        "latestSignal": "觀察",
-        "adjustedSignal": "取消新進場，只保留觀察",
-        "holderAction": "接近原始第一目標，準備分批停利。",
-        "cashAction": "接近目標，空手者不追高。",
-        "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
-        "latestDataDate": "2026-11-23"
-      },
-      "progress": {
-        "brokeNeckline": true,
-        "closeHeldNeckline": true,
-        "inBuyZone": true,
-        "aboveBuyZoneHigh": false,
-        "pullbackHeld": true,
-        "stopBroken": false,
-        "nearTarget": true,
-        "targetHit": false,
-        "patternFailed": false,
-        "expired": false,
-        "everBrokeNeckline": true,
-        "trackingDays": 2
-      },
-      "notes": {
-        "systemNotes": [
-          {
-            "date": "2026-11-20",
-            "text": "產生主升段安全觀察策略卡；安全分達 85 以上；風報比達 2 以上；距離頸線在 0%～5%；停損距離小於 5.5%"
-          },
-          {
-            "date": "2026-11-20",
-            "text": "今日重新出現新觀察訊號，但既有持股仍以原始策略為準。新策略僅供空手者參考。"
-          }
-        ],
-        "manualNote": ""
-      },
-      "trackingDates": [
-        "2026-11-20",
-        "2026-11-23"
-      ],
-      "statusHistory": [
-        {
-          "date": "2026-11-20",
-          "status": "PULLBACK_CONFIRM",
-          "close": 39.85,
-          "latestStatus": {
-            "latestClose": 39.85,
-            "latestHigh": 41.85,
-            "latestLow": 39.25,
-            "latestVolume": 5133309,
-            "latestMA5": 40.52,
-            "latestMA10": 39.18,
-            "latestMA20": 37.74,
-            "latestSafetyScore": 20,
-            "latestRiskReward": 3.14,
-            "latestMarketRegime": "STOP",
-            "latestSignal": "觀察",
-            "adjustedSignal": "取消新進場，只保留觀察",
-            "holderAction": "只看續抱、停利或停損，不新增部位。",
-            "cashAction": "停止新進場，先保留現金。",
-            "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
-            "latestDataDate": "2026-11-20"
-          }
-        },
-        {
-          "date": "2026-11-23",
-          "status": "NEAR_TARGET",
-          "close": 41.1,
-          "latestStatus": {
-            "latestClose": 41.1,
-            "latestHigh": 41.1,
-            "latestLow": 38.4,
-            "latestVolume": 2921962,
-            "latestMA5": 41.22,
-            "latestMA10": 39.51,
-            "latestMA20": 37.95,
-            "latestSafetyScore": 20,
-            "latestRiskReward": 3.14,
-            "latestMarketRegime": "STOP",
-            "latestSignal": "觀察",
-            "adjustedSignal": "取消新進場，只保留觀察",
-            "holderAction": "接近原始第一目標，準備分批停利。",
-            "cashAction": "接近目標，空手者不追高。",
-            "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
-            "latestDataDate": "2026-11-23"
-          }
-        }
-      ],
-      "manualRemoved": false,
-      "manualRemovedAt": null,
-      "maxCloseDuringTracking": 41.85,
-      "activeStop": 38.12,
-      "exitPriceBasis": "close",
-      "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
-    },
-    {
-      "trackingId": "台股:8455:2026-11-18",
-      "market": "台股",
-      "stockCode": "8455",
-      "stockName": "大拓-KY",
-      "firstSignalDate": "2026-11-18",
-      "strategyDataDate": "2026-11-18",
-      "trackingCreatedDate": "2026-11-18",
-      "trackingOrigin": "LIVE_SIGNAL",
-      "lastUpdateDate": "2026-11-23",
-      "endDate": null,
-      "endedAt": null,
-      "endReason": "",
-      "endPriority": null,
-      "maxHighDuringTracking": 36.5,
-      "targetHitDate": null,
-      "stopLossHitDate": null,
-      "finalTrackingStatus": null,
-      "currentProfitPct": -4.74,
-      "maxProfitPct": 8.49,
+      "currentProfitPct": -1.13,
+      "maxProfitPct": -1.13,
       "result": "",
       "trackingStatus": "WAIT_CONFIRM",
       "trackingStatusText": "接近買點，等待收盤確認",
       "originalStrategy": {
-        "originalStage": "突破第一根",
+        "originalStage": "突破確認",
         "originalSignal": "突破買點",
-        "originalNeckline": 32.5,
-        "originalWatchPrice": 35.1,
-        "originalBuyZoneLow": 33.15,
-        "originalBuyZoneHigh": 34.14,
-        "originalStopLoss": 31.52,
-        "originalTarget": 42.9,
-        "originalRiskReward": 2.18,
-        "originalSafetyScore": 0,
+        "originalNeckline": 141.5,
+        "originalWatchPrice": 142.0,
+        "originalBuyZoneLow": 141.5,
+        "originalBuyZoneHigh": 145.75,
+        "originalStopLoss": 138.67,
+        "originalTarget": 163.3,
+        "originalRiskReward": 4.91,
+        "originalSafetyScore": 80,
         "originalMarketRegime": "STOP",
         "originalMarketRegimeImpact": "STOP 停止進場"
       },
       "latestStatus": {
-        "latestClose": 32.05,
-        "latestHigh": 32.5,
-        "latestLow": 30.2,
-        "latestVolume": 33234,
-        "latestMA5": 33.34,
-        "latestMA10": 32.43,
-        "latestMA20": 30.55,
-        "latestSafetyScore": 20,
-        "latestRiskReward": 3.14,
+        "latestClose": 142.0,
+        "latestHigh": 145.0,
+        "latestLow": 130.0,
+        "latestVolume": 12798180,
+        "latestMA5": 128.1,
+        "latestMA10": 120.35,
+        "latestMA20": 111.43,
+        "latestSafetyScore": 80,
+        "latestRiskReward": 4.91,
         "latestMarketRegime": "STOP",
-        "latestSignal": "觀察",
+        "latestSignal": "突破買點",
         "adjustedSignal": "取消新進場，只保留觀察",
         "holderAction": "只看續抱、停利或停損，不新增部位。",
         "cashAction": "停止新進場，先保留現金。",
         "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
-        "latestDataDate": "2026-11-23"
+        "latestDataDate": "2026-12-03"
       },
       "progress": {
         "brokeNeckline": true,
-        "closeHeldNeckline": false,
-        "inBuyZone": false,
+        "closeHeldNeckline": true,
+        "inBuyZone": true,
         "aboveBuyZoneHigh": false,
         "pullbackHeld": false,
         "stopBroken": false,
@@ -2359,125 +1923,642 @@
         "patternFailed": false,
         "expired": false,
         "everBrokeNeckline": true,
-        "trackingDays": 4
+        "trackingDays": 1
       },
       "notes": {
         "systemNotes": [
           {
-            "date": "2026-11-18",
-            "text": "風報比達 2 以上"
-          },
-          {
-            "date": "2026-11-18",
-            "text": "今日重新出現新觀察訊號，但既有持股仍以原始策略為準。新策略僅供空手者參考。"
+            "date": "2026-12-03",
+            "text": "產生主升段安全觀察策略卡；風報比達 2 以上；距離頸線在 0%～5%；停損距離小於 5.5%"
           }
         ],
         "manualNote": ""
       },
       "trackingDates": [
-        "2026-11-18",
-        "2026-11-19",
-        "2026-11-20",
-        "2026-11-23"
+        "2026-12-03"
       ],
       "statusHistory": [
         {
-          "date": "2026-11-18",
-          "status": "PULLBACK_CONFIRM",
-          "close": 35.1,
+          "date": "2026-12-03",
+          "status": "WAIT_CONFIRM",
+          "close": 142.0,
           "latestStatus": {
-            "latestClose": 35.1,
-            "latestHigh": 35.1,
-            "latestLow": 30.55,
-            "latestVolume": 104021,
-            "latestMA5": 32.51,
-            "latestMA10": 31.76,
-            "latestMA20": 29.25,
-            "latestSafetyScore": 0,
-            "latestRiskReward": 2.18,
+            "latestClose": 142.0,
+            "latestHigh": 145.0,
+            "latestLow": 130.0,
+            "latestVolume": 12798180,
+            "latestMA5": 128.1,
+            "latestMA10": 120.35,
+            "latestMA20": 111.43,
+            "latestSafetyScore": 80,
+            "latestRiskReward": 4.91,
             "latestMarketRegime": "STOP",
             "latestSignal": "突破買點",
             "adjustedSignal": "取消新進場，只保留觀察",
             "holderAction": "只看續抱、停利或停損，不新增部位。",
             "cashAction": "停止新進場，先保留現金。",
             "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
-            "latestDataDate": "2026-11-18"
+            "latestDataDate": "2026-12-03"
           }
-        },
+        }
+      ],
+      "manualRemoved": false,
+      "manualRemovedAt": null,
+      "maxCloseDuringTracking": 142.0,
+      "activeStop": 138.67,
+      "exitPriceBasis": "close",
+      "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
+    },
+    {
+      "trackingId": "台股:7747:2026-12-03",
+      "market": "台股",
+      "stockCode": "7747",
+      "stockName": "昕奇雲端",
+      "firstSignalDate": "2026-12-03",
+      "strategyDataDate": "2026-12-03",
+      "trackingCreatedDate": "2026-12-03",
+      "trackingOrigin": "LEGACY_IMPORT",
+      "lastUpdateDate": "2026-12-03",
+      "endDate": null,
+      "endedAt": null,
+      "endReason": "",
+      "endPriority": null,
+      "maxHighDuringTracking": 123.0,
+      "targetHitDate": null,
+      "stopLossHitDate": null,
+      "finalTrackingStatus": null,
+      "currentProfitPct": 2.7,
+      "maxProfitPct": 2.7,
+      "result": "",
+      "trackingStatus": "PULLBACK_CONFIRM",
+      "trackingStatusText": "回踩不破，可持續追蹤",
+      "originalStrategy": {
+        "originalStage": "收盤突破前20日高點",
+        "originalSignal": "三燈通過，只觀察。",
+        "originalNeckline": 118.0,
+        "originalWatchPrice": 118.0,
+        "originalBuyZoneLow": 118.0,
+        "originalBuyZoneHigh": 121.54,
+        "originalStopLoss": 115.64,
+        "originalTarget": 141.45,
+        "originalRiskReward": 2.19,
+        "originalSafetyScore": 60,
+        "originalMarketRegime": "NO_DATA",
+        "originalMarketRegimeImpact": "資料不足"
+      },
+      "latestStatus": {
+        "latestClose": 123.0,
+        "latestHigh": 123.5,
+        "latestLow": 112.5,
+        "latestVolume": 154193,
+        "latestMA5": 112.5,
+        "latestMA10": 110.1,
+        "latestMA20": 109.95,
+        "latestSafetyScore": 60,
+        "latestRiskReward": 2.19,
+        "latestMarketRegime": "STOP",
+        "latestSignal": "突破買點",
+        "adjustedSignal": "取消新進場，只保留觀察",
+        "holderAction": "只看續抱、停利或停損，不新增部位。",
+        "cashAction": "停止新進場，先保留現金。",
+        "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
+        "latestDataDate": "2026-12-03"
+      },
+      "progress": {
+        "brokeNeckline": true,
+        "closeHeldNeckline": true,
+        "inBuyZone": true,
+        "aboveBuyZoneHigh": true,
+        "pullbackHeld": true,
+        "stopBroken": false,
+        "nearTarget": false,
+        "targetHit": false,
+        "patternFailed": false,
+        "expired": false,
+        "everBrokeNeckline": true,
+        "trackingDays": 1
+      },
+      "notes": {
+        "systemNotes": [
+          {
+            "date": "2026-12-03",
+            "text": "由舊版近 5 日策略紀錄建立追蹤，原始欄位以最早一筆保存。"
+          },
+          {
+            "date": "2026-12-03",
+            "text": "已匯入舊版近 5 日策略紀錄 1 筆，原始策略維持不變。"
+          },
+          {
+            "date": "2026-12-04",
+            "text": "已匯入舊版策略鎖定資料，原始策略維持不變。"
+          },
+          {
+            "date": "2026-12-03",
+            "text": "今日重新出現新觀察訊號，但既有持股仍以原始策略為準。新策略僅供空手者參考。"
+          }
+        ],
+        "manualNote": "",
+        "legacySnapshots": [
+          {
+            "date": "2026-12-03",
+            "market": "台股",
+            "code": "7747",
+            "name": "昕奇雲端",
+            "grade": "觀察",
+            "safeScore": 60,
+            "riskRewardRatio": 2.19,
+            "category": "收盤突破前20日高點",
+            "close": 123.0,
+            "neckline": 118.0,
+            "buyLow": 118.0,
+            "buyHigh": 121.54,
+            "stopLoss": 115.64,
+            "target": 141.45,
+            "action": "三燈通過，只觀察。"
+          }
+        ],
+        "legacyLock": {
+          "strategyDate": "2026-12-03",
+          "market": "台股",
+          "code": "7747",
+          "name": "昕奇雲端",
+          "originalStage": "突破確認",
+          "originalSignal": "策略追蹤中",
+          "originalNeckline": 118.0,
+          "originalBuyLow": 118.0,
+          "originalBuyHigh": 121.54,
+          "originalStopLoss": 115.64,
+          "originalTarget": 141.45,
+          "legacyStatus": "active",
+          "trackingStatus": "策略追蹤中",
+          "updatedAt": "2026-12-04 13:01:29"
+        }
+      },
+      "trackingDates": [
+        "2026-12-03"
+      ],
+      "statusHistory": [
         {
-          "date": "2026-11-19",
-          "status": "WAIT_CONFIRM",
-          "close": 35.0,
+          "date": "2026-12-03",
+          "status": "PULLBACK_CONFIRM",
+          "close": 123.0,
           "latestStatus": {
-            "latestClose": 35.0,
-            "latestHigh": 36.5,
-            "latestLow": 34.1,
-            "latestVolume": 78789,
-            "latestMA5": 33.55,
-            "latestMA10": 32.38,
-            "latestMA20": 29.77,
-            "latestSafetyScore": 85,
-            "latestRiskReward": 7.17,
+            "latestClose": 123.0,
+            "latestHigh": 123.5,
+            "latestLow": 112.5,
+            "latestVolume": 154193,
+            "latestMA5": 112.5,
+            "latestMA10": 110.1,
+            "latestMA20": 109.95,
+            "latestSafetyScore": 60,
+            "latestRiskReward": 2.19,
+            "latestMarketRegime": "STOP",
+            "latestSignal": "突破買點",
+            "adjustedSignal": "取消新進場，只保留觀察",
+            "holderAction": "只看續抱、停利或停損，不新增部位。",
+            "cashAction": "停止新進場，先保留現金。",
+            "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
+            "latestDataDate": "2026-12-03"
+          }
+        }
+      ],
+      "manualRemoved": false,
+      "manualRemovedAt": null,
+      "maxCloseDuringTracking": 123.0,
+      "activeStop": 115.64,
+      "exitPriceBasis": "close",
+      "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
+    },
+    {
+      "trackingId": "台股:8024:2026-12-03",
+      "market": "台股",
+      "stockCode": "8024",
+      "stockName": "佑華",
+      "firstSignalDate": "2026-12-03",
+      "strategyDataDate": "2026-12-03",
+      "trackingCreatedDate": "2026-12-03",
+      "trackingOrigin": "LIVE_SIGNAL",
+      "lastUpdateDate": "2026-12-03",
+      "endDate": null,
+      "endedAt": null,
+      "endReason": "",
+      "endPriority": null,
+      "maxHighDuringTracking": 11.3,
+      "targetHitDate": null,
+      "stopLossHitDate": null,
+      "finalTrackingStatus": null,
+      "currentProfitPct": -1.05,
+      "maxProfitPct": -1.05,
+      "result": "",
+      "trackingStatus": "WAIT_CONFIRM",
+      "trackingStatusText": "接近買點，等待收盤確認",
+      "originalStrategy": {
+        "originalStage": "突破確認",
+        "originalSignal": "突破買點",
+        "originalNeckline": 11.25,
+        "originalWatchPrice": 11.3,
+        "originalBuyZoneLow": 11.25,
+        "originalBuyZoneHigh": 11.59,
+        "originalStopLoss": 11.03,
+        "originalTarget": 12.99,
+        "originalRiskReward": 4.77,
+        "originalSafetyScore": 60,
+        "originalMarketRegime": "STOP",
+        "originalMarketRegimeImpact": "STOP 停止進場"
+      },
+      "latestStatus": {
+        "latestClose": 11.3,
+        "latestHigh": 11.3,
+        "latestLow": 10.3,
+        "latestVolume": 201068,
+        "latestMA5": 9.6,
+        "latestMA10": 9.04,
+        "latestMA20": 9.59,
+        "latestSafetyScore": 60,
+        "latestRiskReward": 4.77,
+        "latestMarketRegime": "STOP",
+        "latestSignal": "突破買點",
+        "adjustedSignal": "取消新進場，只保留觀察",
+        "holderAction": "只看續抱、停利或停損，不新增部位。",
+        "cashAction": "停止新進場，先保留現金。",
+        "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
+        "latestDataDate": "2026-12-03"
+      },
+      "progress": {
+        "brokeNeckline": true,
+        "closeHeldNeckline": true,
+        "inBuyZone": true,
+        "aboveBuyZoneHigh": false,
+        "pullbackHeld": false,
+        "stopBroken": false,
+        "nearTarget": false,
+        "targetHit": false,
+        "patternFailed": false,
+        "expired": false,
+        "everBrokeNeckline": true,
+        "trackingDays": 1
+      },
+      "notes": {
+        "systemNotes": [
+          {
+            "date": "2026-12-03",
+            "text": "產生主升段安全觀察策略卡；風報比達 2 以上；距離頸線在 0%～5%；停損距離小於 5.5%"
+          }
+        ],
+        "manualNote": ""
+      },
+      "trackingDates": [
+        "2026-12-03"
+      ],
+      "statusHistory": [
+        {
+          "date": "2026-12-03",
+          "status": "WAIT_CONFIRM",
+          "close": 11.3,
+          "latestStatus": {
+            "latestClose": 11.3,
+            "latestHigh": 11.3,
+            "latestLow": 10.3,
+            "latestVolume": 201068,
+            "latestMA5": 9.6,
+            "latestMA10": 9.04,
+            "latestMA20": 9.59,
+            "latestSafetyScore": 60,
+            "latestRiskReward": 4.77,
+            "latestMarketRegime": "STOP",
+            "latestSignal": "突破買點",
+            "adjustedSignal": "取消新進場，只保留觀察",
+            "holderAction": "只看續抱、停利或停損，不新增部位。",
+            "cashAction": "停止新進場，先保留現金。",
+            "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
+            "latestDataDate": "2026-12-03"
+          }
+        }
+      ],
+      "manualRemoved": false,
+      "manualRemovedAt": null,
+      "maxCloseDuringTracking": 11.3,
+      "activeStop": 11.03,
+      "exitPriceBasis": "close",
+      "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
+    },
+    {
+      "trackingId": "台股:8432:2026-12-03",
+      "market": "台股",
+      "stockCode": "8432",
+      "stockName": "東生華",
+      "firstSignalDate": "2026-12-03",
+      "strategyDataDate": "2026-12-03",
+      "trackingCreatedDate": "2026-12-03",
+      "trackingOrigin": "LEGACY_IMPORT",
+      "lastUpdateDate": "2026-12-03",
+      "endDate": null,
+      "endedAt": null,
+      "endReason": "",
+      "endPriority": null,
+      "maxHighDuringTracking": 64.3,
+      "targetHitDate": null,
+      "stopLossHitDate": null,
+      "finalTrackingStatus": null,
+      "currentProfitPct": 1.93,
+      "maxProfitPct": 1.93,
+      "result": "",
+      "trackingStatus": "PULLBACK_CONFIRM",
+      "trackingStatusText": "回踩不破，可持續追蹤",
+      "originalStrategy": {
+        "originalStage": "突破後縮量回測支撐",
+        "originalSignal": "四燈通過。缺的那一燈未過或未核實，不是正式訊號。",
+        "originalNeckline": 63.4,
+        "originalWatchPrice": 63.4,
+        "originalBuyZoneLow": 62.13,
+        "originalBuyZoneHigh": 64.03,
+        "originalStopLoss": 62.13,
+        "originalTarget": 73.94,
+        "originalRiskReward": 3.64,
+        "originalSafetyScore": 80,
+        "originalMarketRegime": "NO_DATA",
+        "originalMarketRegimeImpact": "資料不足"
+      },
+      "latestStatus": {
+        "latestClose": 64.3,
+        "latestHigh": 66.0,
+        "latestLow": 64.0,
+        "latestVolume": 212996,
+        "latestMA5": 65.4,
+        "latestMA10": 63.02,
+        "latestMA20": 61.99,
+        "latestSafetyScore": 80,
+        "latestRiskReward": 3.64,
+        "latestMarketRegime": "STOP",
+        "latestSignal": "回踩買點",
+        "adjustedSignal": "取消新進場，只保留觀察",
+        "holderAction": "只看續抱、停利或停損，不新增部位。",
+        "cashAction": "停止新進場，先保留現金。",
+        "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
+        "latestDataDate": "2026-12-03"
+      },
+      "progress": {
+        "brokeNeckline": true,
+        "closeHeldNeckline": true,
+        "inBuyZone": true,
+        "aboveBuyZoneHigh": true,
+        "pullbackHeld": true,
+        "stopBroken": false,
+        "nearTarget": false,
+        "targetHit": false,
+        "patternFailed": false,
+        "expired": false,
+        "everBrokeNeckline": true,
+        "trackingDays": 1
+      },
+      "notes": {
+        "systemNotes": [
+          {
+            "date": "2026-12-03",
+            "text": "由舊版近 5 日策略紀錄建立追蹤，原始欄位以最早一筆保存。"
+          },
+          {
+            "date": "2026-12-03",
+            "text": "已匯入舊版近 5 日策略紀錄 1 筆，原始策略維持不變。"
+          },
+          {
+            "date": "2026-12-04",
+            "text": "已匯入舊版策略鎖定資料，原始策略維持不變。"
+          },
+          {
+            "date": "2026-12-03",
+            "text": "今日重新出現新觀察訊號，但既有持股仍以原始策略為準。新策略僅供空手者參考。"
+          }
+        ],
+        "manualNote": "",
+        "legacySnapshots": [
+          {
+            "date": "2026-12-03",
+            "market": "台股",
+            "code": "8432",
+            "name": "東生華",
+            "grade": "觀察",
+            "safeScore": 80,
+            "riskRewardRatio": 3.64,
+            "category": "突破後縮量回測支撐",
+            "close": 64.3,
+            "neckline": 63.4,
+            "buyLow": 62.13,
+            "buyHigh": 64.03,
+            "stopLoss": 62.13,
+            "target": 73.94,
+            "action": "四燈通過。缺的那一燈未過或未核實，不是正式訊號。"
+          }
+        ],
+        "legacyLock": {
+          "strategyDate": "2026-12-03",
+          "market": "台股",
+          "code": "8432",
+          "name": "東生華",
+          "originalStage": "回踩確認",
+          "originalSignal": "策略追蹤中",
+          "originalNeckline": 63.4,
+          "originalBuyLow": 62.13,
+          "originalBuyHigh": 64.03,
+          "originalStopLoss": 62.13,
+          "originalTarget": 73.94,
+          "legacyStatus": "active",
+          "trackingStatus": "策略追蹤中",
+          "updatedAt": "2026-12-04 13:01:28"
+        }
+      },
+      "trackingDates": [
+        "2026-12-03"
+      ],
+      "statusHistory": [
+        {
+          "date": "2026-12-03",
+          "status": "PULLBACK_CONFIRM",
+          "close": 64.3,
+          "latestStatus": {
+            "latestClose": 64.3,
+            "latestHigh": 66.0,
+            "latestLow": 64.0,
+            "latestVolume": 212996,
+            "latestMA5": 65.4,
+            "latestMA10": 63.02,
+            "latestMA20": 61.99,
+            "latestSafetyScore": 80,
+            "latestRiskReward": 3.64,
             "latestMarketRegime": "STOP",
             "latestSignal": "回踩買點",
             "adjustedSignal": "取消新進場，只保留觀察",
             "holderAction": "只看續抱、停利或停損，不新增部位。",
             "cashAction": "停止新進場，先保留現金。",
             "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
-            "latestDataDate": "2026-11-19"
-          }
-        },
-        {
-          "date": "2026-11-20",
-          "status": "PULLBACK_CONFIRM",
-          "close": 32.6,
-          "latestStatus": {
-            "latestClose": 32.6,
-            "latestHigh": 32.9,
-            "latestLow": 31.5,
-            "latestVolume": 78181,
-            "latestMA5": 33.81,
-            "latestMA10": 32.48,
-            "latestMA20": 30.17,
-            "latestSafetyScore": 20,
-            "latestRiskReward": 3.14,
-            "latestMarketRegime": "STOP",
-            "latestSignal": "觀察",
-            "adjustedSignal": "取消新進場，只保留觀察",
-            "holderAction": "只看續抱、停利或停損，不新增部位。",
-            "cashAction": "停止新進場，先保留現金。",
-            "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
-            "latestDataDate": "2026-11-20"
-          }
-        },
-        {
-          "date": "2026-11-23",
-          "status": "WAIT_CONFIRM",
-          "close": 32.05,
-          "latestStatus": {
-            "latestClose": 32.05,
-            "latestHigh": 32.5,
-            "latestLow": 30.2,
-            "latestVolume": 33234,
-            "latestMA5": 33.34,
-            "latestMA10": 32.43,
-            "latestMA20": 30.55,
-            "latestSafetyScore": 20,
-            "latestRiskReward": 3.14,
-            "latestMarketRegime": "STOP",
-            "latestSignal": "觀察",
-            "adjustedSignal": "取消新進場，只保留觀察",
-            "holderAction": "只看續抱、停利或停損，不新增部位。",
-            "cashAction": "停止新進場，先保留現金。",
-            "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
-            "latestDataDate": "2026-11-23"
+            "latestDataDate": "2026-12-03"
           }
         }
       ],
       "manualRemoved": false,
       "manualRemovedAt": null,
-      "maxCloseDuringTracking": 36.5,
-      "activeStop": 31.52,
+      "maxCloseDuringTracking": 64.3,
+      "activeStop": 62.13,
+      "exitPriceBasis": "close",
+      "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
+    },
+    {
+      "trackingId": "台股:9949:2026-12-03",
+      "market": "台股",
+      "stockCode": "9949",
+      "stockName": "琉園",
+      "firstSignalDate": "2026-12-03",
+      "strategyDataDate": "2026-12-03",
+      "trackingCreatedDate": "2026-12-03",
+      "trackingOrigin": "LEGACY_IMPORT",
+      "lastUpdateDate": "2026-12-03",
+      "endDate": null,
+      "endedAt": null,
+      "endReason": "",
+      "endPriority": null,
+      "maxHighDuringTracking": 25.05,
+      "targetHitDate": null,
+      "stopLossHitDate": null,
+      "finalTrackingStatus": null,
+      "currentProfitPct": 0.12,
+      "maxProfitPct": 0.12,
+      "result": "",
+      "trackingStatus": "PULLBACK_CONFIRM",
+      "trackingStatusText": "回踩不破，可持續追蹤",
+      "originalStrategy": {
+        "originalStage": "收盤突破前20日高點",
+        "originalSignal": "三燈通過，只觀察。",
+        "originalNeckline": 24.65,
+        "originalWatchPrice": 25.05,
+        "originalBuyZoneLow": 24.65,
+        "originalBuyZoneHigh": 25.39,
+        "originalStopLoss": 24.16,
+        "originalTarget": 28.81,
+        "originalRiskReward": 3.47,
+        "originalSafetyScore": 60,
+        "originalMarketRegime": "NO_DATA",
+        "originalMarketRegimeImpact": "資料不足"
+      },
+      "latestStatus": {
+        "latestClose": 25.05,
+        "latestHigh": 25.1,
+        "latestLow": 24.6,
+        "latestVolume": 936223,
+        "latestMA5": 23.97,
+        "latestMA10": 23.77,
+        "latestMA20": 23.9,
+        "latestSafetyScore": 60,
+        "latestRiskReward": 3.47,
+        "latestMarketRegime": "STOP",
+        "latestSignal": "突破買點",
+        "adjustedSignal": "取消新進場，只保留觀察",
+        "holderAction": "只看續抱、停利或停損，不新增部位。",
+        "cashAction": "停止新進場，先保留現金。",
+        "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
+        "latestDataDate": "2026-12-03"
+      },
+      "progress": {
+        "brokeNeckline": true,
+        "closeHeldNeckline": true,
+        "inBuyZone": true,
+        "aboveBuyZoneHigh": false,
+        "pullbackHeld": true,
+        "stopBroken": false,
+        "nearTarget": false,
+        "targetHit": false,
+        "patternFailed": false,
+        "expired": false,
+        "everBrokeNeckline": true,
+        "trackingDays": 1
+      },
+      "notes": {
+        "systemNotes": [
+          {
+            "date": "2026-12-03",
+            "text": "由舊版近 5 日策略紀錄建立追蹤，原始欄位以最早一筆保存。"
+          },
+          {
+            "date": "2026-12-03",
+            "text": "已匯入舊版近 5 日策略紀錄 1 筆，原始策略維持不變。"
+          },
+          {
+            "date": "2026-12-04",
+            "text": "已匯入舊版策略鎖定資料，原始策略維持不變。"
+          },
+          {
+            "date": "2026-12-03",
+            "text": "今日重新出現新觀察訊號，但既有持股仍以原始策略為準。新策略僅供空手者參考。"
+          }
+        ],
+        "manualNote": "",
+        "legacySnapshots": [
+          {
+            "date": "2026-12-03",
+            "market": "台股",
+            "code": "9949",
+            "name": "琉園",
+            "grade": "觀察",
+            "safeScore": 60,
+            "riskRewardRatio": 3.47,
+            "category": "收盤突破前20日高點",
+            "close": 25.05,
+            "neckline": 24.65,
+            "buyLow": 24.65,
+            "buyHigh": 25.39,
+            "stopLoss": 24.16,
+            "target": 28.81,
+            "action": "三燈通過，只觀察。"
+          }
+        ],
+        "legacyLock": {
+          "strategyDate": "2026-12-03",
+          "market": "台股",
+          "code": "9949",
+          "name": "琉園",
+          "originalStage": "突破確認",
+          "originalSignal": "策略追蹤中",
+          "originalNeckline": 24.65,
+          "originalBuyLow": 24.65,
+          "originalBuyHigh": 25.39,
+          "originalStopLoss": 24.16,
+          "originalTarget": 28.81,
+          "legacyStatus": "active",
+          "trackingStatus": "策略追蹤中",
+          "updatedAt": "2026-12-04 13:01:29"
+        }
+      },
+      "trackingDates": [
+        "2026-12-03"
+      ],
+      "statusHistory": [
+        {
+          "date": "2026-12-03",
+          "status": "PULLBACK_CONFIRM",
+          "close": 25.05,
+          "latestStatus": {
+            "latestClose": 25.05,
+            "latestHigh": 25.1,
+            "latestLow": 24.6,
+            "latestVolume": 936223,
+            "latestMA5": 23.97,
+            "latestMA10": 23.77,
+            "latestMA20": 23.9,
+            "latestSafetyScore": 60,
+            "latestRiskReward": 3.47,
+            "latestMarketRegime": "STOP",
+            "latestSignal": "突破買點",
+            "adjustedSignal": "取消新進場，只保留觀察",
+            "holderAction": "只看續抱、停利或停損，不新增部位。",
+            "cashAction": "停止新進場，先保留現金。",
+            "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
+            "latestDataDate": "2026-12-03"
+          }
+        }
+      ],
+      "manualRemoved": false,
+      "manualRemovedAt": null,
+      "maxCloseDuringTracking": 25.05,
+      "activeStop": 24.16,
       "exitPriceBasis": "close",
       "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
     },
@@ -4555,10 +4636,35 @@
           {
             "date": "2026-10-06",
             "text": "已匯入舊版近 5 日策略紀錄 1 筆，原始策略維持不變。"
+          },
+          {
+            "date": "2026-12-03",
+            "text": "已匯入舊版近 5 日策略紀錄 1 筆，原始策略維持不變。"
+          },
+          {
+            "date": "2026-12-04",
+            "text": "已匯入舊版策略鎖定資料，原始策略維持不變。"
           }
         ],
         "manualNote": "",
         "legacySnapshots": [
+          {
+            "date": "2026-12-03",
+            "market": "台股",
+            "code": "6190",
+            "name": "萬泰科",
+            "grade": "觀察",
+            "safeScore": 60,
+            "riskRewardRatio": 2.65,
+            "category": "收盤突破前20日高點",
+            "close": 79.2,
+            "neckline": 76.9,
+            "buyLow": 76.9,
+            "buyHigh": 79.21,
+            "stopLoss": 75.36,
+            "target": 91.08,
+            "action": "三燈通過，只觀察。"
+          },
           {
             "date": "2026-10-06",
             "market": "台股",
@@ -4627,7 +4733,23 @@
             "target": 155.45,
             "action": "距離頸線或前高過遠，禁止追高"
           }
-        ]
+        ],
+        "legacyLock": {
+          "strategyDate": "2026-12-03",
+          "market": "台股",
+          "code": "6190",
+          "name": "萬泰科",
+          "originalStage": "突破確認",
+          "originalSignal": "策略追蹤中",
+          "originalNeckline": 76.9,
+          "originalBuyLow": 76.9,
+          "originalBuyHigh": 79.21,
+          "originalStopLoss": 75.36,
+          "originalTarget": 91.08,
+          "legacyStatus": "active",
+          "trackingStatus": "策略追蹤中",
+          "updatedAt": "2026-12-04 13:01:29"
+        }
       },
       "trackingDates": [
         "2026-06-03",
@@ -48196,10 +48318,31 @@
           {
             "date": "2026-11-17",
             "text": "已匯入舊版近 5 日策略紀錄 1 筆，原始策略維持不變。"
+          },
+          {
+            "date": "2026-12-03",
+            "text": "已匯入舊版近 5 日策略紀錄 1 筆，原始策略維持不變。"
           }
         ],
         "manualNote": "",
         "legacySnapshots": [
+          {
+            "date": "2026-12-03",
+            "market": "台股",
+            "code": "6870",
+            "name": "騰雲",
+            "grade": "觀察",
+            "safeScore": 60,
+            "riskRewardRatio": 3.14,
+            "category": "收盤突破前20日高點",
+            "close": 659.0,
+            "neckline": 606.0,
+            "buyLow": 606.0,
+            "buyHigh": 624.18,
+            "stopLoss": 632.64,
+            "target": 757.85,
+            "action": "三燈通過，只觀察。"
+          },
           {
             "date": "2026-11-17",
             "market": "台股",
@@ -49239,10 +49382,35 @@
           {
             "date": "2026-06-29",
             "text": "追蹤期間曾接近原始目標，可檢討停利規則。"
+          },
+          {
+            "date": "2026-12-03",
+            "text": "已匯入舊版近 5 日策略紀錄 1 筆，原始策略維持不變。"
+          },
+          {
+            "date": "2026-12-04",
+            "text": "已匯入舊版策略鎖定資料，原始策略維持不變。"
           }
         ],
         "manualNote": "",
         "legacySnapshots": [
+          {
+            "date": "2026-12-03",
+            "market": "台股",
+            "code": "8024",
+            "name": "佑華",
+            "grade": "觀察",
+            "safeScore": 60,
+            "riskRewardRatio": 4.77,
+            "category": "收盤突破前20日高點",
+            "close": 11.3,
+            "neckline": 11.25,
+            "buyLow": 11.25,
+            "buyHigh": 11.59,
+            "stopLoss": 11.03,
+            "target": 12.99,
+            "action": "三燈通過，只觀察。"
+          },
           {
             "date": "2026-06-26",
             "market": "台股",
@@ -49260,7 +49428,23 @@
             "target": 18.7,
             "action": "已漲遠或接近目標，空手不追；持有者依策略分批處理。"
           }
-        ]
+        ],
+        "legacyLock": {
+          "strategyDate": "2026-12-03",
+          "market": "台股",
+          "code": "8024",
+          "name": "佑華",
+          "originalStage": "突破確認",
+          "originalSignal": "策略追蹤中",
+          "originalNeckline": 11.25,
+          "originalBuyLow": 11.25,
+          "originalBuyHigh": 11.59,
+          "originalStopLoss": 11.03,
+          "originalTarget": 12.99,
+          "legacyStatus": "active",
+          "trackingStatus": "策略追蹤中",
+          "updatedAt": "2026-12-04 13:01:28"
+        }
       },
       "trackingDates": [
         "2026-06-26",
@@ -156382,10 +156566,31 @@
           {
             "date": "2026-10-14",
             "text": "追蹤期間曾接近原始目標，可檢討停利規則。"
+          },
+          {
+            "date": "2026-12-03",
+            "text": "已匯入舊版近 5 日策略紀錄 1 筆，原始策略維持不變。"
           }
         ],
         "manualNote": "",
         "legacySnapshots": [
+          {
+            "date": "2026-12-03",
+            "market": "台股",
+            "code": "6925",
+            "name": "意藍",
+            "grade": "觀察",
+            "safeScore": 80,
+            "riskRewardRatio": 4.91,
+            "category": "收盤突破前20日高點",
+            "close": 142.0,
+            "neckline": 141.5,
+            "buyLow": 141.5,
+            "buyHigh": 145.75,
+            "stopLoss": 138.67,
+            "target": 163.3,
+            "action": "四燈通過。缺的那一燈未過或未核實，不是正式訊號。"
+          },
           {
             "date": "2026-11-09",
             "market": "台股",
@@ -175867,7 +176072,7 @@
       "firstSignalDate": "2026-10-12",
       "strategyDataDate": "2026-10-12",
       "trackingCreatedDate": "2026-10-12",
-      "trackingOrigin": "LIVE_SIGNAL",
+      "trackingOrigin": "LEGACY_IMPORT",
       "lastUpdateDate": "2026-10-22",
       "endDate": "2026-10-27",
       "endedAt": "2026-10-27",
@@ -175961,9 +176166,52 @@
           {
             "date": "2026-10-22",
             "text": "今日重新出現新觀察訊號，但既有持股仍以原始策略為準。新策略僅供空手者參考。"
+          },
+          {
+            "date": "2026-12-03",
+            "text": "已匯入舊版近 5 日策略紀錄 1 筆，原始策略維持不變。"
+          },
+          {
+            "date": "2026-12-04",
+            "text": "已匯入舊版策略鎖定資料，原始策略維持不變。"
           }
         ],
-        "manualNote": ""
+        "manualNote": "",
+        "legacySnapshots": [
+          {
+            "date": "2026-12-03",
+            "market": "台股",
+            "code": "2367",
+            "name": "燿華",
+            "grade": "觀察",
+            "safeScore": 60,
+            "riskRewardRatio": 3.63,
+            "category": "收盤突破前20日高點",
+            "close": 46.0,
+            "neckline": 45.35,
+            "buyLow": 45.35,
+            "buyHigh": 46.71,
+            "stopLoss": 44.44,
+            "target": 52.9,
+            "action": "三燈通過，只觀察。"
+          }
+        ],
+        "legacyLock": {
+          "strategyDate": "2026-12-03",
+          "market": "台股",
+          "code": "2367",
+          "name": "燿華",
+          "originalStage": "突破確認",
+          "originalSignal": "策略追蹤中",
+          "originalNeckline": 45.35,
+          "originalBuyLow": 45.35,
+          "originalBuyHigh": 46.71,
+          "originalStopLoss": 44.44,
+          "originalTarget": 52.9,
+          "legacyStatus": "active",
+          "trackingStatus": "策略追蹤中",
+          "updatedAt": "2026-12-04 13:01:29"
+        }
       },
       "trackingDates": [
         "2026-10-12",
@@ -245501,6 +245749,151 @@
       "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
     },
     {
+      "trackingId": "台股:1477:2026-11-20",
+      "market": "台股",
+      "stockCode": "1477",
+      "stockName": "聚陽",
+      "firstSignalDate": "2026-11-20",
+      "strategyDataDate": "2026-11-20",
+      "trackingCreatedDate": "2026-11-20",
+      "trackingOrigin": "LIVE_SIGNAL",
+      "lastUpdateDate": "2026-11-23",
+      "endDate": "2026-12-02",
+      "endedAt": "2026-12-02",
+      "endReason": "追蹤期間曾達原始目標，完成追蹤",
+      "endPriority": "TARGET_FIRST",
+      "maxHighDuringTracking": 265.0,
+      "targetHitDate": "2026-12-02",
+      "stopLossHitDate": "2026-12-04",
+      "finalTrackingStatus": "TARGET_HIT",
+      "currentProfitPct": -2.08,
+      "maxProfitPct": 17.15,
+      "result": "目標達成",
+      "trackingStatus": "TARGET_HIT",
+      "trackingStatusText": "目標達成，完成追蹤",
+      "originalStrategy": {
+        "originalStage": "回踩頸線不破",
+        "originalSignal": "回踩買點",
+        "originalNeckline": 218.5,
+        "originalWatchPrice": 220.0,
+        "originalBuyZoneLow": 222.87,
+        "originalBuyZoneHigh": 229.56,
+        "originalStopLoss": 211.94,
+        "originalTarget": 248.5,
+        "originalRiskReward": 3.54,
+        "originalSafetyScore": 100,
+        "originalMarketRegime": "STOP",
+        "originalMarketRegimeImpact": "STOP 停止進場"
+      },
+      "latestStatus": {
+        "latestClose": 221.5,
+        "latestHigh": 223.0,
+        "latestLow": 216.5,
+        "latestVolume": 1869153,
+        "latestMA5": 223.2,
+        "latestMA10": 221.0,
+        "latestMA20": 214.7,
+        "latestSafetyScore": 60,
+        "latestRiskReward": 3.68,
+        "latestMarketRegime": "STOP",
+        "latestSignal": "回踩買點",
+        "adjustedSignal": "取消新進場，只保留觀察",
+        "holderAction": "只看續抱、停利或停損，不新增部位。",
+        "cashAction": "停止新進場，先保留現金。",
+        "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
+        "latestDataDate": "2026-11-23"
+      },
+      "progress": {
+        "brokeNeckline": true,
+        "closeHeldNeckline": true,
+        "inBuyZone": true,
+        "aboveBuyZoneHigh": false,
+        "pullbackHeld": true,
+        "stopBroken": true,
+        "nearTarget": true,
+        "targetHit": true,
+        "patternFailed": false,
+        "expired": false,
+        "everBrokeNeckline": true,
+        "trackingDays": 2
+      },
+      "notes": {
+        "systemNotes": [
+          {
+            "date": "2026-11-20",
+            "text": "產生主升段安全觀察策略卡；安全分達 85 以上；風報比達 2 以上；距離頸線在 0%～5%；停損距離小於 5.5%"
+          },
+          {
+            "date": "2026-11-20",
+            "text": "今日重新出現新觀察訊號，但既有持股仍以原始策略為準。新策略僅供空手者參考。"
+          },
+          {
+            "date": "2026-11-23",
+            "text": "今日重新出現新觀察訊號，但既有持股仍以原始策略為準。新策略僅供空手者參考。"
+          }
+        ],
+        "manualNote": ""
+      },
+      "trackingDates": [
+        "2026-11-20",
+        "2026-11-23"
+      ],
+      "statusHistory": [
+        {
+          "date": "2026-11-20",
+          "status": "PULLBACK_CONFIRM",
+          "close": 220.0,
+          "latestStatus": {
+            "latestClose": 220.0,
+            "latestHigh": 226.5,
+            "latestLow": 219.0,
+            "latestVolume": 4420338,
+            "latestMA5": 223.8,
+            "latestMA10": 220.45,
+            "latestMA20": 214.07,
+            "latestSafetyScore": 20,
+            "latestRiskReward": 4.43,
+            "latestMarketRegime": "STOP",
+            "latestSignal": "觀察",
+            "adjustedSignal": "取消新進場，只保留觀察",
+            "holderAction": "只看續抱、停利或停損，不新增部位。",
+            "cashAction": "停止新進場，先保留現金。",
+            "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
+            "latestDataDate": "2026-11-20"
+          }
+        },
+        {
+          "date": "2026-11-23",
+          "status": "PULLBACK_CONFIRM",
+          "close": 221.5,
+          "latestStatus": {
+            "latestClose": 221.5,
+            "latestHigh": 223.0,
+            "latestLow": 216.5,
+            "latestVolume": 1869153,
+            "latestMA5": 223.2,
+            "latestMA10": 221.0,
+            "latestMA20": 214.7,
+            "latestSafetyScore": 60,
+            "latestRiskReward": 3.68,
+            "latestMarketRegime": "STOP",
+            "latestSignal": "回踩買點",
+            "adjustedSignal": "取消新進場，只保留觀察",
+            "holderAction": "只看續抱、停利或停損，不新增部位。",
+            "cashAction": "停止新進場，先保留現金。",
+            "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
+            "latestDataDate": "2026-11-23"
+          }
+        }
+      ],
+      "manualRemoved": false,
+      "manualRemovedAt": null,
+      "maxCloseDuringTracking": 265.0,
+      "activeStop": 254.4,
+      "exitPriceBasis": "close",
+      "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
+    },
+    {
       "trackingId": "台股:2207:2026-08-13",
       "market": "台股",
       "stockCode": "2207",
@@ -247158,6 +247551,1232 @@
       "manualRemovedAt": null,
       "maxCloseDuringTracking": 556.0,
       "activeStop": 505.37,
+      "exitPriceBasis": "close",
+      "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
+    },
+    {
+      "trackingId": "台股:5457:2026-11-23",
+      "market": "台股",
+      "stockCode": "5457",
+      "stockName": "宣德",
+      "firstSignalDate": "2026-11-23",
+      "strategyDataDate": "2026-11-23",
+      "trackingCreatedDate": "2026-11-23",
+      "trackingOrigin": "LEGACY_IMPORT",
+      "lastUpdateDate": "2026-11-23",
+      "endDate": "2026-11-25",
+      "endedAt": "2026-11-25",
+      "endReason": "跌破原始停損，型態失敗",
+      "endPriority": "STOP_FIRST",
+      "maxHighDuringTracking": 32.7,
+      "targetHitDate": "2026-11-27",
+      "stopLossHitDate": "2026-11-25",
+      "finalTrackingStatus": "FAILED",
+      "currentProfitPct": 4.97,
+      "maxProfitPct": 31.51,
+      "result": "型態失敗",
+      "trackingStatus": "FAILED",
+      "trackingStatusText": "型態失敗，移出追蹤",
+      "originalStrategy": {
+        "originalStage": "收盤突破前20日高點",
+        "originalSignal": "三燈通過，只觀察。",
+        "originalNeckline": 24.5,
+        "originalWatchPrice": 24.5,
+        "originalBuyZoneLow": 24.5,
+        "originalBuyZoneHigh": 25.23,
+        "originalStopLoss": 25.06,
+        "originalTarget": 30.02,
+        "originalRiskReward": 3.14,
+        "originalSafetyScore": 60,
+        "originalMarketRegime": "NO_DATA",
+        "originalMarketRegimeImpact": "資料不足"
+      },
+      "latestStatus": {
+        "latestClose": 26.1,
+        "latestHigh": 26.1,
+        "latestLow": 22.15,
+        "latestVolume": 9467001,
+        "latestMA5": 22.92,
+        "latestMA10": 21.55,
+        "latestMA20": 21.6,
+        "latestSafetyScore": 60,
+        "latestRiskReward": 3.14,
+        "latestMarketRegime": "STOP",
+        "latestSignal": "突破買點",
+        "adjustedSignal": "取消新進場，只保留觀察",
+        "holderAction": "只看續抱、停利或停損，不新增部位。",
+        "cashAction": "停止新進場，先保留現金。",
+        "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
+        "latestDataDate": "2026-11-23"
+      },
+      "progress": {
+        "brokeNeckline": true,
+        "closeHeldNeckline": true,
+        "inBuyZone": true,
+        "aboveBuyZoneHigh": true,
+        "pullbackHeld": true,
+        "stopBroken": true,
+        "nearTarget": true,
+        "targetHit": true,
+        "patternFailed": true,
+        "expired": false,
+        "everBrokeNeckline": true,
+        "trackingDays": 1
+      },
+      "notes": {
+        "systemNotes": [
+          {
+            "date": "2026-11-23",
+            "text": "由舊版近 5 日策略紀錄建立追蹤，原始欄位以最早一筆保存。"
+          },
+          {
+            "date": "2026-11-23",
+            "text": "已匯入舊版近 5 日策略紀錄 1 筆，原始策略維持不變。"
+          },
+          {
+            "date": "2026-11-24",
+            "text": "已匯入舊版策略鎖定資料，原始策略維持不變。"
+          },
+          {
+            "date": "2026-11-23",
+            "text": "今日重新出現新觀察訊號，但既有持股仍以原始策略為準。新策略僅供空手者參考。"
+          },
+          {
+            "date": "2026-11-25",
+            "text": "追蹤期間曾接近原始目標，可檢討停利規則。"
+          }
+        ],
+        "manualNote": "",
+        "legacySnapshots": [
+          {
+            "date": "2026-11-23",
+            "market": "台股",
+            "code": "5457",
+            "name": "宣德",
+            "grade": "觀察",
+            "safeScore": 60,
+            "riskRewardRatio": 3.14,
+            "category": "收盤突破前20日高點",
+            "close": 26.1,
+            "neckline": 24.5,
+            "buyLow": 24.5,
+            "buyHigh": 25.23,
+            "stopLoss": 25.06,
+            "target": 30.02,
+            "action": "三燈通過，只觀察。"
+          }
+        ],
+        "legacyLock": {
+          "strategyDate": "2026-11-23",
+          "market": "台股",
+          "code": "5457",
+          "name": "宣德",
+          "originalStage": "突破確認",
+          "originalSignal": "策略追蹤中",
+          "originalNeckline": 24.5,
+          "originalBuyLow": 24.5,
+          "originalBuyHigh": 25.23,
+          "originalStopLoss": 25.06,
+          "originalTarget": 30.02,
+          "legacyStatus": "active",
+          "trackingStatus": "策略追蹤中",
+          "updatedAt": "2026-11-24 02:45:24"
+        }
+      },
+      "trackingDates": [
+        "2026-11-23"
+      ],
+      "statusHistory": [
+        {
+          "date": "2026-11-23",
+          "status": "PULLBACK_CONFIRM",
+          "close": 26.1,
+          "latestStatus": {
+            "latestClose": 26.1,
+            "latestHigh": 26.1,
+            "latestLow": 22.15,
+            "latestVolume": 9467001,
+            "latestMA5": 22.92,
+            "latestMA10": 21.55,
+            "latestMA20": 21.6,
+            "latestSafetyScore": 60,
+            "latestRiskReward": 3.14,
+            "latestMarketRegime": "STOP",
+            "latestSignal": "突破買點",
+            "adjustedSignal": "取消新進場，只保留觀察",
+            "holderAction": "只看續抱、停利或停損，不新增部位。",
+            "cashAction": "停止新進場，先保留現金。",
+            "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
+            "latestDataDate": "2026-11-23"
+          }
+        }
+      ],
+      "manualRemoved": false,
+      "manualRemovedAt": null,
+      "maxCloseDuringTracking": 32.7,
+      "activeStop": 31.39,
+      "exitPriceBasis": "close",
+      "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
+    },
+    {
+      "trackingId": "台股:6614:2026-11-23",
+      "market": "台股",
+      "stockCode": "6614",
+      "stockName": "資拓宏宇",
+      "firstSignalDate": "2026-11-23",
+      "strategyDataDate": "2026-11-23",
+      "trackingCreatedDate": "2026-11-23",
+      "trackingOrigin": "LEGACY_IMPORT",
+      "lastUpdateDate": "2026-11-23",
+      "endDate": "2026-11-24",
+      "endedAt": "2026-11-24",
+      "endReason": "跌破原始停損，型態失敗",
+      "endPriority": "STOP_FIRST",
+      "maxHighDuringTracking": 60.2,
+      "targetHitDate": "2026-12-01",
+      "stopLossHitDate": "2026-11-24",
+      "finalTrackingStatus": "FAILED",
+      "currentProfitPct": 0.2,
+      "maxProfitPct": 34.8,
+      "result": "型態失敗",
+      "trackingStatus": "FAILED",
+      "trackingStatusText": "型態失敗，移出追蹤",
+      "originalStrategy": {
+        "originalStage": "收盤突破前20日高點",
+        "originalSignal": "三燈通過，只觀察。",
+        "originalNeckline": 44.0,
+        "originalWatchPrice": 44.75,
+        "originalBuyZoneLow": 44.0,
+        "originalBuyZoneHigh": 45.32,
+        "originalStopLoss": 43.12,
+        "originalTarget": 51.46,
+        "originalRiskReward": 3.41,
+        "originalSafetyScore": 60,
+        "originalMarketRegime": "NO_DATA",
+        "originalMarketRegimeImpact": "資料不足"
+      },
+      "latestStatus": {
+        "latestClose": 44.75,
+        "latestHigh": 44.75,
+        "latestLow": 37.8,
+        "latestVolume": 4716064,
+        "latestMA5": 40.23,
+        "latestMA10": 37.54,
+        "latestMA20": 35.95,
+        "latestSafetyScore": 60,
+        "latestRiskReward": 3.41,
+        "latestMarketRegime": "STOP",
+        "latestSignal": "突破買點",
+        "adjustedSignal": "取消新進場，只保留觀察",
+        "holderAction": "只看續抱、停利或停損，不新增部位。",
+        "cashAction": "停止新進場，先保留現金。",
+        "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
+        "latestDataDate": "2026-11-23"
+      },
+      "progress": {
+        "brokeNeckline": true,
+        "closeHeldNeckline": true,
+        "inBuyZone": true,
+        "aboveBuyZoneHigh": false,
+        "pullbackHeld": true,
+        "stopBroken": true,
+        "nearTarget": true,
+        "targetHit": true,
+        "patternFailed": true,
+        "expired": false,
+        "everBrokeNeckline": true,
+        "trackingDays": 1
+      },
+      "notes": {
+        "systemNotes": [
+          {
+            "date": "2026-11-23",
+            "text": "由舊版近 5 日策略紀錄建立追蹤，原始欄位以最早一筆保存。"
+          },
+          {
+            "date": "2026-11-23",
+            "text": "已匯入舊版近 5 日策略紀錄 1 筆，原始策略維持不變。"
+          },
+          {
+            "date": "2026-11-24",
+            "text": "已匯入舊版策略鎖定資料，原始策略維持不變。"
+          },
+          {
+            "date": "2026-11-23",
+            "text": "今日重新出現新觀察訊號，但既有持股仍以原始策略為準。新策略僅供空手者參考。"
+          },
+          {
+            "date": "2026-11-24",
+            "text": "追蹤期間曾接近原始目標，可檢討停利規則。"
+          }
+        ],
+        "manualNote": "",
+        "legacySnapshots": [
+          {
+            "date": "2026-11-23",
+            "market": "台股",
+            "code": "6614",
+            "name": "資拓宏宇",
+            "grade": "觀察",
+            "safeScore": 60,
+            "riskRewardRatio": 3.41,
+            "category": "收盤突破前20日高點",
+            "close": 44.75,
+            "neckline": 44.0,
+            "buyLow": 44.0,
+            "buyHigh": 45.32,
+            "stopLoss": 43.12,
+            "target": 51.46,
+            "action": "三燈通過，只觀察。"
+          }
+        ],
+        "legacyLock": {
+          "strategyDate": "2026-11-23",
+          "market": "台股",
+          "code": "6614",
+          "name": "資拓宏宇",
+          "originalStage": "突破確認",
+          "originalSignal": "策略追蹤中",
+          "originalNeckline": 44.0,
+          "originalBuyLow": 44.0,
+          "originalBuyHigh": 45.32,
+          "originalStopLoss": 43.12,
+          "originalTarget": 51.46,
+          "legacyStatus": "active",
+          "trackingStatus": "策略追蹤中",
+          "updatedAt": "2026-11-24 02:45:24"
+        }
+      },
+      "trackingDates": [
+        "2026-11-23"
+      ],
+      "statusHistory": [
+        {
+          "date": "2026-11-23",
+          "status": "PULLBACK_CONFIRM",
+          "close": 44.75,
+          "latestStatus": {
+            "latestClose": 44.75,
+            "latestHigh": 44.75,
+            "latestLow": 37.8,
+            "latestVolume": 4716064,
+            "latestMA5": 40.23,
+            "latestMA10": 37.54,
+            "latestMA20": 35.95,
+            "latestSafetyScore": 60,
+            "latestRiskReward": 3.41,
+            "latestMarketRegime": "STOP",
+            "latestSignal": "突破買點",
+            "adjustedSignal": "取消新進場，只保留觀察",
+            "holderAction": "只看續抱、停利或停損，不新增部位。",
+            "cashAction": "停止新進場，先保留現金。",
+            "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
+            "latestDataDate": "2026-11-23"
+          }
+        }
+      ],
+      "manualRemoved": false,
+      "manualRemovedAt": null,
+      "maxCloseDuringTracking": 60.2,
+      "activeStop": 57.79,
+      "exitPriceBasis": "close",
+      "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
+    },
+    {
+      "trackingId": "台股:7584:2026-11-13",
+      "market": "台股",
+      "stockCode": "7584",
+      "stockName": "樂意",
+      "firstSignalDate": "2026-11-13",
+      "strategyDataDate": "2026-11-13",
+      "trackingCreatedDate": "2026-11-13",
+      "trackingOrigin": "LEGACY_IMPORT",
+      "lastUpdateDate": "2026-11-23",
+      "endDate": "2026-11-25",
+      "endedAt": "2026-11-25",
+      "endReason": "跌破原始停損，型態失敗",
+      "endPriority": "STOP_FIRST",
+      "maxHighDuringTracking": 48.6,
+      "targetHitDate": null,
+      "stopLossHitDate": "2026-11-25",
+      "finalTrackingStatus": "FAILED",
+      "currentProfitPct": 25.94,
+      "maxProfitPct": 26.2,
+      "result": "型態失敗",
+      "trackingStatus": "FAILED",
+      "trackingStatusText": "型態失敗，移出追蹤",
+      "originalStrategy": {
+        "originalStage": "主升候選",
+        "originalSignal": "條件或風險不夠好，先不列入高關注。",
+        "originalNeckline": 37.2,
+        "originalWatchPrice": 37.94,
+        "originalBuyZoneLow": 37.94,
+        "originalBuyZoneHigh": 39.08,
+        "originalStopLoss": 36.08,
+        "originalTarget": 50.6,
+        "originalRiskReward": 6.8,
+        "originalSafetyScore": 85,
+        "originalMarketRegime": "NO_DATA",
+        "originalMarketRegimeImpact": "資料不足"
+      },
+      "latestStatus": {
+        "latestClose": 48.5,
+        "latestHigh": 51.3,
+        "latestLow": 47.85,
+        "latestVolume": 311889,
+        "latestMA5": 43.42,
+        "latestMA10": 39.17,
+        "latestMA20": 33.81,
+        "latestSafetyScore": 20,
+        "latestRiskReward": 3.14,
+        "latestMarketRegime": "STOP",
+        "latestSignal": "觀察",
+        "adjustedSignal": "取消新進場，只保留觀察",
+        "holderAction": "接近原始第一目標，準備分批停利。",
+        "cashAction": "接近目標，空手者不追高。",
+        "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
+        "latestDataDate": "2026-11-23"
+      },
+      "progress": {
+        "brokeNeckline": true,
+        "closeHeldNeckline": true,
+        "inBuyZone": false,
+        "aboveBuyZoneHigh": true,
+        "pullbackHeld": false,
+        "stopBroken": true,
+        "nearTarget": true,
+        "targetHit": false,
+        "patternFailed": true,
+        "expired": false,
+        "everBrokeNeckline": true,
+        "trackingDays": 7
+      },
+      "notes": {
+        "systemNotes": [
+          {
+            "date": "2026-11-13",
+            "text": "由舊版近 5 日策略紀錄建立追蹤，原始欄位以最早一筆保存。"
+          },
+          {
+            "date": "2026-11-13",
+            "text": "已匯入舊版近 5 日策略紀錄 1 筆，原始策略維持不變。"
+          },
+          {
+            "date": "2026-11-13",
+            "text": "已匯入舊版策略鎖定資料，原始策略維持不變。"
+          },
+          {
+            "date": "2026-11-13",
+            "text": "今日重新出現新觀察訊號，但既有持股仍以原始策略為準。新策略僅供空手者參考。"
+          },
+          {
+            "date": "2026-11-16",
+            "text": "已匯入舊版近 5 日策略紀錄 1 筆，原始策略維持不變。"
+          },
+          {
+            "date": "2026-11-16",
+            "text": "今日重新出現新觀察訊號，但既有持股仍以原始策略為準。新策略僅供空手者參考。"
+          },
+          {
+            "date": "2026-11-18",
+            "text": "已匯入舊版近 5 日策略紀錄 1 筆，原始策略維持不變。"
+          },
+          {
+            "date": "2026-11-18",
+            "text": "今日重新出現新觀察訊號，但既有持股仍以原始策略為準。新策略僅供空手者參考。"
+          },
+          {
+            "date": "2026-11-19",
+            "text": "已匯入舊版近 5 日策略紀錄 1 筆，原始策略維持不變。"
+          },
+          {
+            "date": "2026-11-20",
+            "text": "已匯入舊版近 5 日策略紀錄 1 筆，原始策略維持不變。"
+          },
+          {
+            "date": "2026-11-20",
+            "text": "今日重新出現新觀察訊號，但既有持股仍以原始策略為準。新策略僅供空手者參考。"
+          },
+          {
+            "date": "2026-11-25",
+            "text": "追蹤期間曾接近原始目標，可檢討停利規則。"
+          }
+        ],
+        "manualNote": "",
+        "legacySnapshots": [
+          {
+            "date": "2026-11-20",
+            "market": "台股",
+            "code": "7584",
+            "name": "樂意",
+            "grade": "C",
+            "safeScore": 0,
+            "riskRewardRatio": 0.41,
+            "category": "禁止追高",
+            "close": 46.7,
+            "neckline": 37.4,
+            "buyLow": 38.15,
+            "buyHigh": 39.29,
+            "stopLoss": 36.28,
+            "target": 51.0,
+            "action": "已漲遠或接近目標，空手不追；持有者依策略分批處理。"
+          },
+          {
+            "date": "2026-11-19",
+            "market": "台股",
+            "code": "7584",
+            "name": "樂意",
+            "grade": "C",
+            "safeScore": 0,
+            "riskRewardRatio": 0.8,
+            "category": "禁止追高",
+            "close": 44.45,
+            "neckline": 37.4,
+            "buyLow": 38.15,
+            "buyHigh": 39.29,
+            "stopLoss": 36.28,
+            "target": 51.0,
+            "action": "已漲遠或接近目標，空手不追；持有者依策略分批處理。"
+          },
+          {
+            "date": "2026-11-18",
+            "market": "台股",
+            "code": "7584",
+            "name": "樂意",
+            "grade": "C",
+            "safeScore": 12,
+            "riskRewardRatio": 2.53,
+            "category": "禁止追高",
+            "close": 40.45,
+            "neckline": 37.4,
+            "buyLow": 38.15,
+            "buyHigh": 39.29,
+            "stopLoss": 36.28,
+            "target": 51.0,
+            "action": "已漲遠或接近目標，空手不追；持有者依策略分批處理。"
+          },
+          {
+            "date": "2026-11-16",
+            "market": "台股",
+            "code": "7584",
+            "name": "樂意",
+            "grade": "C",
+            "safeScore": 5,
+            "riskRewardRatio": 2.05,
+            "category": "禁止追高",
+            "close": 41.1,
+            "neckline": 37.4,
+            "buyLow": 38.15,
+            "buyHigh": 39.29,
+            "stopLoss": 36.28,
+            "target": 51.0,
+            "action": "已漲遠或接近目標，空手不追；持有者依策略分批處理。"
+          },
+          {
+            "date": "2026-11-13",
+            "market": "台股",
+            "code": "7584",
+            "name": "樂意",
+            "grade": "A",
+            "safeScore": 85,
+            "riskRewardRatio": 6.8,
+            "category": "主升候選",
+            "close": 37.4,
+            "neckline": 37.2,
+            "buyLow": 37.94,
+            "buyHigh": 39.08,
+            "stopLoss": 36.08,
+            "target": 50.6,
+            "action": "條件或風險不夠好，先不列入高關注。"
+          }
+        ],
+        "legacyLock": {
+          "strategyDate": "2026-11-13",
+          "market": "台股",
+          "code": "7584",
+          "name": "樂意",
+          "originalStage": "接近成形＋可觀察",
+          "originalSignal": "策略追蹤中",
+          "originalNeckline": 37.2,
+          "originalBuyLow": 37.94,
+          "originalBuyHigh": 39.08,
+          "originalStopLoss": 36.08,
+          "originalTarget": 50.6,
+          "legacyStatus": "active",
+          "trackingStatus": "策略追蹤中",
+          "updatedAt": "2026-11-13 22:54:32"
+        }
+      },
+      "trackingDates": [
+        "2026-11-13",
+        "2026-11-16",
+        "2026-11-17",
+        "2026-11-18",
+        "2026-11-19",
+        "2026-11-20",
+        "2026-11-23"
+      ],
+      "statusHistory": [
+        {
+          "date": "2026-11-13",
+          "status": "PULLBACK_CONFIRM",
+          "close": 37.4,
+          "latestStatus": {
+            "latestClose": 37.4,
+            "latestHigh": 37.4,
+            "latestLow": 35.0,
+            "latestVolume": 249922,
+            "latestMA5": 32.52,
+            "latestMA10": 29.94,
+            "latestMA20": 30.09,
+            "latestSafetyScore": 85,
+            "latestRiskReward": 6.8,
+            "latestMarketRegime": "STOP",
+            "latestSignal": "觀察",
+            "adjustedSignal": "取消新進場，只保留觀察",
+            "holderAction": "只看續抱、停利或停損，不新增部位。",
+            "cashAction": "停止新進場，先保留現金。",
+            "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
+            "latestDataDate": "2026-11-13"
+          }
+        },
+        {
+          "date": "2026-11-16",
+          "status": "IN_TREND",
+          "close": 41.1,
+          "latestStatus": {
+            "latestClose": 41.1,
+            "latestHigh": 41.1,
+            "latestLow": 41.1,
+            "latestVolume": 165388,
+            "latestMA5": 34.91,
+            "latestMA10": 31.01,
+            "latestMA20": 30.72,
+            "latestSafetyScore": 0,
+            "latestRiskReward": 2.05,
+            "latestMarketRegime": "STOP",
+            "latestSignal": "突破買點",
+            "adjustedSignal": "取消新進場，只保留觀察",
+            "holderAction": "只看續抱、停利或停損，不新增部位。",
+            "cashAction": "停止新進場，先保留現金。",
+            "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
+            "latestDataDate": "2026-11-16"
+          }
+        },
+        {
+          "date": "2026-11-17",
+          "status": "WAIT_CONFIRM",
+          "close": 37.0,
+          "latestStatus": {
+            "latestClose": 37.0,
+            "latestHigh": 45.2,
+            "latestLow": 37.0,
+            "latestVolume": 737929,
+            "latestMA5": 36.39,
+            "latestMA10": 31.92,
+            "latestMA20": 31.15,
+            "latestSafetyScore": 85,
+            "latestRiskReward": 6.87,
+            "latestMarketRegime": "STOP",
+            "latestSignal": "觀察",
+            "adjustedSignal": "取消新進場，只保留觀察",
+            "holderAction": "只看續抱、停利或停損，不新增部位。",
+            "cashAction": "停止新進場，先保留現金。",
+            "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
+            "latestDataDate": "2026-11-17"
+          }
+        },
+        {
+          "date": "2026-11-18",
+          "status": "PULLBACK_CONFIRM",
+          "close": 40.45,
+          "latestStatus": {
+            "latestClose": 40.45,
+            "latestHigh": 40.7,
+            "latestLow": 33.3,
+            "latestVolume": 312138,
+            "latestMA5": 37.99,
+            "latestMA10": 33.41,
+            "latestMA20": 31.75,
+            "latestSafetyScore": 0,
+            "latestRiskReward": 2.53,
+            "latestMarketRegime": "STOP",
+            "latestSignal": "突破買點",
+            "adjustedSignal": "取消新進場，只保留觀察",
+            "holderAction": "只看續抱、停利或停損，不新增部位。",
+            "cashAction": "停止新進場，先保留現金。",
+            "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
+            "latestDataDate": "2026-11-18"
+          }
+        },
+        {
+          "date": "2026-11-19",
+          "status": "IN_TREND",
+          "close": 44.45,
+          "latestStatus": {
+            "latestClose": 44.45,
+            "latestHigh": 44.45,
+            "latestLow": 39.5,
+            "latestVolume": 424228,
+            "latestMA5": 40.08,
+            "latestMA10": 35.33,
+            "latestMA20": 32.43,
+            "latestSafetyScore": 0,
+            "latestRiskReward": 0.8,
+            "latestMarketRegime": "STOP",
+            "latestSignal": "突破買點",
+            "adjustedSignal": "取消新進場，只保留觀察",
+            "holderAction": "只看續抱、停利或停損，不新增部位。",
+            "cashAction": "停止新進場，先保留現金。",
+            "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
+            "latestDataDate": "2026-11-19"
+          }
+        },
+        {
+          "date": "2026-11-20",
+          "status": "NEAR_TARGET",
+          "close": 46.7,
+          "latestStatus": {
+            "latestClose": 46.7,
+            "latestHigh": 47.8,
+            "latestLow": 40.05,
+            "latestVolume": 532753,
+            "latestMA5": 41.94,
+            "latestMA10": 37.23,
+            "latestMA20": 33.08,
+            "latestSafetyScore": 60,
+            "latestRiskReward": 2.51,
+            "latestMarketRegime": "STOP",
+            "latestSignal": "突破買點",
+            "adjustedSignal": "取消新進場，只保留觀察",
+            "holderAction": "接近原始第一目標，準備分批停利。",
+            "cashAction": "接近目標，空手者不追高。",
+            "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
+            "latestDataDate": "2026-11-20"
+          }
+        },
+        {
+          "date": "2026-11-23",
+          "status": "NEAR_TARGET",
+          "close": 48.5,
+          "latestStatus": {
+            "latestClose": 48.5,
+            "latestHigh": 51.3,
+            "latestLow": 47.85,
+            "latestVolume": 311889,
+            "latestMA5": 43.42,
+            "latestMA10": 39.17,
+            "latestMA20": 33.81,
+            "latestSafetyScore": 20,
+            "latestRiskReward": 3.14,
+            "latestMarketRegime": "STOP",
+            "latestSignal": "觀察",
+            "adjustedSignal": "取消新進場，只保留觀察",
+            "holderAction": "接近原始第一目標，準備分批停利。",
+            "cashAction": "接近目標，空手者不追高。",
+            "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
+            "latestDataDate": "2026-11-23"
+          }
+        }
+      ],
+      "manualRemoved": false,
+      "manualRemovedAt": null,
+      "maxCloseDuringTracking": 48.6,
+      "activeStop": 46.66,
+      "exitPriceBasis": "close",
+      "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
+    },
+    {
+      "trackingId": "台股:7736:2026-11-23",
+      "market": "台股",
+      "stockCode": "7736",
+      "stockName": "虎山",
+      "firstSignalDate": "2026-11-23",
+      "strategyDataDate": "2026-11-23",
+      "trackingCreatedDate": "2026-11-23",
+      "trackingOrigin": "LEGACY_IMPORT",
+      "lastUpdateDate": "2026-11-23",
+      "endDate": "2026-11-25",
+      "endedAt": "2026-11-25",
+      "endReason": "跌破原始停損，型態失敗",
+      "endPriority": "STOP_FIRST",
+      "maxHighDuringTracking": 75.5,
+      "targetHitDate": null,
+      "stopLossHitDate": "2026-11-25",
+      "finalTrackingStatus": "FAILED",
+      "currentProfitPct": -0.52,
+      "maxProfitPct": 3.45,
+      "result": "型態失敗",
+      "trackingStatus": "FAILED",
+      "trackingStatusText": "型態失敗，移出追蹤",
+      "originalStrategy": {
+        "originalStage": "收盤突破前20日高點",
+        "originalSignal": "三燈通過，只觀察。",
+        "originalNeckline": 71.9,
+        "originalWatchPrice": 72.6,
+        "originalBuyZoneLow": 71.9,
+        "originalBuyZoneHigh": 74.06,
+        "originalStopLoss": 70.46,
+        "originalTarget": 83.49,
+        "originalRiskReward": 4.08,
+        "originalSafetyScore": 60,
+        "originalMarketRegime": "NO_DATA",
+        "originalMarketRegimeImpact": "資料不足"
+      },
+      "latestStatus": {
+        "latestClose": 72.6,
+        "latestHigh": 72.6,
+        "latestLow": 66.0,
+        "latestVolume": 498370,
+        "latestMA5": 67.94,
+        "latestMA10": 68.03,
+        "latestMA20": 68.3,
+        "latestSafetyScore": 60,
+        "latestRiskReward": 4.08,
+        "latestMarketRegime": "STOP",
+        "latestSignal": "突破買點",
+        "adjustedSignal": "取消新進場，只保留觀察",
+        "holderAction": "只看續抱、停利或停損，不新增部位。",
+        "cashAction": "停止新進場，先保留現金。",
+        "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
+        "latestDataDate": "2026-11-23"
+      },
+      "progress": {
+        "brokeNeckline": true,
+        "closeHeldNeckline": true,
+        "inBuyZone": true,
+        "aboveBuyZoneHigh": false,
+        "pullbackHeld": true,
+        "stopBroken": true,
+        "nearTarget": true,
+        "targetHit": false,
+        "patternFailed": true,
+        "expired": false,
+        "everBrokeNeckline": true,
+        "trackingDays": 1
+      },
+      "notes": {
+        "systemNotes": [
+          {
+            "date": "2026-11-23",
+            "text": "由舊版近 5 日策略紀錄建立追蹤，原始欄位以最早一筆保存。"
+          },
+          {
+            "date": "2026-11-23",
+            "text": "已匯入舊版近 5 日策略紀錄 1 筆，原始策略維持不變。"
+          },
+          {
+            "date": "2026-11-24",
+            "text": "已匯入舊版策略鎖定資料，原始策略維持不變。"
+          },
+          {
+            "date": "2026-11-23",
+            "text": "今日重新出現新觀察訊號，但既有持股仍以原始策略為準。新策略僅供空手者參考。"
+          },
+          {
+            "date": "2026-11-25",
+            "text": "追蹤期間曾接近原始目標，可檢討停利規則。"
+          }
+        ],
+        "manualNote": "",
+        "legacySnapshots": [
+          {
+            "date": "2026-11-23",
+            "market": "台股",
+            "code": "7736",
+            "name": "虎山",
+            "grade": "觀察",
+            "safeScore": 60,
+            "riskRewardRatio": 4.08,
+            "category": "收盤突破前20日高點",
+            "close": 72.6,
+            "neckline": 71.9,
+            "buyLow": 71.9,
+            "buyHigh": 74.06,
+            "stopLoss": 70.46,
+            "target": 83.49,
+            "action": "三燈通過，只觀察。"
+          }
+        ],
+        "legacyLock": {
+          "strategyDate": "2026-11-23",
+          "market": "台股",
+          "code": "7736",
+          "name": "虎山",
+          "originalStage": "突破確認",
+          "originalSignal": "策略追蹤中",
+          "originalNeckline": 71.9,
+          "originalBuyLow": 71.9,
+          "originalBuyHigh": 74.06,
+          "originalStopLoss": 70.46,
+          "originalTarget": 83.49,
+          "legacyStatus": "active",
+          "trackingStatus": "策略追蹤中",
+          "updatedAt": "2026-11-24 02:45:23"
+        }
+      },
+      "trackingDates": [
+        "2026-11-23"
+      ],
+      "statusHistory": [
+        {
+          "date": "2026-11-23",
+          "status": "PULLBACK_CONFIRM",
+          "close": 72.6,
+          "latestStatus": {
+            "latestClose": 72.6,
+            "latestHigh": 72.6,
+            "latestLow": 66.0,
+            "latestVolume": 498370,
+            "latestMA5": 67.94,
+            "latestMA10": 68.03,
+            "latestMA20": 68.3,
+            "latestSafetyScore": 60,
+            "latestRiskReward": 4.08,
+            "latestMarketRegime": "STOP",
+            "latestSignal": "突破買點",
+            "adjustedSignal": "取消新進場，只保留觀察",
+            "holderAction": "只看續抱、停利或停損，不新增部位。",
+            "cashAction": "停止新進場，先保留現金。",
+            "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
+            "latestDataDate": "2026-11-23"
+          }
+        }
+      ],
+      "manualRemoved": false,
+      "manualRemovedAt": null,
+      "maxCloseDuringTracking": 75.5,
+      "activeStop": 70.46,
+      "exitPriceBasis": "close",
+      "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
+    },
+    {
+      "trackingId": "台股:8415:2026-11-20",
+      "market": "台股",
+      "stockCode": "8415",
+      "stockName": "大國鋼",
+      "firstSignalDate": "2026-11-20",
+      "strategyDataDate": "2026-11-20",
+      "trackingCreatedDate": "2026-11-20",
+      "trackingOrigin": "LIVE_SIGNAL",
+      "lastUpdateDate": "2026-11-23",
+      "endDate": "2026-12-01",
+      "endedAt": "2026-12-01",
+      "endReason": "追蹤期間曾達原始目標，完成追蹤",
+      "endPriority": "TARGET_FIRST",
+      "maxHighDuringTracking": 51.2,
+      "targetHitDate": "2026-12-01",
+      "stopLossHitDate": null,
+      "finalTrackingStatus": "TARGET_HIT",
+      "currentProfitPct": 1.01,
+      "maxProfitPct": 25.83,
+      "result": "目標達成",
+      "trackingStatus": "TARGET_HIT",
+      "trackingStatusText": "目標達成，完成追蹤",
+      "originalStrategy": {
+        "originalStage": "回踩頸線不破",
+        "originalSignal": "回踩買點",
+        "originalNeckline": 39.3,
+        "originalWatchPrice": 39.85,
+        "originalBuyZoneLow": 40.09,
+        "originalBuyZoneHigh": 41.29,
+        "originalStopLoss": 38.12,
+        "originalTarget": 44.3,
+        "originalRiskReward": 2.57,
+        "originalSafetyScore": 100,
+        "originalMarketRegime": "STOP",
+        "originalMarketRegimeImpact": "STOP 停止進場"
+      },
+      "latestStatus": {
+        "latestClose": 41.1,
+        "latestHigh": 41.1,
+        "latestLow": 38.4,
+        "latestVolume": 2921962,
+        "latestMA5": 41.22,
+        "latestMA10": 39.51,
+        "latestMA20": 37.95,
+        "latestSafetyScore": 20,
+        "latestRiskReward": 3.14,
+        "latestMarketRegime": "STOP",
+        "latestSignal": "觀察",
+        "adjustedSignal": "取消新進場，只保留觀察",
+        "holderAction": "接近原始第一目標，準備分批停利。",
+        "cashAction": "接近目標，空手者不追高。",
+        "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
+        "latestDataDate": "2026-11-23"
+      },
+      "progress": {
+        "brokeNeckline": true,
+        "closeHeldNeckline": true,
+        "inBuyZone": true,
+        "aboveBuyZoneHigh": false,
+        "pullbackHeld": true,
+        "stopBroken": false,
+        "nearTarget": true,
+        "targetHit": true,
+        "patternFailed": false,
+        "expired": false,
+        "everBrokeNeckline": true,
+        "trackingDays": 2
+      },
+      "notes": {
+        "systemNotes": [
+          {
+            "date": "2026-11-20",
+            "text": "產生主升段安全觀察策略卡；安全分達 85 以上；風報比達 2 以上；距離頸線在 0%～5%；停損距離小於 5.5%"
+          },
+          {
+            "date": "2026-11-20",
+            "text": "今日重新出現新觀察訊號，但既有持股仍以原始策略為準。新策略僅供空手者參考。"
+          }
+        ],
+        "manualNote": ""
+      },
+      "trackingDates": [
+        "2026-11-20",
+        "2026-11-23"
+      ],
+      "statusHistory": [
+        {
+          "date": "2026-11-20",
+          "status": "PULLBACK_CONFIRM",
+          "close": 39.85,
+          "latestStatus": {
+            "latestClose": 39.85,
+            "latestHigh": 41.85,
+            "latestLow": 39.25,
+            "latestVolume": 5133309,
+            "latestMA5": 40.52,
+            "latestMA10": 39.18,
+            "latestMA20": 37.74,
+            "latestSafetyScore": 20,
+            "latestRiskReward": 3.14,
+            "latestMarketRegime": "STOP",
+            "latestSignal": "觀察",
+            "adjustedSignal": "取消新進場，只保留觀察",
+            "holderAction": "只看續抱、停利或停損，不新增部位。",
+            "cashAction": "停止新進場，先保留現金。",
+            "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
+            "latestDataDate": "2026-11-20"
+          }
+        },
+        {
+          "date": "2026-11-23",
+          "status": "NEAR_TARGET",
+          "close": 41.1,
+          "latestStatus": {
+            "latestClose": 41.1,
+            "latestHigh": 41.1,
+            "latestLow": 38.4,
+            "latestVolume": 2921962,
+            "latestMA5": 41.22,
+            "latestMA10": 39.51,
+            "latestMA20": 37.95,
+            "latestSafetyScore": 20,
+            "latestRiskReward": 3.14,
+            "latestMarketRegime": "STOP",
+            "latestSignal": "觀察",
+            "adjustedSignal": "取消新進場，只保留觀察",
+            "holderAction": "接近原始第一目標，準備分批停利。",
+            "cashAction": "接近目標，空手者不追高。",
+            "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
+            "latestDataDate": "2026-11-23"
+          }
+        }
+      ],
+      "manualRemoved": false,
+      "manualRemovedAt": null,
+      "maxCloseDuringTracking": 51.2,
+      "activeStop": 49.15,
+      "exitPriceBasis": "close",
+      "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
+    },
+    {
+      "trackingId": "台股:8455:2026-11-18",
+      "market": "台股",
+      "stockCode": "8455",
+      "stockName": "大拓-KY",
+      "firstSignalDate": "2026-11-18",
+      "strategyDataDate": "2026-11-18",
+      "trackingCreatedDate": "2026-11-18",
+      "trackingOrigin": "LIVE_SIGNAL",
+      "lastUpdateDate": "2026-11-23",
+      "endDate": "2026-11-24",
+      "endedAt": "2026-11-24",
+      "endReason": "跌破原始停損，型態失敗",
+      "endPriority": "STOP_FIRST",
+      "maxHighDuringTracking": 36.5,
+      "targetHitDate": null,
+      "stopLossHitDate": "2026-11-24",
+      "finalTrackingStatus": "FAILED",
+      "currentProfitPct": -4.74,
+      "maxProfitPct": 8.49,
+      "result": "型態失敗",
+      "trackingStatus": "FAILED",
+      "trackingStatusText": "型態失敗，移出追蹤",
+      "originalStrategy": {
+        "originalStage": "突破第一根",
+        "originalSignal": "突破買點",
+        "originalNeckline": 32.5,
+        "originalWatchPrice": 35.1,
+        "originalBuyZoneLow": 33.15,
+        "originalBuyZoneHigh": 34.14,
+        "originalStopLoss": 31.52,
+        "originalTarget": 42.9,
+        "originalRiskReward": 2.18,
+        "originalSafetyScore": 0,
+        "originalMarketRegime": "STOP",
+        "originalMarketRegimeImpact": "STOP 停止進場"
+      },
+      "latestStatus": {
+        "latestClose": 32.05,
+        "latestHigh": 32.5,
+        "latestLow": 30.2,
+        "latestVolume": 33234,
+        "latestMA5": 33.34,
+        "latestMA10": 32.43,
+        "latestMA20": 30.55,
+        "latestSafetyScore": 20,
+        "latestRiskReward": 3.14,
+        "latestMarketRegime": "STOP",
+        "latestSignal": "觀察",
+        "adjustedSignal": "取消新進場，只保留觀察",
+        "holderAction": "只看續抱、停利或停損，不新增部位。",
+        "cashAction": "停止新進場，先保留現金。",
+        "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
+        "latestDataDate": "2026-11-23"
+      },
+      "progress": {
+        "brokeNeckline": true,
+        "closeHeldNeckline": false,
+        "inBuyZone": false,
+        "aboveBuyZoneHigh": false,
+        "pullbackHeld": false,
+        "stopBroken": true,
+        "nearTarget": false,
+        "targetHit": false,
+        "patternFailed": true,
+        "expired": false,
+        "everBrokeNeckline": true,
+        "trackingDays": 4
+      },
+      "notes": {
+        "systemNotes": [
+          {
+            "date": "2026-11-18",
+            "text": "風報比達 2 以上"
+          },
+          {
+            "date": "2026-11-18",
+            "text": "今日重新出現新觀察訊號，但既有持股仍以原始策略為準。新策略僅供空手者參考。"
+          }
+        ],
+        "manualNote": ""
+      },
+      "trackingDates": [
+        "2026-11-18",
+        "2026-11-19",
+        "2026-11-20",
+        "2026-11-23"
+      ],
+      "statusHistory": [
+        {
+          "date": "2026-11-18",
+          "status": "PULLBACK_CONFIRM",
+          "close": 35.1,
+          "latestStatus": {
+            "latestClose": 35.1,
+            "latestHigh": 35.1,
+            "latestLow": 30.55,
+            "latestVolume": 104021,
+            "latestMA5": 32.51,
+            "latestMA10": 31.76,
+            "latestMA20": 29.25,
+            "latestSafetyScore": 0,
+            "latestRiskReward": 2.18,
+            "latestMarketRegime": "STOP",
+            "latestSignal": "突破買點",
+            "adjustedSignal": "取消新進場，只保留觀察",
+            "holderAction": "只看續抱、停利或停損，不新增部位。",
+            "cashAction": "停止新進場，先保留現金。",
+            "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
+            "latestDataDate": "2026-11-18"
+          }
+        },
+        {
+          "date": "2026-11-19",
+          "status": "WAIT_CONFIRM",
+          "close": 35.0,
+          "latestStatus": {
+            "latestClose": 35.0,
+            "latestHigh": 36.5,
+            "latestLow": 34.1,
+            "latestVolume": 78789,
+            "latestMA5": 33.55,
+            "latestMA10": 32.38,
+            "latestMA20": 29.77,
+            "latestSafetyScore": 85,
+            "latestRiskReward": 7.17,
+            "latestMarketRegime": "STOP",
+            "latestSignal": "回踩買點",
+            "adjustedSignal": "取消新進場，只保留觀察",
+            "holderAction": "只看續抱、停利或停損，不新增部位。",
+            "cashAction": "停止新進場，先保留現金。",
+            "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
+            "latestDataDate": "2026-11-19"
+          }
+        },
+        {
+          "date": "2026-11-20",
+          "status": "PULLBACK_CONFIRM",
+          "close": 32.6,
+          "latestStatus": {
+            "latestClose": 32.6,
+            "latestHigh": 32.9,
+            "latestLow": 31.5,
+            "latestVolume": 78181,
+            "latestMA5": 33.81,
+            "latestMA10": 32.48,
+            "latestMA20": 30.17,
+            "latestSafetyScore": 20,
+            "latestRiskReward": 3.14,
+            "latestMarketRegime": "STOP",
+            "latestSignal": "觀察",
+            "adjustedSignal": "取消新進場，只保留觀察",
+            "holderAction": "只看續抱、停利或停損，不新增部位。",
+            "cashAction": "停止新進場，先保留現金。",
+            "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
+            "latestDataDate": "2026-11-20"
+          }
+        },
+        {
+          "date": "2026-11-23",
+          "status": "WAIT_CONFIRM",
+          "close": 32.05,
+          "latestStatus": {
+            "latestClose": 32.05,
+            "latestHigh": 32.5,
+            "latestLow": 30.2,
+            "latestVolume": 33234,
+            "latestMA5": 33.34,
+            "latestMA10": 32.43,
+            "latestMA20": 30.55,
+            "latestSafetyScore": 20,
+            "latestRiskReward": 3.14,
+            "latestMarketRegime": "STOP",
+            "latestSignal": "觀察",
+            "adjustedSignal": "取消新進場，只保留觀察",
+            "holderAction": "只看續抱、停利或停損，不新增部位。",
+            "cashAction": "停止新進場，先保留現金。",
+            "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
+            "latestDataDate": "2026-11-23"
+          }
+        }
+      ],
+      "manualRemoved": false,
+      "manualRemovedAt": null,
+      "maxCloseDuringTracking": 36.5,
+      "activeStop": 31.52,
       "exitPriceBasis": "close",
       "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
     }
