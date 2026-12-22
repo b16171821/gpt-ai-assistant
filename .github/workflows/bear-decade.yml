@@ -7,6 +7,7 @@ on:
       - '.github/workflows/bear-decade.yml'
       - 'bear/benchmark.py'
       - 'bear/history.py'
+      - 'bear/inverse_history.py'
       - 'bear/decade.py'
       - 'bear/simulator.py'
       - 'bear/rules.py'
@@ -18,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        source: [benchmark, history]
+        source: [inverse_history]
     runs-on: ubuntu-latest
     timeout-minutes: 38
     steps:
@@ -38,6 +39,8 @@ jobs:
           python -m pip install -q pandas numpy requests 'yfinance>=0.2.54,<2'
           if [ "${{ matrix.source }}" = "benchmark" ]; then
             python bear/benchmark.py .research/benchmark
+          elif [ "${{ matrix.source }}" = "inverse_history" ]; then
+            python bear/inverse_history.py .research/inverse_history
           else
             python bear/history.py --out "$RUNNER_TEMP/bear-history"
             mkdir -p .research
