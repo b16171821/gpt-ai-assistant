@@ -5,7 +5,7 @@ const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fmt=(v,n=2)=>Number.isFinite(v)?v.toLocaleString('zh-TW',{minimumFractionDigits:n,maximumFractionDigits:n}):'—';
 const delta=v=>Number.isFinite(v)?(v>0?'+':'')+fmt(v)+'%':'—';
 const metrics=pairs=>'<div class="metrics">'+pairs.map(([k,v])=>`<div><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join('')+'</div>';
-const names=r=>r.etf?['大盤','反彈','位置','反一','風報比']:['均線','動能','量能','型態','風報比'];
+const names=r=>r.captions?r.captions:r.etf?['大盤','反彈','位置','反一','風報比']:['均線','動能','量能','型態','風報比'];
 const missing=r=>r.lights.map((l,i)=>l.pass?'':names(r)[i]+(l.pass===null?'待核':'')).filter(Boolean);
 const memoKey='apo.bear.research.2';
 let report=null, group='all', pageSize=12, watch={}, lastRef=null, readOK=false, toastTimer, diagramTab=0;
@@ -44,16 +44,75 @@ async function read() {
   let fallback=await get('../data/latest.json').catch(()=>get(raw+'data/latest.json'));
   return BearModel.build(fallback);
 }
+let study=null,original=null,chosenStock='',chosenEtf='',seen=false;
+const hasResearch=()=>!!(original&&study&&original.experiments?.asOf===original.date);
+function variant(s,key){
+  if(!s||!key||key.endsWith('0')||!hasResearch())return s;
+  const x=original.experiments;
+  return BearPlans.alternative(s,(s.etf?x.etf:x.stocks?.[s.code])?.[key],key,study);
+}
+function selectView(reset=false){
+  if(!original)return;
+  const x=hasResearch()?original.experiments:null;
+  const stock=Object.keys(x?.stocks||{}).length>0,etf=!!x?.etf?.E1;
+  const picked=study?.picks.stock.key;
+  if(!chosenStock&&stock)chosenStock=original.rows.some(r=>r.ready)?'S0':picked;
+  const sk=stock?chosenStock:'S0',ek=etf&&chosenEtf?chosenEtf:'E0';
+  const rows=sk==='S0'?original.rows:original.rows.map(s=>variant(s,sk)).filter(Boolean)
+    .sort((a,b)=>Number(b.ready)-Number(a.ready)||Number(!!b.plan.lo)-Number(!!a.plan.lo)||b.score-a.score||a.code.localeCompare(b.code));
+  report={...original,rows,etf:variant(original.etf,ek)};
+  if(reset){
+    pageSize=12;group=!$('query').value&&rows.some(s=>s.liquid&&s.score>=3)?'ideas':'all';
+    $('shape').value='';
+  }
+  $('shape').hidden=sk!=='S0';
+  function selector(prefix,enabled,key,node){
+    if(!enabled){$(node).innerHTML='';return;}
+    const opts=Array.from({length:6},(_,i)=>prefix+i).map(k=>
+      `<option value="${k}" ${k===key?'selected':''}>${k}　${esc(study.results[k].name)}</option>`).join('');
+    const m=study.results[key].full,base=key.endsWith('0');
+    const count=prefix==='S'?rows.length+' 檔有完整研究資料。':'';
+    const hint=base?'原版五燈僅供模擬。':count+'只顯示已核實標的。灰框是條件試算，不能當進場訊號。';
+    $(node).innerHTML=`<div class="mode"><label>切換策略<select id="rule${prefix}" aria-label="${prefix==='S'?'個股':'反一'}研究版本">${opts}</select></label>
+      <div><b>十年 ${m.n} 筆　勝率 ${fmt(m.win_rate)}%　平均 ${delta(m.mean_ret)}</b><p>${hint}</p></div></div>`;
+    $('rule'+prefix).onchange=e=>{
+      if(prefix==='S')chosenStock=e.target.value;else chosenEtf=e.target.value;
+      selectView(true);display();
+    };
+  }
+  selector('S',stock,sk,'stockMode');
+  selector('E',etf,ek,'etfMode');
+}
+async function loadStudy(){
+  try{
+    const d=await get('decade.json').catch(()=>get(raw+'bear/decade.json'));
+    const html=BearStudy.render(d);
+    if(!html.includes('bs-study'))throw Error('invalid');
+    study=d;$('study').innerHTML=html;
+    if(original){selectView(!seen);display();}
+  }catch{
+    if(!study)$('study').innerHTML='<div class="empty">無法核對十年回測，暫停研究版本。請稍後按重新掃描。</div>';
+  }
+}
+function studyHint(){
+  const el=$('studyHint');el.hidden=!study||!original;
+  if(el.hidden)return;
+  const a=study.results.S0,b=study.results.E0;
+  el.innerHTML=`<div><b>原版個股 ${a.full.n} 筆，反一 ${b.full.n} 筆</b><p>這是十年內完成的模擬交易。${!study.picks.stock.qualified&&!study.picks.etf.qualified?'兩邊都未達高勝率門檻，今天僅作觀察。':'詳見保留期驗收。'}</p></div><button data-open="study">看十年回測 ↗</button>`;
+}
+
 async function load() {
   if($('refresh').disabled)return;
+  if(!study)loadStudy();
   $('refresh').disabled=true;$('refresh').textContent='核對中…';
   try {
     const r=await read();
     if(!valid(r)||report && r.date<report.date)throw Error('快照無法驗證');
     const changed=r.date!==report?.date;
-    report=r; readOK=true;
-    if(changed)group=r.rows.some(s=>s.liquid && s.score>=3)?'ideas':'all';
-    if(lastRef && lastRef.date!==report.date)calc();
+    original={...r,rows:r.rows.map(BearPlans.original),etf:r.etf?BearPlans.original(r.etf):null};
+    readOK=true;selectView(changed);
+    if(lastRef)lastRef=null;
+
   } catch {readOK=false;}
   $('refresh').disabled=false;$('refresh').textContent='重新掃描';
   display();
@@ -64,7 +123,7 @@ function summary() {
     $('overview').innerHTML='<div><h2 class="warn">資料暫停</h2><p>未取得完整收盤快照。請重新掃描，仍可使用資金試算和下方型態圖解。</p></div>';
     return;
   }
-  const {stats:t,market:m,etf,rows,date}=report;
+  const {stats:t,market:m,etf,rows,date}=original;
   $('asof').textContent=date+' 收盤';
   const count=rows.filter(s=>s.ready).length;
   let title,sub;
@@ -79,8 +138,8 @@ function summary() {
   ${metrics([['收盤',fmt(m.close)],['5 日線',fmt(m.ma5)],['20 日線',fmt(m.ma20)]])}`:
     '<b>臺灣 50 待核</b><p>需確認收盤低於 5 日線，5 日線低於下彎的月線。</p>';
   $('overview').innerHTML=`<div><h2 class="${active()&&m.ready?'pos':'warn'}">${title}</h2>
-    <p>${sub}</p><p><small>掃描 ${fmt(t.total,0)} 檔　流動性通過 ${t.liquid} 檔　日 K 核實 ${t.checked} 檔</small></p>
-    </div><div class="market">${marketInfo}<small>00632R　${etf?fmt(etf.close)+'　'+etf.score+' / 5 燈':'日線待核'}　·　${active()?'收盤研究':'僅供回顧'}</small></div>`;
+    <p>${sub}</p><p><small>掃描 ${fmt(t.total,0)} 檔　流動性通過 ${t.liquid} 檔　日 K 核實 ${t.checked} 檔<br>原版三燈以上 ${rows.filter(r=>r.history&&r.liquid&&r.score>=3).length} 檔　五燈 ${rows.filter(r=>r.history&&r.liquid&&r.score===5).length} 檔</small></p>
+    </div><div class="market">${marketInfo}<small>原版 00632R　${etf?fmt(etf.close)+'　'+etf.score+' / 5 燈':'日線待核'}　·　${active()?'收盤研究':'僅供回顧'}</small></div>`;
 }
 function spark(a){
   if(!Array.isArray(a)||a.length<2||!a.every(Number.isFinite)) return '';
@@ -99,21 +158,23 @@ function card(r,track=false) {
   const stamp=!active()?'歷史回顧':signal?(r.etf?'等次日驗價':'待查券源'):r.stage;
   const lamps=r.lights.map((l,i)=>`<span class="lamp ${l.pass?'pass':l.pass===null?'unknown':''}" aria-label="${captions[i]} ${l.pass?'通過':l.pass===null?'未核實':'未通過'}"><i></i>${captions[i]}</span>`).join('');
   const detail=r.lights.map((l,i)=>`<div class="rule"><b class="${l.pass?'pos':l.pass===null?'warn':''}">${captions[i]} · ${l.pass?'通過':l.pass===null?'未核實':'未過'}</b>${esc(l.detail)}</div>`).join('');
-  const info=[...(r.level?[[r.etf?'指數支撐':'原支撐',fmt(r.level)]]:[]),...(r.stop&&r.target?[['試算停損',fmt(r.stop)],['試算目標',fmt(r.target)],['淨風報比',fmt(r.rr)]]:[])];
-  const ref=track && saved?`<p class="warn">加入時　${esc(saved.date)} · ${fmt(saved.close)} · ${esc(saved.score)} 燈<br>標的收盤變動 ${delta((r.close/saved.close-1)*100)}　${esc(saved.stage)}</p>`:'';
+  const ref=track && saved?`<p class="warn">加入時　${esc(saved.rule||"原版")} · ${esc(saved.date)} · ${fmt(saved.close)} · ${esc(saved.score)} 燈<br>標的收盤變動 ${delta((r.close/saved.close-1)*100)}　${esc(saved.stage)}</p>`:'';
   return `<article class="card">
     <div class="title"><div><h3>${esc(r.name)} <span class="ticker">${esc(key)}</span></h3><small>${esc(r.market)}　${esc(r.pattern)}${r.breakDate?' · '+esc(r.breakDate.slice(5))+' 破位':''}</small></div>
     <div class="price">${fmt(r.close)}<br><small class="${r.changePct>=0?'up':'pos'}">${delta(r.changePct)}</small></div></div>
     ${ref}<div class="lights">${lamps}</div>
     <div class="tagline"><span class="pill ${signal?'on':''}">${r.score} / 5 燈</span><span class="pill wait">${esc(stamp)}</span>${!active()?`<span class="pill">${esc(r.stage)}</span>`:''}</div>
     <p>${esc(r.reason)}${missing(r).length&&r.history?'。缺 '+esc(missing(r).join('、')):''}</p>
-    ${info.length?metrics(info):''}
+    ${BearAction.render(r,active())}
     <details ${r.etf?'open':''}><summary>逐燈依據${r.trace?.length?'與走勢':''}</summary>${spark(r.trace)}${detail}</details>
-    <div class="actions"><button data-action="watch" data-code="${key}">${saved?'移除追蹤':'＋ 追蹤'}</button>
-    ${r.stop&&r.target?`<button data-action="calc" data-code="${key}">帶入試算</button>`:''}<button data-action="copy" data-code="${key}">複製分析</button></div>
+    <div class="actions"><button data-action="watch" data-code="${key}" data-mode="${r.plan.rule}">${saved?'移除追蹤':'＋ 追蹤'}</button>
+    ${r.plan?.lo&&active()?`<button data-action="calc" data-code="${key}" data-mode="${r.plan.rule}">帶入試算</button>`:''}<button data-action="copy" data-code="${key}" data-mode="${r.plan.rule}">複製分析</button></div>
   </article>`;
 }
-const allRows=()=>report?[...report.rows,...(report.etf?[report.etf]:[])]:[];
+function lookup(code,key){
+  const base=code==='00632R'?original?.etf:original?.rows.find(q=>q.code===code);
+  return variant(base,key);
+}
 function list() {
   const rows=report?.rows||[];
   const groups=[['ideas','三燈以上',s=>s.liquid&&s.score>=3],['four','四燈',s=>s.liquid&&s.score===4],['five','五燈',s=>s.liquid&&s.score===5],['all','全部',()=>true]];
@@ -128,38 +189,48 @@ function list() {
 }
 function extra() {
   const etf=report?.etf;
-  $('inverse').innerHTML=`<div class="grid">${etf?card(etf):'<div class="empty"><b>反一資料暫停</b><p>臺灣 50 與 00632R 至少需 26 個對齊的交易日，不以加權指數替代。</p></div>'}
+  $('etfBody').innerHTML=`<div class="grid">${etf?card(etf):'<div class="empty"><b>反一資料暫停</b><p>臺灣 50 與 00632R 至少需 26 個對齊的交易日，不以加權指數替代。</p></div>'}
     <div class="panel"><h2>反一看自己的價格</h2>
     <p>00632R 追蹤臺灣 50 的單日反向一倍。多日報酬會受複利、追蹤誤差與成本影響，僅作短期研究。</p>
-    <p>等指數破底、反彈站不回去，再看反一是否站穩 5 日線和月線。模擬停損設在參考價下方 2.5%，目標上方 7.5%。</p>
+    <p>${etf?.plan?.rule==='E0'?'原版等指數破底、反彈站不回去，再看反一是否站穩 5 日線和月線。模擬停損 −2.5%，目標 +7.5%。':'研究組以反一收盤價試算停損 −1.8%、目標 +5.5%，詳細條件看逐燈依據。'}</p>
     <p>全亮後仍要比對下一交易日開盤，偏離超過 1% 或扣成本後風報比低於 2 就取消。價位試算不代表實際成交。</p></div></div>`;
-  const saved=Object.values(watch),quotes=allRows();
+  const saved=Object.values(watch);
   $('nwatch').textContent=saved.length?' '+saved.length:'';
   $('saved').innerHTML=saved.length?saved.map(w=>{
-    const latest=quotes.find(r=>r.code===w.code);
+    const latest=lookup(w.code,w.rule);
     return latest?card(latest,true):`<div class="panel">${esc(w.code)} · ${esc(w.date)} 追蹤，最新行情待核<div class="actions"><button data-action="watch" data-code="${esc(w.code)}">移除追蹤</button></div></div>`;
   }).join(''):'<div class="empty"><b>還沒有追蹤標的</b><p>在個股或反一卡片按「＋ 追蹤」，就能保留當時的燈號與收盤。</p></div>';
 }
-function display(){summary();list();extra();calc();}
+function display(){
+  summary();studyHint();list();extra();calc();
+  const open=$('lesson').querySelector('details')?.open;
+  $('lesson').innerHTML=BearAction.overview(report,active());
+  if(open)$('lesson').querySelector('details').open=true;
+}
 function tab(name) {
+  if(!['stocks','inverse','calc','watch','study'].includes(name))return;
+  $('lesson').hidden=!['stocks','inverse'].includes(name);
+  if(location.hash!=='#'+name)history.replaceState(null,'','#'+name);
   document.querySelectorAll('[data-tab]').forEach(btn=>{
     const on=name===btn.dataset.tab;
     btn.setAttribute('aria-pressed',on);$(btn.dataset.tab).hidden=!on;
   });
-  if(document.querySelector('nav').getBoundingClientRect().top<=2)document.querySelector('nav').scrollIntoView();
+  if(seen)document.querySelector('nav').scrollIntoView();
 }
 function calc(){
   const etf=$('side').value==='etf';
   document.querySelectorAll('.borrow').forEach(label=>{label.hidden=etf;label.querySelector('input').disabled=etf;});
   const v=Object.fromEntries(['entry','stop','target','capital','riskPct','capPct','borrowPct','days'].map(k=>[k,$(k).valueAsNumber]));
   const tied=lastRef && lastRef.etf===etf;
-  $('origin').textContent=tied?lastRef.code+' · '+lastRef.date+' 收盤帶入，試算修改不會改動燈號。':'以下是自訂試算，範例數字不代表行情。';
+  $('origin').textContent=tied?lastRef.code+' · '+lastRef.plan.rule+' · '+lastRef.date+' 收盤帶入，原區間 '+fmt(lastRef.plan.lo)+'～'+fmt(lastRef.plan.hi)+' 元。修改不會改動燈號。':'以下是自訂試算，範例數字不代表行情。';
   const p=Bear.size({...v,etf});
   if(!p){$('result').innerHTML='<b class="warn">確認數字與方向</b><p>'+(etf?'反一買進須符合 停損 ＜ 參考價 ＜ 目標。':'個股放空須符合 目標 ＜ 參考價 ＜ 停損。')+'</p>';return;}
   const deviation=v.entry/(lastRef?.close||v.entry)-1;
   const why=[!p.lots?'預算不足一張':'',p.rr<2?'淨風報比不足 2':'',
     !etf && (v.stop/v.entry>1.04+1e-9||v.stop/v.entry<1.01-1e-9)?'停損距離超出 1～4%':'',
-    tied&&etf&&Math.abs(deviation)>.01+1e-9?'偏離收盤超過 1%':'',
+    [v.entry,v.target,v.stop].some(n=>BearPlans.tick(n,etf)!==n)?'價格不符合升降單位':'',
+    tied&&(v.entry<lastRef.plan.lo||v.entry>lastRef.plan.hi||Math.abs(deviation)>.01+1e-9)?'開盤超出區間，取消':'',
+    tied&&(v.target!==lastRef.plan.target||v.stop!==lastRef.plan.stop)?'已另改目標或停損':'',
     tied&&(!active()||lastRef.date!==report?.date||!lastRef.ready)?'來源未通過今日條件':''].filter(Boolean);
   $('result').innerHTML=`<h2 class="${why.length?'warn':'pos'}">${why.length?'只作試算':'風險預算可容納 '+p.lots+' 張'}</h2>
     <p>${why.join('，')||'需另查實際成交條件。'}</p>
@@ -168,7 +239,7 @@ function calc(){
 }
 function preset(etf){
   lastRef=null;
-  [$('entry').value,$('stop').value,$('target').value]=etf?[12,11.7,12.9]:[49,50.25,45];calc();
+  [$('entry').value,$('stop').value,$('target').value]=etf?[12,11.7,12.9]:[49,50.30,45];calc();
 }
 function diagram(i) {
   diagramTab=i;
@@ -188,24 +259,30 @@ function diagram(i) {
 }
 document.addEventListener('click',async e=>{
   const btn=e.target.closest('button');if(!btn)return;
-  const {tab:dest,action,code,filter,diagram:d}=btn.dataset;
+  seen=true;
+  const {tab:dest,action,code,filter,diagram:d,mode,demo,open}=btn.dataset;
+  if(open)tab(open);
+  if(demo&&BearAction.examples[demo]){
+    const p=BearAction.examples[demo];
+    $('side').value=p.etf?'etf':'short';preset(p.etf);tab('calc');
+  }
   if(dest)tab(dest);
   if(filter){group=filter;pageSize=12;list();}
   if(d!==undefined)diagram(+d);
   if(!action)return;
-  const r=allRows().find(q=>q.code===code);
+  const r=lookup(code,mode);
   if(action==='watch'){
     const removing=!!watch[code];
     if(removing)delete watch[code];
-    else if(r)watch[code]={code,date:report.date,score:r.score,stage:r.stage,close:r.close};
+    else if(r)watch[code]={code,rule:r.plan.rule,date:report.date,score:r.score,stage:r.stage,close:r.close};
     try{localStorage.setItem(memoKey,JSON.stringify(watch));toast(removing?'已移除追蹤':'已在此裝置追蹤');}
     catch{toast('瀏覽器未開放儲存，只能暫存本次');}
     list();extra();
   }
   if(!r)return;
-  if(action==='calc'){
+  if(action==='calc'&&r.plan?.lo&&active()){
     $('side').value=r.etf?'etf':'short';
-    $('entry').value=r.close;$('target').value=r.target;$('stop').value=r.stop;
+    $('entry').value=r.close;$('target').value=r.plan.target;$('stop').value=r.plan.stop;
     lastRef={...r,etf:!!r.etf,date:report.date};tab('calc');calc();
   }
   if(action==='copy')await copy([
@@ -213,12 +290,19 @@ document.addEventListener('click',async e=>{
     `${r.code} ${r.name}　收盤 ${fmt(r.close)}　${r.score}/5 燈`,
     r.pattern+' · '+r.stage+' · '+r.reason,
     ...r.lights.map((l,i)=>names(r)[i]+' '+(l.pass?'通過':l.pass===null?'待核':'未過')+'｜'+l.detail),
-    r.stop?`試算停損 ${fmt(r.stop)}　目標 ${fmt(r.target)}　淨風報比 ${fmt(r.rr)}`:'',
+    active()&&r.plan?.lo?`${r.ready?'模擬候選':'假設試算，未啟動'}｜${r.etf?'反一買進':'個股放空'} ${fmt(r.plan.lo)}～${fmt(r.plan.hi)} 元，次日開盤超區取消。停損 ${fmt(r.plan.stop)}，目標 ${fmt(r.plan.target)}，參考淨風報比 ${fmt(r.plan.rr)}。${r.plan.hold} 個交易日都未觸價，在下一個可交易日開盤退出。`:'沒有啟用的價位。',
     r.etf?'單日反向，未確認次日開盤。':'未核券源與回補限制。僅供研究。'
   ].filter(Boolean).join('\n'));
 });
 $('refresh').onclick=load;
-$('query').oninput=()=>{pageSize=12;group='all';list();};
+$('query').oninput=()=>{
+  seen=true;pageSize=12;group='all';
+  if($('query').value.trim()&&chosenStock&&chosenStock!=='S0'&&
+    !report?.rows.some(r=>(r.code+r.name).includes($('query').value.trim()))){
+     chosenStock='S0';selectView(true);toast('研究組無此標的，已切回原版全市場');
+  }
+  list();
+};
 $('shape').onchange=()=>{pageSize=12;group='all';list();};
 $('more').onclick=()=>{pageSize+=12;list();};
 $('form').onsubmit=e=>e.preventDefault();
@@ -230,4 +314,5 @@ let wasOpen=false;
 function recheck(){if(wasOpen!==active()){wasOpen=active();display();}}
 setInterval(recheck,30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)recheck();});
-diagram(0);calc();extra();load().then(()=>{wasOpen=active();});
+addEventListener('hashchange',()=>tab(location.hash.slice(1)||'stocks'));
+tab(location.hash.slice(1));diagram(0);calc();extra();load().then(()=>{wasOpen=active();});

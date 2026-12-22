@@ -41,3 +41,43 @@ test('空方獨立頁面、試算、追蹤與降級均可操作',async({page})=>
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
   expect(errors).toEqual([]);
 });
+
+test('十年回測、反一區間、研究組、操作卡與跨日保護',async({page})=>{
+  const errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  await page.clock.setFixedTime(new Date('2026-12-22T13:25:00Z'));
+  await page.route('https://raw.githubusercontent.com/**',r=>r.abort());
+  const lights=[false,false,false,false,true].map(pass=>({pass,detail:'條件'}));
+  const testRow={code:'9001',name:'測試股票',close:49,stage:'待核',history:true,liquid:true,score:1,lights,ready:false};
+  const etf={...testRow,code:'00632R',name:'反一',etf:true,close:11.27,stop:10.98,target:12.12,rr:2.306};
+  const facts={flags:[true,true,true,false,true],market:true,plan:{lo:11.16,hi:11.30,stop:10.98,target:12.12,hold:5,rr:2.306}};
+  const fake={version:2,date:'2026-12-22',market:{ready:true,weak:false,close:36060,ma5:35810,ma20:36579},rows:[testRow],etf,
+    stats:{total:1,liquid:1,checked:1,normal:1},experiments:{asOf:'2026-12-22',stocks:{'9001':{S3:{...facts,flags:[true,true,true,false,false],plan:null}}},etf:{E1:facts}}};
+  await page.route('**/bear/report.json*',r=>r.fulfill({json:fake}));
+  await page.goto('/bear/#study');
+  await expect(page.locator('#study .bs-strategy')).toHaveCount(14);
+  await page.locator('.bs-explore summary').click();
+  await expect(page.locator('.bs-explore tbody tr')).toHaveCount(20);
+  await page.locator('.bs-strategy').first().locator('summary').first().click();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+  await page.locator('[data-tab="inverse"]').click();
+  await expect(page.locator('#inverse .ba-preview')).toContainText('11.16～11.30');
+  await expect(page.locator('#inverse .ba-preview')).toContainText('10.98');
+  await expect(page.locator('#inverse .ba-preview')).toContainText('12.12');
+  await page.locator('#inverse [data-action="calc"]').click();
+  await expect(page.locator('#entry')).toHaveValue('11.27');
+  await page.locator('#entry').fill('11.31');
+  await expect(page.locator('#result')).toContainText('開盤超出區間');
+  await page.locator('[data-tab="stocks"]').click();
+  await expect(page.locator('#ruleS')).toHaveValue('S3');
+  await page.locator('#ruleS').selectOption('S0');
+  await expect(page.locator('#list')).toContainText('測試股票');
+  await page.locator('#lesson summary').click();
+  await page.locator('[data-demo="short"]').click();
+  await expect(page.locator('#stop')).toHaveValue('50.3');
+  await page.clock.setFixedTime(new Date('2026-12-23T02:00:00Z'));
+  await page.goto('/bear/index.html#inverse');
+  await expect(page.locator('#overview')).toContainText('歷史快照');
+  await expect(page.locator('#inverse .ba-prices')).toHaveCount(0);
+  expect(errors).toEqual([]);
+});

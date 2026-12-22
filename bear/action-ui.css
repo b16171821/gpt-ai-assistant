@@ -1,0 +1,86 @@
+/* Also fits in a half-width stock card and the full-width overview. */
+.ba-guide,.ba-note,.ba-plan,.ba-example,.ba-preview {
+  min-width:0;
+  overflow-wrap:anywhere;
+  font-variant-numeric:tabular-nums;
+}
+.ba-guide {
+  grid-column:1/-1;
+  margin:12px 0;
+  padding:0 15px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:14px;
+}
+.ba-guide[open] {padding-bottom:15px}
+.ba-guide summary {min-height:46px;padding:11px 0;font-size:15px}
+.ba-guide summary span {color:var(--dim);font-size:13px;margin-left:8px;font-weight:500}
+.ba-guide > .ba-head {padding-top:12px;border-top:1px solid var(--line)}
+.ba-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:4px 10px;
+}
+.ba-head b {color:var(--warm);font-size:14px}
+.ba-head .ba-level {color:#d2dfed}
+.ba-plan,.ba-note,.ba-example,.ba-preview {
+  background:#0b1722;
+  padding:12px 14px;
+  border-radius:12px;
+}
+.ba-note {margin:10px 0;padding:10px 12px}
+.ba-plan {border:1px solid #295052}
+.ba-plan .ba-head b {color:var(--teal)}
+.ba-plan p,.ba-note p,.ba-example p,.ba-preview p {margin:5px 0 0;font-size:13px;line-height:1.65}
+.ba-lessons {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));
+  gap:12px;
+  margin:12px 0;
+}
+.ba-example h3 {font-size:16px}
+.ba-example button {
+  width:100%;
+  margin-top:12px;
+  font-size:14px;
+  min-height:46px;
+  color:var(--teal);
+  border-color:#315857;
+  background:#112e33;
+}
+.ba-example button:hover {background:#1a3c42}
+.ba-prices {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px 12px;
+  margin:10px 0;
+}
+.ba-prices dt {font-size:13px;color:var(--dim)}
+.ba-prices dd {margin:2px 0 0;font-size:19px;line-height:1.3;font-weight:700}
+.ba-prices .ba-loss dd {color:var(--rose)}
+.ba-prices .ba-win dd {color:var(--teal)}
+.ba-entry {
+  grid-column:1/-1;
+  padding:9px 0;
+  border-block:1px solid var(--line);
+  display:flex;
+  align-items:baseline;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:3px 10px;
+}
+.ba-entry dt {color:var(--white);font-size:15px;font-weight:650}
+.ba-entry dd {font-size:21px;margin:0}
+.ba-entry small {font-weight:500}
+.ba-preview {border:1px dashed #536374;background:#17212c}
+.ba-preview .ba-head b {color:#dde2e9}
+.ba-preview .ba-prices dd,.ba-preview .ba-entry dt,.ba-preview .ba-head small {color:#bdcad7}
+.ba-preview .ba-entry {border-color:#344355}
+@media(max-width:420px) {
+  .ba-plan,.ba-example,.ba-note,.ba-preview {padding:11px}
+  .ba-guide {padding-inline:11px}
+  .ba-guide summary span {font-size:12px;margin-left:5px}
+  .ba-entry dd {font-size:19px}
+}

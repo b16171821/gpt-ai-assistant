@@ -4,30 +4,40 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#09121d">
 <title>阿波五燈 · 主跌段觀察</title>
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="action-ui.css?v=3">
+<link rel="stylesheet" href="study-ui.css?v=3">
 <script defer src="engine.js?v=2"></script>
 <script defer src="model.js?v=2"></script>
-<script defer src="app.js?v=2"></script>
+<script defer src="plans.js?v=3"></script>
+<script defer src="action-ui.js?v=3"></script>
+<script defer src="study-ui.js?v=3"></script>
+<script defer src="app.js?v=3"></script>
 </head>
 <body>
 <header><div class="wrap top">
-<div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#5fe4c5"/><path d="M7 10l7 7 6-4 9 12M21 25h8v-8" stroke="#09272c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg><div><h1>阿波五燈</h1><small>主跌段觀察　2.0</small></div></div>
+<div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#5fe4c5"/><path d="M7 10l7 7 6-4 9 12M21 25h8v-8" stroke="#09272c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg><div><h1>阿波五燈</h1><small>主跌段觀察　3.0</small></div></div>
 <div class="row"><a class="plain" href="../index.html">主升段 ↗</a><button id="refresh" class="primary">重新掃描</button></div>
 </div></header>
 <main class="wrap">
   <div class="pre"><span>台股收盤研究　／　模擬</span><span id="asof">核對日期中</span></div>
   <section id="overview" class="hero" aria-live="polite"><h2>核對收盤行情中…</h2></section>
+  <div id="studyHint" class="studyHint" hidden></div>
   <nav aria-label="研究功能">
-    <button data-tab="stocks" aria-pressed="true">個股放空</button><button data-tab="inverse">反一</button><button data-tab="calc">資金試算</button><button data-tab="watch">追蹤<span id="nwatch"></span></button>
+    <button data-tab="stocks" aria-pressed="true">個股</button><button data-tab="inverse">反一</button><button data-tab="calc">試算</button><button data-tab="watch">追蹤<span id="nwatch"></span></button>
+    <button data-tab="study">十年回測</button>
   </nav>
+  <div id="lesson"></div>
+  <section id="study" hidden>正在核對歷史模擬…</section>
   <div id="stocks">
+    <div id="stockMode"></div>
     <div id="filters"></div>
     <div class="finder"><input type="search" id="query" aria-label="代號或公司" placeholder="搜尋代號或公司名稱" autocomplete="off"><select id="shape" aria-label="型態篩選"><option value="">所有型態</option><option>M 頭</option><option>跌破箱底</option><option>反抽失敗</option><option>初破不追</option><option>收復失效</option></select></div>
     <div id="listTitle" class="pre"></div>
     <section id="list" class="grid"></section>
     <button id="more" hidden>再看 12 檔</button>
   </div>
-  <section id="inverse" hidden></section>
+  <section id="inverse" hidden><div id="etfMode"></div><div id="etfBody"></div></section>
   <section id="calc" class="panel" hidden>
     <div class="between"><h2>資金試算</h2><button id="reset">還原範例</button></div>
     <p id="origin"></p>
@@ -35,7 +45,7 @@
       <label>方向<select id="side"><option value="short">個股放空</option><option value="etf">買進反一</option></select></label>
       <label>虛擬本金（元）<input id="capital" type="number" inputmode="numeric" min="1" value="1000000" required></label>
       <label>參考價<input id="entry" type="number" step="any" inputmode="decimal" min=".01" value="49" required></label>
-      <label>停損價<input id="stop" type="number" step="any" inputmode="decimal" min=".01" value="50.25" required></label>
+      <label>停損價<input id="stop" type="number" step="any" inputmode="decimal" min=".01" value="50.30" required></label>
       <label>目標價<input id="target" type="number" step="any" inputmode="decimal" min=".01" value="45" required></label>
       <label>單筆風險 %<input id="riskPct" type="number" step="any" inputmode="decimal" min=".001" max="100" value="0.25" required></label>
       <label>部位上限 %<input id="capPct" type="number" step="any" inputmode="decimal" min=".01" max="100" value="20" required></label>
@@ -43,7 +53,7 @@
       <label class="borrow">借券天數<input id="days" type="number" inputmode="numeric" min="1" value="10" required></label>
     </form>
     <div id="result" aria-live="polite"></div>
-    <p>每張 1,000 股。雙邊手續費各 0.1425%（最低 20 元）、單邊滑價 0.05%，賣出稅依個股 0.3% 或反一 0.1% 試算。個股另計預估券費，未含股息補償、追繳或跳空風險。價格供研究，未套各價位升降單位。</p>
+    <p>每張 1,000 股。雙邊手續費各 0.1425%（最低 20 元）、單邊滑價 0.05%，賣出稅依個股 0.3% 或反一 0.1% 試算。個股另計預估券費，未含股息補償、追繳或跳空風險。策略價位依升降單位試算。單筆估損沒有保證上限。</p>
   </section>
   <section id="watch" hidden><h2>我的追蹤</h2><p>只存於此瀏覽器。保留加入時的收盤與型態，對照最新一筆快照。期間內是否觸價或成交，無法由兩個收盤判定。</p><div id="saved" class="grid"></div></section>
   <details class="guide" id="guide">
@@ -58,12 +68,12 @@
           <li><b>型態</b>　破前 20 日低點或 M 頭頸線後，1～10 日內反抽至原支撐 1% 內或以上，收盤均未站回。當天收黑且低於昨收，距支撐不超過 3%。</li>
           <li><b>風報比</b>　停損距離 1～4%，目標依型態高度投射，最多看跌 15%。扣費稅、滑價和券費後，預估獲利至少為風險的 2 倍。</li>
         </ol>
-        <p>另查臺灣 50、成交金額與處置狀態。五燈全亮仍要核對券源、每日放空限制、最後回補日及費率。週期假說不加分。未驗證勝率。</p>
+        <p>另查臺灣 50、成交金額與處置狀態。五燈全亮仍要核對券源、每日放空限制、最後回補日及費率。週期假說不加分。原版歷史結果請看十年回測。</p>
         <div class="row"><button id="prompt">複製 GitHub 提示詞</button><a href="https://github.com/b16171821/gpt-ai-assistant/blob/main/bear/PROMPT.md" target="_blank" rel="noopener">開啟全文 ↗</a></div>
       </div>
     </div>
   </details>
-  <footer>資料來自 TWSE、TPEx 與 yfinance。僅供研究，未連接券商。<br><a href="https://github.com/b16171821/gpt-ai-assistant/actions/workflows/bear-research.yml">查看 GitHub 更新紀錄 ↗</a>　<a href="https://www.yuantaetfs.com/product/detail/00632R/Basic_information">00632R 產品說明 ↗</a></footer>
+  <footer><a href="https://github.com/b16171821/gpt-ai-assistant/actions/workflows/bear-decade.yml">十年回測執行紀錄 ↗</a>　<a href="decade.json">完整統計 JSON ↗</a><br>資料來自 TWSE、TPEx 與 yfinance。僅供研究，未連接券商。<br><a href="https://github.com/b16171821/gpt-ai-assistant/actions/workflows/bear-research.yml">查看 GitHub 更新紀錄 ↗</a>　<a href="https://www.yuantaetfs.com/product/detail/00632R/Basic_information">00632R 產品說明 ↗</a></footer>
 </main>
 <div role="status" id="toast" hidden></div><dialog id="clip"><textarea readonly aria-label="複製文字"></textarea><button onclick="this.parentElement.close()">關閉</button></dialog>
 </body></html>
