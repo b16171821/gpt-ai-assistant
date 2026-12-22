@@ -34,8 +34,8 @@ on:
     - cron: '40 6 * * 1-5'
     # 台股補跑：台灣時間 15:40，週一～週五
     - cron: '40 7 * * 1-5'
-    # 台股晚間補跑：台灣時間 19:10，週一～週五
-    - cron: '10 11 * * 1-5'
+    # 台股晚間補跑：台灣時間 19:13，週一～週五
+    - cron: '13 11 * * 1-5'
     # 美股收盤後更新：台灣時間 06:40，週二～週六
     - cron: '40 22 * * 1-5'
 
@@ -50,7 +50,7 @@ jobs:
   update:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     permissions:
       contents: write
     steps:
@@ -74,12 +74,19 @@ jobs:
       - name: Update and verify Taiwan closing data
         run: |
           set -o pipefail
-          python scripts/update_tw_stock_scanner.py 2>&1 | tee tw-scanner.log || {
-            message="$(tail -n 12 tw-scanner.log | tr '\n' ' ' | sed 's/%/%25/g; s/\r/%0D/g')"
-            echo "::error title=台股官方收盤更新失敗::$message"
-            exit 1
-          }
-          python scripts/check_update_freshness.py
+          for attempt in 1 2 3; do
+            if timeout 8m python scripts/update_tw_stock_scanner.py 2>&1 | tee tw-scanner.log && python scripts/check_update_freshness.py; then
+              exit 0
+            fi
+            # Discard only generated tracked data from this unsuccessful attempt.
+            git restore --worktree -- data
+            if [ "$attempt" -lt 3 ]; then
+              echo "::warning title=台股更新重試::第 $attempt 次未通過驗證，保留上次資料，稍後再試。"
+              sleep $((30 * attempt))
+            fi
+          done
+          echo "::error title=台股官方收盤更新失敗::三次掃描或日期檢查失敗，不發布資料。"
+          exit 1
       - name: Update US closing data with last-good recovery
         id: us_update
         continue-on-error: true
