@@ -14,6 +14,10 @@ on:
       - 'bear/engine.js'
       - 'bear/simulator.py'
       - 'bear/rules.py'
+      - 'bear/short_setups.py'
+      - 'bear/inverse_setups.py'
+      - 'bear/patterns.py'
+      - 'bear/replay.py'
 permissions:
   contents: read
 jobs:
@@ -100,21 +104,23 @@ jobs:
           node --test bear/*.node.cjs
       - name: Run frozen chronological test and slippage stress
         run: python -u bear/decade.py .research
+      - name: Test 25 setups and 7 exit policies with chronological checks
+        run: python -u bear/replay.py .research
       - name: Publish statistics and completed hypothetical trades only
         run: |
           git fetch origin main
-          git diff --quiet HEAD origin/main -- bear/decade.py bear/strict.py bear/strict.cjs bear/engine.js bear/rules.py bear/simulator.py bear/decade.json bear/simulated.csv .github/workflows/bear-decade.yml bear/benchmark.py bear/history.py bear/inverse_history.py || exit 1
+          git diff --quiet HEAD origin/main -- bear/replay.py bear/short_setups.py bear/inverse_setups.py bear/patterns.py bear/decade.py bear/strict.py bear/strict.cjs bear/engine.js bear/rules.py bear/simulator.py bear/decade.json bear/simulated.csv bear/rankings.json bear/ranked-trades.csv.gz .github/workflows/bear-decade.yml bear/benchmark.py bear/history.py bear/inverse_history.py || exit 1
           git merge --ff-only origin/main
-          git add -- bear/decade.json bear/simulated.csv
+          git add -- bear/decade.json bear/simulated.csv bear/rankings.json bear/ranked-trades.csv.gz
           if ! git diff --cached --quiet; then
             git config user.name github-actions
             git config user.email actions@github.com
-            git commit -m "Publish ten-year out-of-sample bear research results"
+            git commit -m "Publish costed ten-year pattern rankings and hypothetical trade ledger"
             for attempt in 1 2 3; do
               if git push origin HEAD:main; then exit 0; fi
               sleep 5
               git fetch origin main
-              git diff --quiet HEAD^ origin/main -- bear/decade.py bear/strict.py bear/strict.cjs bear/engine.js bear/rules.py bear/simulator.py bear/decade.json bear/simulated.csv .github/workflows/bear-decade.yml bear/benchmark.py bear/history.py bear/inverse_history.py || exit 1
+              git diff --quiet HEAD^ origin/main -- bear/replay.py bear/short_setups.py bear/inverse_setups.py bear/patterns.py bear/decade.py bear/strict.py bear/strict.cjs bear/engine.js bear/rules.py bear/simulator.py bear/decade.json bear/simulated.csv bear/rankings.json bear/ranked-trades.csv.gz .github/workflows/bear-decade.yml bear/benchmark.py bear/history.py bear/inverse_history.py || exit 1
               git rebase origin/main
             done
             exit 1
