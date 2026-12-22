@@ -63,7 +63,7 @@ jobs:
           echo "BEAR_TEMP=$work" >> "$GITHUB_ENV"
           cp -r scripts data bear "$work/"
           cd "$work"
-          if ! python scripts/check_update_freshness.py; then
+          if ! python scripts/check_update_freshness.py --check-only | grep -q '"needsUpdate": false'; then
             timeout 11m python scripts/update_tw_stock_scanner.py
           fi
           python scripts/check_update_freshness.py
@@ -74,7 +74,7 @@ jobs:
         if: steps.session.outputs.current == 'true'
         run: |
           git fetch origin main
-          git diff --quiet HEAD origin/main -- bear .github/workflows/bear-research.yml scripts || { echo "::error::Sources changed while scanning"; exit 1; }
+          git diff --quiet HEAD origin/main -- bear/collect.py bear/engine.js bear/model.js bear/publish.cjs bear/report.json .github/workflows/bear-research.yml scripts || { echo "::error::Sources changed while scanning"; exit 1; }
           git merge --ff-only origin/main
           cp "$BEAR_TEMP/bear/report.json" bear/report.json
           git add -- bear/report.json

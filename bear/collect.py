@@ -19,7 +19,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import tw_official_data as tw  # noqa: E402
 
 TAIPEI = timezone(timedelta(hours=8))
-N_STOCK = 110
+N_STOCK = 240
+MIN_BARS = 110
 N_PAIR = 32
 PRICES = ("open", "high", "low", "close")
 MI_SOURCE = "TWSE MI_INDEX ALLBUT0999"
@@ -81,7 +82,7 @@ def request(*args, **kwargs):
 
 def sessions(day, requester):
     # Use actual exchange sessions. Weekend/typhoon/holiday gaps are not imputed.
-    frame = tw.fetch_twse_index_history(day, requester=requester, months=7)
+    frame = tw.fetch_twse_index_history(day, requester=requester, months=14)
     days = [v.date().isoformat() for v in frame.index[-N_STOCK:]]
     require(len(days) == N_STOCK and days[-1] == day and days == sorted(set(days)),
             "交易日日曆不足")
@@ -104,6 +105,12 @@ def history(row, frame, days):
     require(frame.index.is_unique, "duplicate bars")
     require(not (frame.loc[~frame.index.isin(days), "Volume"] > 0).any(), "calendar mismatch")
     frame = frame.reindex(days)
+    # New listings or an older suspension can leave MA240 unverified.
+    # Never stitch over gaps in the history used for any indicator.
+    if frame.iloc[:-MIN_BARS][["Close", "Adj Close", "Volume", "Stock Splits"]].isna().any().any() or (
+        frame.iloc[:-MIN_BARS]["Volume"] <= 0).any() or (frame.iloc[:-MIN_BARS]["Stock Splits"] != 0).any():
+        frame = frame.iloc[-MIN_BARS:]
+        days = days[-MIN_BARS:]
     require((frame["Stock Splits"] == 0).all(), "split or missing session")
     factors = frame["Adj Close"] / frame["Close"]
     anchor = positive(factors.iloc[-1])
@@ -125,17 +132,27 @@ def history(row, frame, days):
             require(.89 <= item["close"] / bars[-1]["close"] <= 1.11,
                     "abnormal adjusted return")
         bars.append(item)
-    # A discrepancy here may mean that the two data pulls straddled a corporate action.
-    for length in (20, 60):
-        ma = sum(bar["close"] for bar in bars[-length:]) / length
-        require(math.isclose(ma, positive(row[f"ma{length}"]), rel_tol=.001, abs_tol=.01),
-                "MA mismatch")
     return bars
+
+
+def indicators(bars):
+    # Compute every bear indicator from this single adjusted price series.
+    # Reuse the long module's Wilder algorithm, never its rating.
+    from apo_five_lights import wilder_dmi
+    frame = pd.DataFrame(bars).rename(columns=str.title)
+    last = wilder_dmi(frame).iloc[-1]
+    def optional(n):
+        return float(n) if math.isfinite(n) else None
+    return {**{f"ma{n}": optional(frame["Close"].rolling(n).mean().iloc[-1])
+               for n in (20, 60, 240)},
+            "adx": optional(last["ADX"]), "plusDI": optional(last["PLUS_DI"]),
+            "minusDI": optional(last["MINUS_DI"]),
+            "avgTurnover20": float((frame["Close"] * frame["Volume"]).iloc[-21:-1].mean())}
 
 
 def stock_series(selected, days, download, sleep):
     result, rejected = {}, Counter()
-    start = date.fromisoformat(days[-1]) - timedelta(days=215)
+    start = date.fromisoformat(days[-1]) - timedelta(days=450)
     end = date.fromisoformat(days[-1]) + timedelta(days=1)  # yfinance end is exclusive
     symbols = sorted(selected)
     for offset in range(0, len(symbols), 60):
@@ -222,7 +239,7 @@ def collect(snapshot, path, now, download, requester=request, sleep=time.sleep):
     try:
         index, etfs = pair_series(days, prior, requester)
     except Exception as exc:
-        print("::warning::TW50 / 00632R 未能交叉核對，暫停反一", type(exc).__name__, flush=True)
+        print("::warning::TW50 / 00632R 未能交叉核對，暫停反一", type(exc).__name__, str(exc)[:180], flush=True)
         index, etfs = [], []
     if prior.get("date") == day:
         require(len(bars) >= len(prior["bars"]) and len(index) >= len(prior["tw50"]),
@@ -230,7 +247,8 @@ def collect(snapshot, path, now, download, requester=request, sleep=time.sleep):
     stats = {"eligible": len(selected), "verified": len(bars), "rejected": rejected,
              "sessions": len(days), "pairDays": len(index), "pairSource": MI_SOURCE,
              "source": "TWSE / TPEx official close + yfinance adjusted OHLC"}
-    payload = {"date": day, "bars": bars, "tw50": index, "etf": etfs, "stats": stats}
+    metrics = {code: indicators(series) for code, series in bars.items()}
+    payload = {"date": day, "indicators": metrics, "bars": bars, "tw50": index, "etf": etfs, "stats": stats}
     encoded = json.dumps(payload, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
     if prior != payload:
         temp = path.with_suffix(".tmp")

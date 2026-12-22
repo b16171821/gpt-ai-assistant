@@ -83,7 +83,8 @@
           !valid(close)) throw Error('成分資料日期或代號不一致');
       keys.add(code);
       const hist=bars[code];
-      const a=engine.analyze(s,hist);
+      const metrics=hist && quotes.indicators?.[code];
+      const a=engine.analyze(metrics?{...s,...metrics}:s,hist);
       const history=a.lights[2].pass!==null;
       const plan=a.target && engine.size({entry:close,stop:a.stop,target:a.target});
       let reason = !a.liquid ? '流動性不足' : !history ? '缺完整日 K' :

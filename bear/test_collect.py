@@ -135,7 +135,7 @@ class CollectionTests(unittest.TestCase):
 
     def test_reject_gaps_and_splits(self):
         raw = frame()
-        for invalid in [raw.iloc[1:], raw.iloc[:-1], pd.concat([raw, raw.iloc[-1:]])]:
+        for invalid in [raw.iloc[-109:], raw.iloc[:-1], pd.concat([raw, raw.iloc[-1:]])]:
             with self.assertRaises(ValueError):
                 c.history(self.row, invalid, DAYS)
         for field, value in [("Open", 97), ("Close", 99), ("Volume", 360000),
@@ -144,8 +144,14 @@ class CollectionTests(unittest.TestCase):
             copy.at[DATES[-1], field] = value
             with self.assertRaises(ValueError):
                 c.history(self.row, copy, DAYS)
-        with self.assertRaisesRegex(ValueError, "MA mismatch"):
-            c.history(dict(self.row, ma20=105), raw, DAYS)
+    def test_current_indicators_are_derived_from_verified_bars(self):
+        bars = c.history(dict(self.row, ma20=105), frame(), DAYS)
+        self.assertEqual(c.indicators(bars)["ma20"], 100)
+        self.assertEqual(c.indicators(bars)["ma240"], 100)
+        short = c.history(self.row, frame().iloc[1:], DAYS)
+        self.assertIsNone(c.indicators(short)["ma240"])
+        self.assertEqual(c.indicators(short)["ma60"], 100)
+        self.assertEqual(self.collect()["indicators"]["9001"]["ma20"], 100)
 
     def test_adjusted_prices_anchor_and_no_lookahead(self):
         raw = frame()
