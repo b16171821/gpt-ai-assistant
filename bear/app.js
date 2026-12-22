@@ -44,7 +44,8 @@ async function read() {
   let fallback=await get('../data/latest.json').catch(()=>get(raw+'data/latest.json'));
   return BearModel.build(fallback);
 }
-let breadth=null,extraScope=false;
+let breadth=null,gapData=null,whole=null;
+let rankScope=new URLSearchParams(location.search).get('scope')||'all';
 let rankings=null, pools={stock:[],etf:[]},rankSide=new URLSearchParams(location.search).get('side')==='etf'?'etf':'stock';
 let rankPeriod='full',rankOrder='win',rankDense=true,rankPage=1;
 const newKey=k=>/^(?:[AB]\d\d-[1-7]|mix[SE])$/.test(k);
@@ -72,12 +73,18 @@ function rankedCard(r){
 }
 function rankPanel(scroll=false) {
   if(!rankings)return;
-  const test=!!(breadth&&extraScope);
-  $('breadth').hidden=!test;
-  $('rankMethod').hidden=test;
-  $('regimeSwitch').hidden=!breadth;
-  for(const b of document.querySelectorAll('[data-rank-scope]'))b.setAttribute('aria-pressed',(b.dataset.rankScope==='regime')===test);
-  $('leaders').innerHTML=BearRank.render(test?breadth:rankings,rankSide,rankPeriod,rankOrder,rankDense,rankPage);
+  const sources={all:whole,main:rankings,regime:breadth,pivot:gapData};
+  if(!Object.hasOwn(sources,rankScope)||!sources[rankScope])rankScope='all';
+  if(rankScope==='pivot')rankSide='etf';
+  $('breadth').hidden=rankScope!=='regime';
+  $('gap').hidden=rankScope!=='pivot';
+  $('rankMethod').hidden=!['all','main'].includes(rankScope);
+  $('regimeSwitch').hidden=!breadth&&!gapData;
+  for(const b of document.querySelectorAll('[data-rank-scope]')){
+    b.hidden=!sources[b.dataset.rankScope];
+    b.setAttribute('aria-pressed',b.dataset.rankScope===rankScope);
+  }
+  $('leaders').innerHTML=BearRank.render(sources[rankScope],rankSide,rankPeriod,rankOrder,rankDense,rankPage);
   if(scroll)$('leaders').scrollIntoView();
 }
 function reportMethod(d){
@@ -87,12 +94,13 @@ function reportMethod(d){
       <p>${g.steps.map(q=>esc(q.year)+' '+(q.key?esc(q.key)+'（'+q.result.n+' 筆）':'空手')).join('　')}</p>
       <p>${m.n?'共 '+m.n+' 筆，勝率 '+fmt(m.win_rate)+'%，每筆平均 '+delta(m.mean_ret):'沒有完成交易，無法估計勝率。'}</p>`;
   }).join('');
-  const n=Object.values(d.results);
+  const n=Object.values(whole.results);
   const passed=n.filter(r=>r.qualified).length;
+  const gap=n.length<223?'<p class="warn">加測資料尚未載齊，先列出已核對的組合，按重新掃描可再讀取。</p>':'';
   const freq=n.filter(BearLeader.dense);
-  return `<div class="rankSummary"><div><b>${n.length} 組回測 · ${passed} 組通過全部研究條件</b><p>十年達頻率要求 ${freq.length} 組，其中 ${freq.filter(x=>x.full.mean_ret>0).length} 組每筆平均為正。回測不會開啟實單。</p></div>
+  return `<div class="rankSummary"><div>${gap}<b>${n.length} 組回測 · ${passed} 組通過全部研究條件</b><p>十年達頻率要求 ${freq.length} 組，其中 ${freq.filter(x=>x.full.mean_ret>0).length} 組每筆平均為正。每日掃描使用 175 組型態與進出場組合。其餘為事後加測，僅供回顧。</p></div>
     <details><summary>逐年驗證、門檻、交易成本與下載</summary>
-    <p>每套五燈分別測 7 種進出場。每年只用過去四年成績，要求每年平均 10 筆、6 個不同進場日、勝率至少 55%、至少 3 年獲利，交易、日均與單一持倉淨報酬均為正、獲利因子至少 1.1、三倍滑價後仍有利潤。依勝率威爾遜下限選出一組，下一年才計績效。沒有合格組就空手。</p>
+    <p>第一輪 25 種型態分別測 7 種進出場。以下逐年結果只含第一輪。每年只用過去四年成績，要求每年平均 10 筆、6 個不同進場日、勝率至少 55%、至少 3 年獲利，交易、日均與單一持倉淨報酬均為正、獲利因子至少 1.1、三倍滑價後仍有利潤。依勝率威爾遜下限選出一組，下一年才計績效。沒有合格組就空手。</p>
     ${folds}
     <h3>排名驗收</h3>
     <p>全十年、前六年、接下來兩年、最近兩年及後六年都要達到交易頻率、正平均淨報酬、正平均淨利、進場日等權為正和獲利因子至少 1.1。全期、最近兩年、後六年各自還須勝率至少 55%、三倍滑價後平均與合計為正，且限一部位有獲利。十年至少 7 年、後六年至少 4 年淨利為正。</p>
@@ -109,9 +117,20 @@ async function loadBreadth(){
     <p>看過第一輪後，將四種市場狀況加在型態及對照組之前，從頭重算成交與成本。這些是事後測試，不能當作獨立驗證。</p>
     <details><summary>四種市場狀況與計算方式</summary>
     <p>以固定股票池中有連續 65 天日線、無分割或明顯異常、當天高低不同的股票計算。每日可計算 ${d.min_coverage}～${d.max_coverage} 檔。至少要有 500 檔，不加成交額門檻。交易標的另查流動性。</p>
-    <ul>${Object.entries(d.regimes).map(([k,v])=>`<li>${esc(k)}　${esc(v.label)} · ${v.days} 天</li>`).join('')}</ul><a href="regime.json">加測資料 ↗</a></details></div>`;
+    <ul>${Object.entries(d.regimes).map(([k,v])=>`<li>${esc(k)}　${esc(v.label)} · ${v.days} 天</li>`).join('')}</ul><a href="regime.json">加測資料 ↗</a>　<a download href="regime-trades.csv.gz">逐筆模擬 CSV ↗</a></details></div>`;
     breadth=d;
-    if(rankings)$('regimeSwitch').hidden=false;
+
+  }catch{}
+}
+async function loadGap(){
+  try{
+    const d=await get('pivot.json').catch(()=>get(raw+'bear/pivot.json'));
+    if(!d?.experimental||d.version!==4||Object.keys(d.results).length!==24)return;
+    $('gap').innerHTML=`<div class="rankSummary"><b>反一開盤缺口加測 24 組 · ${Object.values(d.results).filter(r=>r.qualified).length} 組通過</b>
+      <p>以前一日收盤判斷波動度及量價，再用 00632R 自己的次日開盤計算。此輪為事後加測，僅供回顧。</p>
+      <details><summary>條件與資料</summary><p>六種市場環境分別測開低 1% 當日退出、開低 2% 持兩日、開高 1% 持一日，並保留不限開盤方向的對照組。持有期間觸及停損或目標便提早退出。</p>
+      <a href="pivot.json">加測資料 ↗</a>　<a download href="pivot-trades.csv.gz">逐筆模擬 CSV ↗</a></details></div>`;
+    gapData=d;
   }catch{}
 }
 async function loadRanks(){
@@ -120,6 +139,10 @@ async function loadRanks(){
     if(d?.version!==4||!d.walk?.stock||!d.walk?.etf||!d.results)throw Error('incomplete');
     const choices={stock:BearLeader.pool(d,'stock'),etf:BearLeader.pool(d,'etf')};
     if(choices.stock.length!==91||choices.etf.length!==84)throw Error('incomplete');
+    await Promise.all([loadBreadth(),loadGap()]);
+    if(breadth?.to_date!==d.to_date||breadth?.from_date!==d.from_date)breadth=null;
+    if(gapData?.to_date!==d.to_date||gapData?.from_date!==d.from_date)gapData=null;
+    whole={version:4,results:{...d.results,...breadth?.results,...gapData?.results}};
     const html=reportMethod(d);
     $('rankMethod').innerHTML=html;
     rankings=d;pools=choices;rankPanel();
@@ -145,13 +168,21 @@ function jumpRule(key){
 }
 function rankEvent(data){
   if(data.rankRule){jumpRule(data.rankRule);return;}
-  if(data.rankScope){extraScope=data.rankScope==='regime';rankDense=!extraScope;}
+  if(data.rankScope){
+    rankScope=data.rankScope;
+    if(rankScope==='pivot')rankSide='etf';
+    rankDense=['main','all'].includes(rankScope);
+  }
   if(data.rankPage)rankPage=Number(data.rankPage);
   else rankPage=1;
   if(data.rankSide){
     rankSide=data.rankSide;
+    if(rankScope==='pivot'&&rankSide==='stock'){rankScope='all';rankDense=true;}
+  }
+  if(data.rankSide||data.rankScope){
     const url=new URL(location.href);
-    url.searchParams.set('side',rankSide);history.replaceState(null,'',url);
+    url.searchParams.set('side',rankSide);
+    url.searchParams.set('scope',rankScope);history.replaceState(null,'',url);
   }
   if(data.rankPeriod)rankPeriod=data.rankPeriod;
   if(data.rankOrder)rankOrder=data.rankOrder;
@@ -240,7 +271,7 @@ function studyHint(){
   const el=$('studyHint');el.hidden=(!study&&!rankings)||!original;
   if(el.hidden)return;
   if(rankings){
-    const all=Object.values(rankings.results);
+    const all=Object.values(whole.results);
     const pass=all.filter(r=>r.qualified).length;
     const full=report.rows.filter(r=>r.score===5&&r.rank).length;
     const summary=newKey(report.sk)?'本頁個股有 '+full+' 檔型態亮滿五燈。':'目前顯示前版個股條件。';
@@ -262,8 +293,8 @@ function studyHint(){
 async function load() {
   if($('refresh').disabled)return;
   if(!study)loadStudy();
-  if(!rankings)loadRanks();
-  if(!breadth)loadBreadth();
+  if(!rankings||!gapData||!breadth)loadRanks();
+
   $('refresh').disabled=true;$('refresh').textContent='核對中…';
   try {
     const r=await read();
@@ -294,6 +325,10 @@ function summary() {
   else if(!t.normal){title='風險資料待核';sub='處置名單未與收盤對齊，個股暫停列入候選。';}
   else if(count || etf?.ready){title=count?count+' 檔待核券源':'反一等次日驗價';sub='個股需先核券源與回補限制。反一另查隔日開盤與成本。';}
   else {title='空手，等反抽失敗';sub='大盤符合空方條件，個股與反一還未通過全部門檻。';}
+  if(active()&&m.ready&&newKey(report.sk)){
+    title='空手觀察';
+    sub='今日 '+report.rows.filter(r=>r.score===5).length+' 檔亮滿五燈。研究組尚未通過穩定性驗證，價格只供試算。';
+  }
   const marketInfo=m.ready?`<div class="between"><b>臺灣 50</b><span class="pill ${m.weak?'on':'wait'}">${m.weak?'空方成立':'空方未成立'}</span></div>
   ${metrics([['收盤',fmt(m.close)],['5 日線',fmt(m.ma5)],['20 日線',fmt(m.ma20)]])}`:
     '<b>臺灣 50 待核</b><p>需確認收盤低於 5 日線，5 日線低於下彎的月線。</p>';

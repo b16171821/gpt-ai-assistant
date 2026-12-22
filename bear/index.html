@@ -4,18 +4,18 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#09121d">
 <title>阿波五燈 · 主跌段觀察</title>
-<link rel="stylesheet" href="style.css?v=40">
+<link rel="stylesheet" href="style.css?v=41">
 <link rel="stylesheet" href="action-ui.css?v=3">
 <link rel="stylesheet" href="study-ui.css?v=3">
 <script defer src="engine.js?v=2"></script>
 <script defer src="model.js?v=2"></script>
 <script defer src="plans.js?v=3"></script>
 <script defer src="action-ui.js?v=3"></script>
-<script defer src="study-ui.js?v=40"></script>
-<link rel="stylesheet" href="rank-ui.css?v=40">
-<script defer src="leader.js?v=40"></script>
-<script defer src="rank-ui.js?v=40"></script>
-<script defer src="app.js?v=40"></script>
+<script defer src="study-ui.js?v=41"></script>
+<link rel="stylesheet" href="rank-ui.css?v=41">
+<script defer src="leader.js?v=41"></script>
+<script defer src="rank-ui.js?v=41"></script>
+<script defer src="app.js?v=41"></script>
 </head>
 <body>
 <header><div class="wrap top">
@@ -33,8 +33,10 @@
   <div id="lesson"></div>
   <section id="rank" hidden>
     <div id="rankMethod"></div>
-    <div id="regimeSwitch" hidden><button data-rank-scope="main" aria-pressed="true">型態排名</button><button data-rank-scope="regime" aria-pressed="false">市場環境加測</button></div>
-    <div id="breadth" hidden></div>
+    <div id="regimeSwitch" hidden>
+      <button data-rank-scope="all">全部排名</button><button data-rank-scope="main">每日掃描</button>
+      <button data-rank-scope="regime">市場環境</button><button data-rank-scope="pivot">反一缺口</button></div>
+    <div id="breadth" hidden></div><div id="gap" hidden></div>
     <div id="leaders">正在核對策略排名…</div>
   </section>
   <section id="study" hidden>正在核對歷史模擬…</section>

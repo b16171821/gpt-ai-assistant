@@ -78,7 +78,7 @@
     const yearly=Object.entries(r.annual||{}).filter(([y])=>/^\d{4}$/.test(y)).sort(([a],[b])=>a.localeCompare(b));
     return `<div class="br-detail">
       ${reasons.length?`<p class="br-alert">未達研究門檻　${reasons.join('、')}</p>`:''}
-      <div class="br-row"><b>五燈條件</b>${r.regime?'<small>市場環境加測，僅供回顧</small>':`<button type="button" data-rank-rule="${key}">${etf?'查看反一':'查看個股名單'} · ${key} ↗</button>`}</div>
+      <div class="br-row"><b>五燈條件</b>${r.regime?'<small>事後加測，僅供回顧</small>':`<button type="button" data-rank-rule="${key}">${etf?'查看反一':'查看個股名單'} · ${key} ↗</button>`}</div>
       ${labels.length===5?`<ol>${labels.map(l=>`<li>${escape(l)}</li>`).join('')}</ol>`:'<p>條件說明待核對。</p>'}
       <p>${escape(r.exit_label)}</p>
       <h4>所選期間的風險</h4>
@@ -125,6 +125,7 @@
           ${field('三倍滑價後',colored(val(m,'stress')))}
         </span>
         <span class="br-foot">
+          ${r.regime?`<span class="br-tag">${key.endsWith('P')?'反一缺口加測':'市場環境加測'}</span>`:''}
           ${thin?`<span class="br-tag">${n?'頻率不足':m?.n===0?'無已平倉交易':'樣本待核'}</span>`:''}
           ${r.selected===true?'<span class="br-tag br-select">曾逐年入選</span>':''}
           <span class="br-why">${first}${more}</span>

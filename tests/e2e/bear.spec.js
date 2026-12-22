@@ -98,8 +98,14 @@ test('手機勝率榜、當日五燈、Yahoo 市場代碼與模擬價位',async(
   await page.route('**/bear/report.json*',r=>r.fulfill({json}));
   await page.goto('/bear/#rank');
   const first=page.locator('.br-strategy').first();
+  await expect(first).toHaveAttribute('data-rank-id','A07-1R2');
+  await page.locator('[data-rank-scope="main"]').click();
   await expect(first).toHaveAttribute('data-rank-id','A07-1');
   await expect(page.locator('#ruleS')).toHaveValue('mixS');
+  await page.locator('[data-rank-scope="pivot"]').click();
+  await expect(page.locator('#gap')).toContainText('加測 24 組');
+  await expect(first).toHaveAttribute('data-rank-id',/^B1[3-8]-[1-4]P$/);
+  await page.locator('[data-rank-side="stock"]').click();
   await page.locator('[data-rank-scope="regime"]').click();
   await expect(first).toHaveAttribute('data-rank-id','A07-1R2');
   await page.locator('[data-rank-scope="main"]').click();

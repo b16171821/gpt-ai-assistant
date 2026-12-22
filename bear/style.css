@@ -75,3 +75,5 @@ a.priceLink:hover{background:#164441}
 @media(max-width:800px){.mode label{max-width:100%}.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.rankSummary{padding:12px}.mode{align-items:stretch}.mode select{width:100%}}
 @media(max-width:430px){nav button{font-size:13px;letter-spacing:-.2px}nav{gap:1px}.mode select{font-size:13px}.rankMetric{gap:4px 10px}.rankMetric b{font-size:14px}}
 @media(max-width:345px){nav button{font-size:12px}.actions button,a.priceLink{font-size:13px;padding:7px}}
+
+@media(max-width:460px){#regimeSwitch{gap:4px}#regimeSwitch button{font-size:13px;padding:7px 1px}}
