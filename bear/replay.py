@@ -183,6 +183,20 @@ def periods(logs):
         for k,a,b in [('train',2017,2022),('validation',2023,2024),('test',2025,2026),
                       ('oot',2021,2026),('full',2017,2026)]}
 
+def archive(groups, name):
+    """Supplemental closed trades for a separate research pass."""
+    import io
+    data=io.StringIO()
+    with data as file:
+        w=csv.writer(file,lineterminator='\n')
+        cols='symbol signal_date entry_date exit_date lo hi entry lots stop target exit reason gross fees tax slippage borrow_cost distributions net ret rr'.split()
+        w.writerow(['策略','代號','訊號','進場日','退出日','下緣','上緣','進場','張數','停損','目標','退出','原因','毛額','手續費','稅','滑價','券費','息值調整','淨額','淨報酬百分點','淨風報比'])
+        for key,rows in sorted(groups.items()):
+            for t in sorted(rows,key=lambda t:(t['entry_date'],t['symbol'])):
+                w.writerow([key]+[dec.tidy(t[k]) for k in cols])
+        with gzip.GzipFile(filename=str(ROOT/name),mode='wb',mtime=0) as out:
+            out.write(file.getvalue().encode('utf-8-sig'))
+
 def main(folder):
     dec.start(folder)
     meta=json.loads((dec.DATA/'history/summary.json').read_text())

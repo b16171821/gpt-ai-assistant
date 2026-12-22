@@ -170,6 +170,7 @@ def main(folder):
             for key,(trades,counts) in res.items():
                 audit[key].update(counts)
                 groups[key].extend(trades)
+    replay.archive(groups, 'regime-trades.csv.gz')
     results = summarize(groups, audit)
     walk = {side:replay.folds(groups, side) for side in BASES}
     for group in walk.values():
