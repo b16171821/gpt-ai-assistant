@@ -1,0 +1,145 @@
+{
+  "kind": "Official historical raw OHLCV archive, not reconstructed signals",
+  "fetchedAt": "2026-12-22T01:22:32.791446+00:00",
+  "sources": {
+    "TWSE": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX",
+    "TPEX": "https://www.tpex.org.tw/www/zh-tw/afterTrading/otc"
+  },
+  "coverage": "Four-digit securities in official daily quote tables. Missing/non-numeric prices remain blank, no fabricated values. OTC data excludes fixed-price trading as stated by source. Not a point-in-time strategy universe or snapshot.",
+  "sessions": [
+    {
+      "date": "2026-11-24",
+      "TWSE": 1100,
+      "TPEX": 895,
+      "rows": 1995,
+      "sha256": "8023f458b28f9f0db91a5057f05720e845073261b439f82095f1c634e166a0b9"
+    },
+    {
+      "date": "2026-11-25",
+      "TWSE": 1100,
+      "TPEX": 895,
+      "rows": 1995,
+      "sha256": "c92271964f46cbd36837d47f8219e3b6c6e8ea6ad4bffbff415670305c097093"
+    },
+    {
+      "date": "2026-11-26",
+      "TWSE": 1100,
+      "TPEX": 896,
+      "rows": 1996,
+      "sha256": "be5eab8567c1236baeb1070ab9c77ee5a15a9dcf13520a91d9fc6128f85896dd"
+    },
+    {
+      "date": "2026-11-27",
+      "TWSE": 1100,
+      "TPEX": 896,
+      "rows": 1996,
+      "sha256": "97081df938c1dcc2d796f45c90f924e6e5e5b18848d3af7479e1f661417d1573"
+    },
+    {
+      "date": "2026-11-30",
+      "TWSE": 1100,
+      "TPEX": 897,
+      "rows": 1997,
+      "sha256": "a776c0a5ecb49b3e4b068dd9477c5f130ebeea28b7cde7ac0d2a1386bde0c217"
+    },
+    {
+      "date": "2026-12-01",
+      "TWSE": 1100,
+      "TPEX": 898,
+      "rows": 1998,
+      "sha256": "fe25e0f433bcf133a6ec1c095fa3ee643e0ba18489ebcd07dfef0c962ab687bc"
+    },
+    {
+      "date": "2026-12-02",
+      "TWSE": 1099,
+      "TPEX": 898,
+      "rows": 1997,
+      "sha256": "1ba908e1fdb1f1c12dfe5370a33c629c1f554ff8002152df519c34d3e2c509da"
+    },
+    {
+      "date": "2026-12-04",
+      "TWSE": 1098,
+      "TPEX": 898,
+      "rows": 1996,
+      "sha256": "e7721ea6b52a3dbfc33eeffd1eb87326ff81a39d07b9ad8fd6744326a63fb2c3"
+    },
+    {
+      "date": "2026-12-07",
+      "TWSE": 1098,
+      "TPEX": 898,
+      "rows": 1996,
+      "sha256": "758a3b0698c4cdabacddafb77dcddaa058e1ca2cda16c5f1f7ad648c52f900fe"
+    },
+    {
+      "date": "2026-12-08",
+      "TWSE": 1099,
+      "TPEX": 898,
+      "rows": 1997,
+      "sha256": "a9a956b51d9ffac414a6334f59f3c5fa75ce68e3076a038f68d70938dd486018"
+    },
+    {
+      "date": "2026-12-09",
+      "TWSE": 1099,
+      "TPEX": 898,
+      "rows": 1997,
+      "sha256": "20da4b881812d6521be2dad597f26e52be31553f0b9574f821a00e182eead86b"
+    },
+    {
+      "date": "2026-12-10",
+      "TWSE": 1097,
+      "TPEX": 898,
+      "rows": 1995,
+      "sha256": "052983a7cf2deb3e3512ef94536e3e1b37c2ec545d50de0544dac456e9eaf364"
+    },
+    {
+      "date": "2026-12-11",
+      "TWSE": 1097,
+      "TPEX": 898,
+      "rows": 1995,
+      "sha256": "ba2d4cf0b8c0a9883f5e790c1e5dd813cb8409ca99dbdba0641e924e98ef9e6b"
+    },
+    {
+      "date": "2026-12-14",
+      "TWSE": 1098,
+      "TPEX": 898,
+      "rows": 1996,
+      "sha256": "61cd04e17a63836a7626d16adfd0732c935f09d62e1b75cc7b5dd5ba79a0d712"
+    },
+    {
+      "date": "2026-12-15",
+      "TWSE": 1098,
+      "TPEX": 898,
+      "rows": 1996,
+      "sha256": "e1998b86d87f8f809b0775583b47ce6c986ed2f0a207f86798b8c90f2b7693e5"
+    },
+    {
+      "date": "2026-12-16",
+      "TWSE": 1098,
+      "TPEX": 898,
+      "rows": 1996,
+      "sha256": "9477aaeb0a77a42f615f780a1323e9877e66bbf15ec746776862b8be6b147297"
+    },
+    {
+      "date": "2026-12-17",
+      "TWSE": 1099,
+      "TPEX": 897,
+      "rows": 1996,
+      "sha256": "b900c4a34ac6bf7b4ebdf91b9b9777d0930fe738560a124e2683fe536247427f"
+    },
+    {
+      "date": "2026-12-18",
+      "TWSE": 1103,
+      "TPEX": 900,
+      "rows": 2003,
+      "sha256": "4cb0f77524389be1de5a303a7f90c07a1fdaf39e5378598f2d707f3ec58d479f"
+    },
+    {
+      "date": "2026-12-21",
+      "TWSE": 1103,
+      "TPEX": 900,
+      "rows": 2003,
+      "sha256": "f3b450f7c56dd5f0118b3473afa17c3d0766e37e094cc2374791a14cee6e4d01"
+    }
+  ],
+  "errors": []
+}
