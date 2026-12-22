@@ -110,5 +110,12 @@ jobs:
             git config user.name github-actions
             git config user.email actions@github.com
             git commit -m "Publish ten-year out-of-sample bear research results"
-            git push origin HEAD:main
+            for attempt in 1 2 3; do
+              if git push origin HEAD:main; then exit 0; fi
+              sleep 5
+              git fetch origin main
+              git diff --quiet HEAD^ origin/main -- bear/decade.py bear/strict.py bear/strict.cjs bear/engine.js bear/rules.py bear/simulator.py bear/decade.json bear/simulated.csv .github/workflows/bear-decade.yml bear/benchmark.py bear/history.py bear/inverse_history.py || exit 1
+              git rebase origin/main
+            done
+            exit 1
           fi
