@@ -45,6 +45,9 @@ async function read() {
   return BearModel.build(fallback);
 }
 let study=null,original=null,chosenStock='',chosenEtf='',seen=false;
+const requested=new URLSearchParams(location.search).get('rule');
+if(/^S[0-5]$/.test(requested))chosenStock=requested;
+if(/^E[0-5]$/.test(requested))chosenEtf=requested;
 const hasResearch=()=>!!(original&&study&&original.experiments?.asOf===original.date);
 function variant(s,key){
   if(!s||!key||key.endsWith('0')||!hasResearch())return s;
@@ -72,11 +75,14 @@ function selectView(reset=false){
       `<option value="${k}" ${k===key?'selected':''}>${k}　${esc(study.results[k].name)}</option>`).join('');
     const m=study.results[key].full,base=key.endsWith('0');
     const count=prefix==='S'?rows.length+' 檔有完整研究資料。':'';
-    const hint=base?'原版五燈僅供模擬。':count+'只顯示已核實標的。灰框是條件試算，不能當進場訊號。';
+    const hint=base?'原版五燈僅供模擬。':count+'灰框只供試算。'+(m.mean_ret<0?'這組扣成本後平均虧損，即使五燈全亮也不進場。':'沒有通過驗收不得進場。');
     $(node).innerHTML=`<div class="mode"><label>切換策略<select id="rule${prefix}" aria-label="${prefix==='S'?'個股':'反一'}研究版本">${opts}</select></label>
       <div><b>十年 ${m.n} 筆　勝率 ${fmt(m.win_rate)}%　平均 ${delta(m.mean_ret)}</b><p>${hint}</p></div></div>`;
     $('rule'+prefix).onchange=e=>{
       if(prefix==='S')chosenStock=e.target.value;else chosenEtf=e.target.value;
+      const url=new URL(location.href);
+      url.searchParams.set('rule',e.target.value);
+      history.replaceState(null,'',url);
       selectView(true);display();
     };
   }
@@ -98,7 +104,15 @@ function studyHint(){
   const el=$('studyHint');el.hidden=!study||!original;
   if(el.hidden)return;
   const a=study.results.S0,b=study.results.E0;
-  el.innerHTML=`<div><b>原版個股 ${a.full.n} 筆，反一 ${b.full.n} 筆</b><p>這是十年內完成的模擬交易。${!study.picks.stock.qualified&&!study.picks.etf.qualified?'兩邊都未達高勝率門檻，今天僅作觀察。':'詳見保留期驗收。'}</p></div><button data-open="study">看十年回測 ↗</button>`;
+  const links=[];
+  if(hasResearch()&&active()){
+    for(const key of ['S1','S2','S3','S4','S5']){
+      const hit=Object.values(original.experiments.stocks||{}).filter(item=>
+        item[key]?.market===true&&item[key].plan&&item[key].flags?.length===5&&item[key].flags.every(x=>x===true));
+      if(hit.length)links.push(`<a class="quick" href="?rule=${key}#stocks">看 ${key} 五燈試算 · ${hit.length} 檔 ↗</a>`);
+    }
+  }
+  el.innerHTML=`<div><b>原版個股 ${a.full.n} 筆，反一 ${b.full.n} 筆</b><p>這是十年內完成的模擬交易。${!study.picks.stock.qualified&&!study.picks.etf.qualified?'兩邊都未達高勝率門檻，今天僅作觀察。':'詳見保留期驗收。'}</p>${links.length?'<div class="quickLinks">'+links.join('')+'</div>':''}</div><button data-open="study">看十年回測 ↗</button>`;
 }
 
 async function load() {
@@ -158,14 +172,16 @@ function card(r,track=false) {
   const stamp=!active()?'歷史回顧':signal?(r.etf?'等次日驗價':'待查券源'):r.stage;
   const lamps=r.lights.map((l,i)=>`<span class="lamp ${l.pass?'pass':l.pass===null?'unknown':''}" aria-label="${captions[i]} ${l.pass?'通過':l.pass===null?'未核實':'未通過'}"><i></i>${captions[i]}</span>`).join('');
   const detail=r.lights.map((l,i)=>`<div class="rule"><b class="${l.pass?'pos':l.pass===null?'warn':''}">${captions[i]} · ${l.pass?'通過':l.pass===null?'未核實':'未過'}</b>${esc(l.detail)}</div>`).join('');
+  const checkList=r.captions?r.reason:r.reason+(missing(r).length&&r.history?'。缺 '+missing(r).join('、'):'');
   const ref=track && saved?`<p class="warn">加入時　${esc(saved.rule||"原版")} · ${esc(saved.date)} · ${fmt(saved.close)} · ${esc(saved.score)} 燈<br>標的收盤變動 ${delta((r.close/saved.close-1)*100)}　${esc(saved.stage)}</p>`:'';
   return `<article class="card">
     <div class="title"><div><h3>${esc(r.name)} <span class="ticker">${esc(key)}</span></h3><small>${esc(r.market)}　${esc(r.pattern)}${r.breakDate?' · '+esc(r.breakDate.slice(5))+' 破位':''}</small></div>
     <div class="price">${fmt(r.close)}<br><small class="${r.changePct>=0?'up':'pos'}">${delta(r.changePct)}</small></div></div>
     ${ref}<div class="lights">${lamps}</div>
     <div class="tagline"><span class="pill ${signal?'on':''}">${r.score} / 5 燈</span><span class="pill wait">${esc(stamp)}</span>${!active()?`<span class="pill">${esc(r.stage)}</span>`:''}</div>
-    <p>${esc(r.reason)}${missing(r).length&&r.history?'。缺 '+esc(missing(r).join('、')):''}</p>
+    ${r.captions&&active()&&!signal?'':`<p>${esc(checkList)}</p>`}
     ${BearAction.render(r,active())}
+    ${active()&&r.plan.rule==='S4'&&r.plan.lo?`<details class="compareExit"><summary>比較兩日近目標 · 事後研究</summary><p>沿用上方試算賣出區間與停損，將買回目標改為 ${fmt(BearPlans.tick(r.close*.975,false,false))} 元。進場算第 1 天，兩天未觸價則在下一個可交易日開盤回補。此變體放寬風報比，無進場訊號。</p></details>`:''}
     <details ${r.etf?'open':''}><summary>逐燈依據${r.trace?.length?'與走勢':''}</summary>${spark(r.trace)}${detail}</details>
     <div class="actions"><button data-action="watch" data-code="${key}" data-mode="${r.plan.rule}">${saved?'移除追蹤':'＋ 追蹤'}</button>
     ${r.plan?.lo&&active()?`<button data-action="calc" data-code="${key}" data-mode="${r.plan.rule}">帶入試算</button>`:''}<button data-action="copy" data-code="${key}" data-mode="${r.plan.rule}">複製分析</button></div>

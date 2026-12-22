@@ -51,3 +51,7 @@ nav{grid-template-columns:1fr 1fr 1fr 1fr 1.35fr}
  .studyHint p{font-size:12px}
  .mode p{font-size:12px}
 }
+
+.quickLinks{display:flex;flex-wrap:wrap;gap:7px;margin:5px 0 0}
+a.quick{color:#ffdb9d;padding:8px 10px;display:inline-block;font-weight:650;border-radius:9px;background:#342e26}
+.compareExit summary{color:var(--warm)}
