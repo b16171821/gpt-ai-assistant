@@ -81,3 +81,47 @@ test('十年回測、反一區間、研究組、操作卡與跨日保護',async(
   await expect(page.locator('#inverse .ba-prices')).toHaveCount(0);
   expect(errors).toEqual([]);
 });
+
+test('手機勝率榜、當日五燈、Yahoo 市場代碼與模擬價位',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  const errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  await page.clock.setFixedTime(new Date('2026-12-22T13:25:00Z'));
+  await page.route('https://raw.githubusercontent.com/**',r=>r.abort());
+  const lights=[false,false,false,false,true].map(pass=>({pass,detail:'條件'}));
+  const s={code:'1101',market:'上市',name:'測試甲',close:44.1,stage:'待核',history:true,liquid:true,score:1,lights,ready:false};
+  const etf={...s,code:'00632R',name:'反一',etf:true,close:11.27};
+  const json={version:2,date:'2026-12-22',market:{ready:true,weak:false,close:36060,ma5:35810,ma20:36579},
+    rows:[{...s,code:'6488',market:'上櫃',name:'測試乙'},s],etf,stats:{total:2,liquid:2,checked:2,normal:2},
+    experiments:{asOf:'2026-12-22',stocks:{'1101':{},'6488':{}},etf:{},
+      patterns:{'1101':{A01:0,A07:31},'6488':{A01:0,A02:31},'00632R':{B01:0,B08:31}}}};
+  await page.route('**/bear/report.json*',r=>r.fulfill({json}));
+  await page.goto('/bear/#rank');
+  const first=page.locator('.br-strategy').first();
+  await expect(first).toHaveAttribute('data-rank-id','A07-1');
+  await expect(page.locator('#ruleS')).toHaveValue('mixS');
+  await page.locator('[data-rank-scope="regime"]').click();
+  await expect(first).toHaveAttribute('data-rank-id','A07-1R2');
+  await page.locator('[data-rank-scope="main"]').click();
+  await page.locator('[data-rank-side="etf"]').click();
+  await expect(first).toHaveAttribute('data-rank-id','B08-1');
+  await first.locator('summary').first().click();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+  await page.locator('[data-rank-rule="B08-1"]').click();
+  await expect(page.locator('#ruleE')).toHaveValue('B08-1');
+  await expect(page.locator('#inverse a.priceLink')).toHaveAttribute('href','https://tw.stock.yahoo.com/quote/00632R.TW');
+  await expect(page.locator('#inverse .ba-preview')).toContainText('11.16～11.38');
+  await page.locator('[data-tab="stocks"]').click();
+  const a=page.locator('#list .card');
+  await expect(a).toHaveCount(2);
+  await expect(a.first().locator('.ticker')).toContainText('1101');
+  await expect(a.first().locator('a.priceLink')).toHaveAttribute('href','https://tw.stock.yahoo.com/quote/1101.TW');
+  await expect(a.last().locator('a.priceLink')).toHaveAttribute('href','https://tw.stock.yahoo.com/quote/6488.TWO');
+  await a.first().locator('[data-action="calc"]').click();
+  await expect(page.locator('#stop')).toHaveValue('45.65');
+  await page.locator('#entry').fill('44');
+  await expect(page.locator('#stop')).toHaveValue('45.55');
+  await page.locator('#entry').fill('50');
+  await expect(page.locator('#result')).toContainText('開盤超出區間');
+  expect(errors).toEqual([]);
+});

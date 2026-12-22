@@ -87,6 +87,7 @@
     const range = valid ? price(t.lo)+(t.hi>t.lo?'～'+price(t.hi):'') : '未記錄';
     return `<div class="bs-sample">
       <div class="bs-row"><b>${ticker} · ${exitName(t.reason)}</b><b class="${tone(t.ret)}">${pct(t.ret)}</b></div>
+      ${/^(?:\d{4}\.TWO?|00632R\.TW)$/.test(t.symbol)?`<a class="priceLink" href="https://tw.stock.yahoo.com/quote/${encodeURIComponent(t.symbol)}" target="_blank" rel="noopener noreferrer">查看股價 ↗</a>`:''}
       <small>${day(t.signal_date)} 收盤訊號 · ${num(t.lots)} 張</small>
       ${data([[etf?'買進區間':'放空賣出區間',range],['持有天數',num(t.sessions,0,' 個交易日')],
         [etf?'停損賣出':'停損買回',price(t.stop)],[etf?'達標賣出':'目標回補',price(t.target)]])}

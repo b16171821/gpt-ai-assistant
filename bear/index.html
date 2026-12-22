@@ -4,19 +4,22 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#09121d">
 <title>阿波五燈 · 主跌段觀察</title>
-<link rel="stylesheet" href="style.css?v=31">
+<link rel="stylesheet" href="style.css?v=40">
 <link rel="stylesheet" href="action-ui.css?v=3">
 <link rel="stylesheet" href="study-ui.css?v=3">
 <script defer src="engine.js?v=2"></script>
 <script defer src="model.js?v=2"></script>
 <script defer src="plans.js?v=3"></script>
 <script defer src="action-ui.js?v=3"></script>
-<script defer src="study-ui.js?v=3"></script>
-<script defer src="app.js?v=31"></script>
+<script defer src="study-ui.js?v=40"></script>
+<link rel="stylesheet" href="rank-ui.css?v=40">
+<script defer src="leader.js?v=40"></script>
+<script defer src="rank-ui.js?v=40"></script>
+<script defer src="app.js?v=40"></script>
 </head>
 <body>
 <header><div class="wrap top">
-<div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#5fe4c5"/><path d="M7 10l7 7 6-4 9 12M21 25h8v-8" stroke="#09272c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg><div><h1>阿波五燈</h1><small>主跌段觀察　3.0</small></div></div>
+<div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#5fe4c5"/><path d="M7 10l7 7 6-4 9 12M21 25h8v-8" stroke="#09272c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg><div><h1>阿波五燈</h1><small>主跌段觀察　4.0</small></div></div>
 <div class="row"><a class="plain" href="../index.html">主升段 ↗</a><button id="refresh" class="primary">重新掃描</button></div>
 </div></header>
 <main class="wrap">
@@ -24,10 +27,16 @@
   <section id="overview" class="hero" aria-live="polite"><h2>核對收盤行情中…</h2></section>
   <div id="studyHint" class="studyHint" hidden></div>
   <nav aria-label="研究功能">
-    <button data-tab="stocks" aria-pressed="true">個股</button><button data-tab="inverse">反一</button><button data-tab="calc">試算</button><button data-tab="watch">追蹤<span id="nwatch"></span></button>
-    <button data-tab="study">十年回測</button>
+    <button data-tab="stocks" aria-pressed="true">個股</button><button data-tab="inverse">反一</button><button data-tab="rank">勝率榜</button><button data-tab="calc">試算</button><button data-tab="watch">追蹤<span id="nwatch"></span></button>
+    <button data-tab="study">前版回測</button>
   </nav>
   <div id="lesson"></div>
+  <section id="rank" hidden>
+    <div id="rankMethod"></div>
+    <div id="regimeSwitch" hidden><button data-rank-scope="main" aria-pressed="true">型態排名</button><button data-rank-scope="regime" aria-pressed="false">市場環境加測</button></div>
+    <div id="breadth" hidden></div>
+    <div id="leaders">正在核對策略排名…</div>
+  </section>
   <section id="study" hidden>正在核對歷史模擬…</section>
   <div id="stocks">
     <div id="stockMode"></div>
@@ -57,7 +66,7 @@
   </section>
   <section id="watch" hidden><h2>我的追蹤</h2><p>只存於此瀏覽器。保留加入時的收盤與型態，對照最新一筆快照。期間內是否觸價或成交，無法由兩個收盤判定。</p><div id="saved" class="grid"></div></section>
   <details class="guide" id="guide">
-    <summary>怎麼看反抽失敗？<span>型態圖解與規則</span></summary>
+    <summary>原版怎麼看反抽失敗？<span>型態圖解與規則</span></summary>
     <div class="guidebody">
       <div id="diagram"></div>
       <div><h2>先破位，再等反彈失敗</h2>
@@ -73,7 +82,7 @@
       </div>
     </div>
   </details>
-  <footer><a href="https://github.com/b16171821/gpt-ai-assistant/actions/workflows/bear-decade.yml">十年回測執行紀錄 ↗</a>　<a href="decade.json">完整統計 JSON ↗</a><br>資料來自 TWSE、TPEx 與 yfinance。僅供研究，未連接券商。<br><a href="https://github.com/b16171821/gpt-ai-assistant/actions/workflows/bear-research.yml">查看 GitHub 更新紀錄 ↗</a>　<a href="https://www.yuantaetfs.com/product/detail/00632R/Basic_information">00632R 產品說明 ↗</a></footer>
+  <footer><a href="https://github.com/b16171821/gpt-ai-assistant/actions/workflows/bear-decade.yml">十年回測執行紀錄 ↗</a>　<a href="decade.json">前版統計 JSON ↗</a><br>資料來自 TWSE、TPEx 與 yfinance。僅供研究，未連接券商。<br><a href="https://github.com/b16171821/gpt-ai-assistant/actions/workflows/bear-research.yml">查看 GitHub 更新紀錄 ↗</a>　<a href="https://www.yuantaetfs.com/product/detail/00632R/Basic_information">00632R 產品說明 ↗</a></footer>
 </main>
 <div role="status" id="toast" hidden></div><dialog id="clip"><textarea readonly aria-label="複製文字"></textarea><button onclick="this.parentElement.close()">關閉</button></dialog>
 </body></html>
