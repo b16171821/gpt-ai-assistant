@@ -129,6 +129,9 @@ class ScreenTests(unittest.TestCase):
             self.assertEqual(out, original)
             self.assertEqual(len(experiments['stocks']['9001']), 5)
             self.assertEqual(len(experiments['etf']), 5)
+            self.assertIn('A01', experiments['patterns']['9001'])
+            self.assertIn('B01', experiments['patterns']['00632R'])
+            self.assertTrue(all(0 <= mask <= 31 for series in experiments['patterns'].values() for mask in series.values()))
             before = report.read_bytes()
             quotes.write_text(json.dumps(dict(q, date=DATES[-2])), encoding='utf-8')
             with self.assertRaises(ValueError):

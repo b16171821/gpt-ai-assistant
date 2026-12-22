@@ -13,6 +13,7 @@ import re
 import numpy as np
 import pandas as pd
 
+from patterns import current
 from rules import bench, etf_signals, stock_signals
 
 
@@ -136,6 +137,7 @@ def build(quotes, report, risk=None):
         return result
     market = bench(index)
     days = index.date.tolist()
+    result['patterns'] = {}
     normal = _normal(risk, day)
     bars = quotes.get('bars')
     if isinstance(bars, dict):
@@ -149,11 +151,13 @@ def build(quotes, report, risk=None):
                 latest = _latest(f, market)
                 if latest:
                     result['stocks'][code] = latest
+                    result['patterns'][code] = current(f, market)
     ref = report.get('etf')
     if isinstance(ref, dict) and ref.get('code') == '00632R' and ref.get('history') is True:
         f = _frame(quotes.get('etf'), ref.get('close'), days, etf=True)
         if f is not None:
             result['etf'] = _latest(f, market, etf=True)
+            result['patterns']['00632R'] = current(f, market, True)
     return result
 
 
