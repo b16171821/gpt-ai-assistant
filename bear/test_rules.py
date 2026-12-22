@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 from rules import tick,prices,stock_signals,bench,etf_signals
 from simulator import size
-from decade import choose,assess,stressed
+from decade import choose,assess,stressed,early
 
 def feed():
     rng=np.random.default_rng(79)
@@ -54,6 +54,15 @@ class Tests(unittest.TestCase):
         self.assertEqual(choose(a,a,False)["key"],'S1')
         a['S1']['validation']=dict(good,n=0,days=0)
         self.assertEqual(choose(a,a,False)["key"],'S2')
+    def test_exit_sensitivity_is_separate(self):
+        original=dict(i=1,lo=49.5,hi=50.5,stop=51.,target=45.,hold=10,min_rr=2.)
+        fast=next(early([original],[45.,50.],False,False))
+        self.assertEqual(fast,dict(original,hold=2))
+        near=next(early([original],[45.,50.],False,True))
+        self.assertEqual(near["target"],48.75)
+        self.assertEqual(next(early([original],[12.,11.27],True,True))["target"],11.44)
+        self.assertEqual([original["hold"],original["target"],original["min_rr"]],[10,45.,2.])
+
     def test_slippage_costs(self):
         t=dict(entry=20,lots=1,net=200,slippage=20,ret=1.)
         self.assertEqual(stressed([t])[0]["net"],160)

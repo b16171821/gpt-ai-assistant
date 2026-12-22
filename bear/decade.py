@@ -7,7 +7,7 @@ from collections import Counter,defaultdict
 from concurrent.futures import ProcessPoolExecutor
 import pandas as pd
 import numpy as np
-from rules import bench,stock_signals,etf_signals,STOCK,ETF,RULES,prices
+from rules import bench,stock_signals,etf_signals,STOCK,ETF,RULES,prices,tick
 from simulator import simulate,summarize
 
 CUTS=["2016-12-23","2022-12-23","2024-12-23","2026-12-23"]
@@ -41,6 +41,16 @@ def stats(trades):
     s["day_weighted"]=float(np.mean([np.mean(a) for a in bydate.values()])) if bydate else None
     return s
 
+def early(seq,raw,etf,near):
+    # Post-study sensitivity check. Keep original setup, stop and opening range.
+    # Never feed altered exits or lower-R/R examples into the selection.
+    for signal in seq:
+        s=dict(signal,hold=2)
+        if near:
+            c=raw[s["i"]]
+            s.update(target=tick(c*(1.015 if etf else .975),etf,etf),min_rr=.01)
+        yield s
+
 def process(ticker):
     etf=ticker=="00632R.TW"
     f=inverse(DATA/"inverse_history/inverse.csv") if etf else pd.read_csv(DATA/"history"/(ticker+".csv.gz"))
@@ -68,7 +78,11 @@ def process(ticker):
             end=np.searchsorted(days,CUTS[part+1]);hist=f.iloc[:end]
             audit={"signals":len(seq)}
             trades=simulate(hist,seq,symbol=ticker,etf=etf,audit=audit)
-            # Reprice the exact same fills under 3x slippage (no selective re-screening).
+            if key[1] in "12345":
+                for near in (False,True):
+                    short_seq=list(early(seq,f.raw_close.to_numpy(),etf,near))
+                    closed=simulate(hist,short_seq,symbol=ticker,etf=etf)
+                    result[key+("near" if near else "fast"),part]=closed,{}
             result[key,part]=trades,audit
     return gates,result,int(len(f)-first),int(first>=240),int(f.date.iloc[-1]==END)
 
@@ -169,7 +183,15 @@ def main(data):
         print(key,r["name"],"signals",r["audit"].get("signals",0),"full",r["full"],"test",r["test"])
     picks=dict(stock=assess(short,results[short["key"]]),etf=assess(long,results[long["key"]]))
     print("Frozen selections",picks)
-    report=dict(version=3,from_date=CUTS[0],to_date=END,cuts=CUTS,asof_pool=meta["snapshot"],
+    explorations={}
+    for key in RULES:
+        if key[1] in "12345":
+            explorations[key]={}
+            for variant in ("fast","near"):
+                groups=[trades[key+variant,i] for i in range(3)]
+                explorations[key][variant]={"full":stats(sum(groups,[])),
+                    **{PHASE[j]:stats(g) for j,g in enumerate(groups)}}
+    report=dict(explorations=explorations,version=3,from_date=CUTS[0],to_date=END,cuts=CUTS,asof_pool=meta["snapshot"],
         quality={**data_quality,"requested":meta["requested"]-3,"turnover_source":"Yahoo Finance",
              "sessions":len(days),"etf_sessions":len(days)-len(gaps),"etf_gaps":gaps,
              "index_source":"TWSE TAI50I","etf_source":"TWSE STOCK_DAY","survivorship":True},
