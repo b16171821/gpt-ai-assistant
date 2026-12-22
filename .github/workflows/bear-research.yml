@@ -42,9 +42,7 @@ jobs:
       - name: Run research tests
         run: |
           python -m pip install -r requirements.txt 'pandas>=2.1,<4' 'yfinance>=0.2.54,<2'
-          python -m unittest discover -s bear -p 'test_collect.py'
-          python -m unittest discover -s bear -p 'test_screen.py'
-          python -m unittest discover -s bear -p 'test_simulator.py'
+          python -m unittest discover -s bear -p 'test_*.py'
           node --test bear/*.node.cjs
       - name: Check TWSE trading session
         id: session
@@ -69,7 +67,11 @@ jobs:
           cp -r scripts data bear "$work/"
           cd "$work"
           if ! python scripts/check_update_freshness.py --check-only | grep -q '"needsUpdate": false'; then
-            timeout 11m python scripts/update_tw_stock_scanner.py
+            if ! timeout 10m python scripts/update_tw_stock_scanner.py; then
+              echo "::warning::Official upstream scan failed. Retrying in 30 seconds, without using stale quotes."
+              sleep 30
+              timeout 10m python scripts/update_tw_stock_scanner.py
+            fi
           fi
           python scripts/check_update_freshness.py
           python scripts/update_disposition_risk.py
