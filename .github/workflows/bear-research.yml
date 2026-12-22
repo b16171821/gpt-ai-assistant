@@ -1,0 +1,86 @@
+name: Bear five lights
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/bear-research.yml'
+      - 'bear/collect.py'
+      - 'bear/engine.js'
+      - 'bear/model.js'
+      - 'bear/publish.cjs'
+  schedule:
+    # Asia/Taipei 16:32 and 20:42
+    - cron: '32 8 * * 1-5'
+    - cron: '42 12 * * 1-5'
+permissions:
+  contents: read
+concurrency:
+  group: bear-research-main
+  cancel-in-progress: false
+jobs:
+  report:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 38
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: main
+          fetch-depth: 2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Run research tests
+        run: |
+          python -m pip install -r requirements.txt 'pandas>=2.1,<4' 'yfinance>=0.2.54,<2'
+          python -m unittest discover -s bear -p 'test_collect.py'
+          node --test bear/*.node.cjs
+      - name: Check TWSE trading session
+        id: session
+        run: |
+          PYTHONPATH=scripts python - <<'PY'
+          from check_update_freshness import datetime,TW,latest_completed_session,os
+          now=datetime.now(TW)
+          today=now.date().isoformat()
+          latest=latest_completed_session()
+          print("TWSE", latest, "Taipei", now.isoformat())
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              ok = now.weekday()<5 and (now.hour,now.minute)>=(14,30) and latest==today
+              print("current="+str(ok).lower(),file=f)
+          if not ok:
+              print("::notice::No confirmed closing session today. Previous report retained.")
+          PY
+      - name: Validate data in a disposable copy
+        if: steps.session.outputs.current == 'true'
+        run: |
+          work="$(mktemp -d)"
+          echo "BEAR_TEMP=$work" >> "$GITHUB_ENV"
+          cp -r scripts data bear "$work/"
+          cd "$work"
+          if ! python scripts/check_update_freshness.py; then
+            timeout 11m python scripts/update_tw_stock_scanner.py
+          fi
+          python scripts/check_update_freshness.py
+          python scripts/update_disposition_risk.py
+          timeout 12m python bear/collect.py
+          node bear/publish.cjs
+      - name: Publish only the derived research report
+        if: steps.session.outputs.current == 'true'
+        run: |
+          git fetch origin main
+          git diff --quiet HEAD origin/main -- bear .github/workflows/bear-research.yml scripts || { echo "::error::Sources changed while scanning"; exit 1; }
+          git merge --ff-only origin/main
+          cp "$BEAR_TEMP/bear/report.json" bear/report.json
+          git add -- bear/report.json
+          if ! git diff --cached --quiet; then
+            git config user.name github-actions
+            git config user.email actions@github.com
+            git commit -m "Refresh Taiwan bear research report"
+            git push origin HEAD:main
+          fi
