@@ -29,6 +29,14 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+      - if: matrix.source == 'history'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 9ca3bd2bfe40bf367183b378979d01f54ac57fdc
+          path: stock-universe
+          sparse-checkout: data/latest.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.11'
@@ -45,6 +53,8 @@ jobs:
           elif [ "${{ matrix.source }}" = "inverse_history" ]; then
             python bear/inverse_history.py .research/inverse_history
           else
+            # The reference membership is fixed even when data/latest.json changes.
+            cp stock-universe/data/latest.json data/latest.json
             python bear/history.py --out "$RUNNER_TEMP/bear-history"
             mkdir -p .research
             mv "$RUNNER_TEMP/bear-history" .research/history
@@ -90,12 +100,12 @@ jobs:
           node --test bear/*.node.cjs
       - name: Run frozen chronological test and slippage stress
         run: python -u bear/decade.py .research
-      - name: Publish only aggregated statistics and illustrative closes
+      - name: Publish statistics and completed hypothetical trades only
         run: |
           git fetch origin main
-          git diff --quiet HEAD origin/main -- bear/decade.py bear/strict.py bear/strict.cjs bear/engine.js bear/rules.py bear/simulator.py bear/decade.json .github/workflows/bear-decade.yml bear/benchmark.py bear/history.py bear/inverse_history.py || exit 1
+          git diff --quiet HEAD origin/main -- bear/decade.py bear/strict.py bear/strict.cjs bear/engine.js bear/rules.py bear/simulator.py bear/decade.json bear/simulated.csv .github/workflows/bear-decade.yml bear/benchmark.py bear/history.py bear/inverse_history.py || exit 1
           git merge --ff-only origin/main
-          git add -- bear/decade.json
+          git add -- bear/decade.json bear/simulated.csv
           if ! git diff --cached --quiet; then
             git config user.name github-actions
             git config user.email actions@github.com

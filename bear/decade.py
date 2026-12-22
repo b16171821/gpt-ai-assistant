@@ -1,7 +1,7 @@
 """Frozen, cost-aware, non-overlapping per-symbol hypothetical trades.
 Data selection uses the 2026-12-21 stock snapshot. No claims of borrow availability.
 """
-import json, sys, math, os
+import csv, json, sys, math
 from pathlib import Path
 from collections import Counter,defaultdict
 from concurrent.futures import ProcessPoolExecutor
@@ -146,6 +146,7 @@ def start(data):
 def main(data):
     start(data)
     meta=json.loads((DATA/"history/summary.json").read_text())
+    if meta["snapshot"]!="2026-12-21":raise ValueError("Use the original stock universe")
     names=sorted([k for k in meta["symbols"] if k not in ["^TWII","0050.TW","00632R.TW"]])
     if len(names)<1000:raise ValueError("Insufficient Taiwan stock coverage")
     et=inverse(DATA/'inverse_history/inverse.csv')
@@ -191,6 +192,22 @@ def main(data):
                 groups=[trades[key+variant,i] for i in range(3)]
                 explorations[key][variant]={"full":stats(sum(groups,[])),
                     **{PHASE[j]:stats(g) for j,g in enumerate(groups)}}
+    # No raw market downloads or portfolio data in the output. Each row is one hypothetical round trip.
+    fields=["symbol","signal_date","lo","hi","entry_date","entry","lots","stop","target","hold",
+        "exit_date","exit","reason","gross","distributions","fees","tax","slippage","borrow_cost","net","ret","rr"]
+    with (HOME/"simulated.csv").open("w",encoding="utf-8-sig",newline="") as stream:
+        w=csv.writer(stream,lineterminator="\n")
+        w.writerow(["組別","期間","標的","收盤訊號日","區間下緣","區間上緣","進場日","進場價","張數","停損","目標","期限交易日",
+                    "出場日","出場價","原因","毛損益","息值調整","手續費","交易稅","滑價","券費","淨損益","淨報酬百分點","進場淨風報比"])
+        for (key,part),seq in sorted(trades.items()):
+            for item in sorted(seq,key=lambda t:(t["entry_date"],t["symbol"])):
+                w.writerow([key,PHASE[part]]+[tidy(item[field]) for field in fields])
+    for key in explorations:
+        for variant in explorations[key]:
+            group=sorted(sum((trades[key+variant,j] for j in range(3)),[]),key=lambda t:(t["entry_date"],t["symbol"]))
+            obj=explorations[key][variant]
+            obj['stress_full']=stats(stressed(group))
+            obj['examples']=group[-3:]
     report=dict(explorations=explorations,version=3,from_date=CUTS[0],to_date=END,cuts=CUTS,asof_pool=meta["snapshot"],
         quality={**data_quality,"requested":meta["requested"]-3,"turnover_source":"Yahoo Finance",
              "sessions":len(days),"etf_sessions":len(days)-len(gaps),"etf_gaps":gaps,
