@@ -78,7 +78,7 @@
     const yearly=Object.entries(r.annual||{}).filter(([y])=>/^\d{4}$/.test(y)).sort(([a],[b])=>a.localeCompare(b));
     return `<div class="br-detail">
       ${reasons.length?`<p class="br-alert">未達研究門檻　${reasons.join('、')}</p>`:''}
-      <div class="br-row"><b>五燈條件</b>${r.regime?'<small>事後加測，僅供回顧</small>':`<button type="button" data-rank-rule="${key}">${etf?'查看反一':'查看個股名單'} · ${key} ↗</button>`}</div>
+      <b>五燈條件</b>
       ${labels.length===5?`<ol>${labels.map(l=>`<li>${escape(l)}</li>`).join('')}</ol>`:'<p>條件說明待核對。</p>'}
       <p>${escape(r.exit_label)}</p>
       <h4>所選期間的風險</h4>
@@ -97,42 +97,63 @@
       ${samples?`<details><summary>全期最近的模擬交易</summary><p>以當時股價試算。Yahoo 股市連結顯示目前行情。</p><div class="br-cases">${samples}</div></details>`:''}
     </div>`;
   }
+  // Short names in the list. The full, exact criteria stay inside each row.
+  const conditions={R1:'六成在月線下',R2:'月線下占比上升',R3:'指數漲、多數跌',R4:'多日跌多漲少'};
+  const shortNames={'空頭旗形下破':'反彈後破底','急漲爆量長上影':'急漲爆量回落',
+    '基準・跌破月線':'跌破月線','基準・反一不限型態':'反一對照','反一開盤對照':'反一開盤',
+    '指數收跌對照':'指數收跌','大盤撐住個股破底':'大盤穩、個股破底','短線過熱降溫':'急漲後降溫'};
+  const exitsShort={'兩日近目標':'2 日','三日均衡':'3 日','四日均衡':'4 日','五日波段':'5 日','八日波段':'8 日',
+    '開低至少 1% 當日反彈':'開低 1% 當日賣','開低至少 2% 短線反彈':'開低 2% 持 2 日',
+    '開高至少 1% 延續':'開高 1% 持 1 日','不限開盤方向當日退出':'當日賣出'};
+  function brief(r){
+    const env=Object.hasOwn(conditions,r.regime)?conditions[r.regime]:'';
+    const full=typeof r.name==='string'?r.name:'';
+    const raw=env?full.split('・'+({
+      R1:'至少六成',R2:'月線下',R3:'臺灣 50',R4:'近五日'
+    })[r.regime])[0]:full;
+    const name=Object.hasOwn(shortNames,raw)?shortNames[raw]:raw;
+    const policy=r.policy?.[0];
+    const exit=Object.hasOwn(exitsShort,policy)?exitsShort[policy]:policy;
+    return [escape(name),[env,escape(exit)].filter(Boolean).join(' · ')];
+  }
   function card(item,i,info){
     const {key,r,m,value}=item;
     const reasons=Array.isArray(r.reasons)?r.reasons.map(escape).filter(Boolean):[];
-    const pass=r.qualified===true&&!reasons.length&&hasTrades(r.test)&&hasTrades(r.full);
-    const first=pass?'達研究門檻，待新資料驗證':reasons[0]||'研究資格待核';
-    const more=reasons.length>1?'，另有 '+(reasons.length-1)+' 項':'';
-    const rate=win(m),n=hasTrades(m);
-    const thin=!frequent(m,info);
+    const n=hasTrades(m),thin=!frequent(m,info),rate=win(m);
+    const [name,sub]=brief(r);
+    const note=thin?(n?'樣本少':m?.n===0?'無已平倉交易':'樣本待核'):'';
+    const net=val(m,'mean_ret');
+    const verdict=net===null?'尚無可比較的報酬':net>0?'平均每筆賺':net<0?'平均每筆虧':'平均損益持平';
     return `<details class="br-strategy" data-rank-id="${key}">
       <summary>
         <span class="br-head">
           <span class="br-index">${value===null?'—':i+1}</span>
-          <span class="br-name"><strong>${escape(r.name)||key}</strong>
-            <span>${key}　${escape(r.policy?.[0]||r.exit_label)}</span>
-          </span>
-          <span class="br-rate"><strong>${pct(rate)}</strong><span>勝率</span></span>
+          <span class="br-name"><strong>${name||key}</strong><span>${sub}</span></span>
+          <span class="br-count">${number(m?.n)}${note?`<small>${note}</small>`:''}</span>
+          <span class="br-rate"><strong>${pct(rate)}</strong></span>
+          <span class="br-chevron" aria-hidden="true"></span>
         </span>
-        <span class="br-stats">
+      </summary>
+      <div class="br-outcome">
+        <b>${verdict} ${net===null||net===0?'':`<span class="${tone(net)}">${pct(Math.abs(net))}</span>`}（已扣成本）</b>
+        <p>${escape(r.name)} · ${escape(r.policy?.[0])}　${key}</p>
+        ${r.regime?'<small>事後加測，僅供回顧</small>':`<button type="button" data-rank-rule="${key}">${r.side==='etf'?'查看反一':'查看個股名單'} ↗</button>`}
+        <details class="br-deeper"><summary>規則與回測明細</summary>
+        <div class="br-stats">
           ${field('平倉筆數',number(m?.n))}
           ${field('獲利筆數',number(m?.wins))}
           ${field('不同進場日',number(m?.days))}
-          ${field('每筆淨報酬',colored(val(m,'mean_ret')))}
+          ${field('每筆淨報酬',colored(net))}
           ${field('獲利因子',factor(m))}
           ${field('獲利年數',ratio(m?.years,m?.total_years))}
           ${field('有交易月份',number(m?.months))}
           ${field('三倍滑價後',colored(val(m,'stress')))}
-        </span>
-        <span class="br-foot">
-          ${r.regime?`<span class="br-tag">${key.endsWith('P')?'反一缺口加測':'市場環境加測'}</span>`:''}
-          ${thin?`<span class="br-tag">${n?'頻率不足':m?.n===0?'無已平倉交易':'樣本待核'}</span>`:''}
-          ${r.selected===true?'<span class="br-tag br-select">曾逐年入選</span>':''}
-          <span class="br-why">${first}${more}</span>
-          <span class="br-fold" aria-hidden="true"></span>
-        </span>
-      </summary>
-      ${detail(item,reasons)}
+        </div>
+        ${thin&&n?'<p>頻率不足，交易筆數或進場日太少。</p>':''}
+        ${r.selected===true?'<p>曾逐年入選</p>':''}
+        ${detail(item,reasons)}
+        </details>
+      </div>
     </details>`;
   }
   function pages(page,total){
@@ -157,10 +178,13 @@
     const subtitle=all.length?`共 ${all.length} 組，${high.length} 組達到頻率要求`:'此方向暫無策略資料';
     const noRows=filter&&all.length?'沒有策略達到這個期間的頻率要求，可切回全部策略。':'尚無可核對的回測紀錄。';
     return `<section class="br-rank" aria-label="回測策略排名">
-      <div class="br-controls">
-        <div class="br-row"><h2>策略排名</h2><small>${info.range}</small></div>
+      <div class="br-switch">
+        ${controls('side','交易方向',sides,side)}
+        <button type="button" data-rank-tools="toggle" aria-expanded="false" aria-controls="rankTools">篩選</button>
+      </div>
+      <div class="br-controls" id="rankTools" hidden>
+        <div id="scopeSlot"></div>
         <div class="br-top">
-          ${controls('side','交易方向',sides,side)}
           ${controls('period','比較期間',periods,period)}
           ${controls('order','排名方式',orderBy,order)}
         </div>
@@ -168,16 +192,21 @@
           <button type="button" data-rank-frequent="${filter?'0':'1'}" aria-pressed="${filter}">${filter?'✓ 僅看頻率達標':'僅看頻率達標'}</button>
           <span>至少 ${info.required} 筆，分布在 ${info.minDays} 個不同進場日</span>
         </div>
-        <div class="br-status" role="status">${sides[side]} · ${periods[period]} · ${orderBy[order]}由高到低<br>${subtitle}</div>
-        <p>已扣交易成本。高勝率也可能虧損，請一起看每筆淨報酬和三倍滑價後的結果。</p>
+        <div class="br-status" role="status">${sides[side]} · ${periods[period]} · ${orderBy[order]}由高到低　${subtitle}</div>
+
         <details class="br-help">
           <summary>排名與穩定性怎麼看</summary>
           <p>同分時筆數多的在前，缺資料留在最後。獲利因子比較獲利總額與虧損總額。獲利年數按年度淨損益金額計算。月份數依實際進場的曆月統計，可看出交易是否集中在少數月份。三倍滑價欄顯示提高滑價假設後的每筆平均淨報酬。</p>
           <p>訓練為前六年，驗證為接下來兩年。後六年自 2020 年 12 月 23 日起，與訓練重疊兩年，也包含最近兩年。分期只計算區間內發訊號並平倉的交易，筆數和損益不能相加。</p>
           <p>股票池有存活者偏誤，個股未逐筆驗證歷史券源。各組資格按整體研究門檻判定，切換排序不會改變資格。「曾逐年入選」表示至少有一年曾按前四年結果選到此組。</p>
         </details>
+        <p class="br-note">${info.range}。歷史結果仍需新資料驗證。</p>
       </div>
-      <p class="br-note">這十年行情已經檢視過。多組比較可能碰巧選到高勝率，仍缺獨立新資料驗證，僅供模擬。</p>
+      <div class="br-list-label" role="status">
+        <span>名次</span><span>${period==='full'?'十年':periods[period]}策略${filter?' · 已篩選':''}</span>
+        <span>筆數${order==='n'?' ↓':''}</span><span>勝率${order==='win'?' ↓':''}</span><span></span>
+      </div>
+      ${order==='ret'?'<p>目前按平均淨報酬由高到低排列</p>':''}
       ${list.length?list.slice(offset,offset+pageSize).map((r,i)=>card(r,offset+i,info)).join(''):`<div class="empty">${noRows}</div>`}
       ${pages(page,total)}
     </section>`;

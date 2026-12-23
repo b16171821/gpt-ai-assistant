@@ -12,14 +12,14 @@
 <script defer src="plans.js?v=3"></script>
 <script defer src="action-ui.js?v=42"></script>
 <script defer src="study-ui.js?v=41"></script>
-<link rel="stylesheet" href="rank-ui.css?v=41">
+<link rel="stylesheet" href="rank-ui.css?v=43">
 <script defer src="leader.js?v=42"></script>
-<script defer src="rank-ui.js?v=41"></script>
-<script defer src="app.js?v=42"></script>
+<script defer src="rank-ui.js?v=43"></script>
+<script defer src="app.js?v=43"></script>
 </head>
 <body>
 <header><div class="wrap top">
-<div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#5fe4c5"/><path d="M7 10l7 7 6-4 9 12M21 25h8v-8" stroke="#09272c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg><div><h1>阿波五燈</h1><small>主跌段觀察　4.1</small></div></div>
+<div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#5fe4c5"/><path d="M7 10l7 7 6-4 9 12M21 25h8v-8" stroke="#09272c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg><div><h1>阿波五燈</h1><small>主跌段觀察　4.2</small></div></div>
 <div class="row"><a class="plain" href="../index.html">主升段 ↗</a><button id="refresh" class="primary">重新掃描</button></div>
 </div></header>
 <main class="wrap">
@@ -32,12 +32,14 @@
   </nav>
   <div id="lesson"></div>
   <section id="rank" hidden>
-    <div id="rankMethod"></div>
     <div id="regimeSwitch" hidden>
       <button data-rank-scope="all">全部排名</button><button data-rank-scope="main">每日掃描</button>
       <button data-rank-scope="regime">市場環境</button><button data-rank-scope="pivot">反一缺口</button></div>
-    <div id="breadth" hidden></div><div id="gap" hidden></div>
     <div id="leaders">正在核對策略排名…</div>
+    <details id="rankNotes"><summary>資料來源與回測說明</summary>
+      <div id="rankMethod"></div>
+      <div id="breadth" hidden></div><div id="gap" hidden></div>
+    </details>
   </section>
   <section id="study" hidden>正在核對歷史模擬…</section>
   <div id="stocks">

@@ -77,3 +77,18 @@ test('試算案例只連到合法代號的 Yahoo 股市，所有文字欄位需�
   vm.runInNewContext(fs.readFileSync(require.resolve('./rank-ui.js'),'utf8'),ctx);
   assert.equal(ctx.BearRank.render(d),html);
 });
+
+test('預設排名直接顯示名次、簡名、筆數、勝率，詳細規則留在展開後',()=>{
+  const html=render(data(row('A07-1R2',metric(154,61,72.72727),
+    {name:'空頭旗形下破・月線下占比五日增加至少 10 個百分點',regime:'R2',policy:['兩日近目標']}),
+    row('A01-3',metric(22,20,52))));
+  const head=html.split('class="br-strategy"')[1].split('</summary>')[0];
+  assert.match(head,/br-index">1</);
+  assert.match(head,/反彈後破底/);
+  assert.match(head,/月線下占比上升/);
+  assert.match(head,/154/);
+  assert.match(head,/72.73%/);
+  assert.doesNotMatch(head,/br-stats|獲利因子|筆數不足|三倍滑價|規則與回測/);
+  assert.match(html,/id="rankTools" hidden/);
+  assert.match(html,/樣本少/);
+});

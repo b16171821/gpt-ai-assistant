@@ -47,7 +47,7 @@ async function read() {
 let breadth=null,gapData=null,whole=null;
 let rankScope=new URLSearchParams(location.search).get('scope')||'all';
 let rankings=null, pools={stock:[],etf:[]},rankSide=new URLSearchParams(location.search).get('side')==='etf'?'etf':'stock';
-let rankPeriod='full',rankOrder='win',rankDense=true,rankPage=1;
+let rankPeriod='full',rankOrder='win',rankDense=false,rankPage=1;
 const newKey=k=>/^(?:[AB]\d\d-[1-7]|mix[SE])$/.test(k);
 const hasMasks=()=>!!(rankings&&original?.experiments?.asOf===original?.date&&original?.experiments?.patterns);
 const keyKind=k=>k==='mixE'||/^[BE]/.test(k)?'etf':'stock';
@@ -77,8 +77,19 @@ function rankPanel(scroll=false) {
     b.hidden=!sources[b.dataset.rankScope];
     b.setAttribute('aria-pressed',b.dataset.rankScope===rankScope);
   }
+  const switcher=$('regimeSwitch');
+  const expanded=$('rankTools')?.hidden===false;
   $('leaders').innerHTML=BearRank.render(sources[rankScope],rankSide,rankPeriod,rankOrder,rankDense,rankPage);
+  $('scopeSlot').append(switcher);
+  setTools(expanded);
   if(scroll)$('leaders').scrollIntoView();
+}
+function setTools(show){
+  $('rankTools').hidden=!show;
+  const button=document.querySelector('[data-rank-tools]');
+  button.setAttribute('aria-expanded',String(show));
+  const changed=rankDense||rankScope!=='all'||rankOrder!=='win'||rankPeriod!=='full';
+  button.textContent=show?'收起':changed?'已篩選':'篩選';
 }
 function reportMethod(d){
   const folds=['stock','etf'].map(side=>{
@@ -160,17 +171,18 @@ function jumpRule(key){
   selectView(true);display();tab(side==='stock'?'stocks':'inverse');
 }
 function rankEvent(data){
+  if(data.rankTools){setTools($('rankTools').hidden);return;}
   if(data.rankRule){jumpRule(data.rankRule);return;}
   if(data.rankScope){
     rankScope=data.rankScope;
     if(rankScope==='pivot')rankSide='etf';
-    rankDense=['main','all'].includes(rankScope);
+    rankDense=false;
   }
   if(data.rankPage)rankPage=Number(data.rankPage);
   else rankPage=1;
   if(data.rankSide){
     rankSide=data.rankSide;
-    if(rankScope==='pivot'&&rankSide==='stock'){rankScope='all';rankDense=true;}
+    if(rankScope==='pivot'&&rankSide==='stock'){rankScope='all';rankDense=false;}
   }
   if(data.rankSide||data.rankScope){
     const url=new URL(location.href);
@@ -405,6 +417,7 @@ function display(){
 }
 function tab(name) {
   if(!['stocks','inverse','calc','watch','study','rank'].includes(name))return;
+  document.querySelector('main').classList.toggle('show-rank',name==='rank');
   $('lesson').hidden=!['stocks','inverse'].includes(name);
   if(location.hash!=='#'+name)history.replaceState(null,'','#'+name);
   document.querySelectorAll('[data-tab]').forEach(btn=>{
