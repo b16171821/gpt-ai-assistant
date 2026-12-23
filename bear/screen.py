@@ -14,7 +14,8 @@ import numpy as np
 import pandas as pd
 
 from patterns import current
-from rules import bench, etf_signals, stock_signals
+from rules import bench, etf_signals, stock_signals, tick
+from shape_study import NAMES, daily
 
 
 def _day(s):
@@ -72,8 +73,11 @@ def _frame(rows, reference, tw_dates, etf=False):
         return None
     if (f.close * f.volume).iloc[-21:-1].mean() < 30_000_000:
         return None
+    # Historical candles are already on the latest close's price basis.
+    # Aliases serve signal construction only, never historical fills or P&L.
     return f.assign(adjclose=f.close, raw_close=f.close, raw_volume=f.volume,
-                    splits=0., session=np.arange(len(f)))
+                    raw_open=f.open, raw_high=f.high, raw_low=f.low,
+                    dividends=0., splits=0., session=np.arange(len(f)))
 
 
 def _normal(risk, day):
@@ -122,6 +126,32 @@ def _latest(f, market, etf=False):
     return result
 
 
+def _shapes(f, market, etf=False):
+    """Publish only valid, close-anchored research levels, never readiness."""
+    plans = []
+    with np.errstate(invalid='ignore', divide='ignore'):
+        rows = daily(f, market, etf=etf)
+    for item in rows:
+        key = item.get('key')
+        if not isinstance(key, str) or key not in NAMES or not key.startswith('I' if etf else 'M'):
+            continue
+        p = {k: _number(item.get(k)) for k in ('entry', 'lo', 'hi', 'target', 'stop', 'hold', 'rr', 'level')}
+        if not all(v is not None and v > 0 for v in p.values()) or not p['hold'].is_integer() or p['rr'] < 2:
+            continue
+        if any(p[k] != tick(p[k], etf) for k in ('entry', 'lo', 'hi', 'target', 'stop')):
+            continue
+        lower, upper = (p['stop'], p['target']) if etf else (p['target'], p['stop'])
+        if not lower < p['lo'] <= p['entry'] <= p['hi'] < upper:
+            continue
+        if (p['lo'] <= p['level']) if etf else (p['hi'] >= p['level']):
+            continue
+        if abs(p['entry'] - f.raw_close.iloc[-1]) > .005001:
+            continue
+        p['hold'] = int(p['hold'])
+        plans.append(dict(key=key, **p))
+    return plans
+
+
 def build(quotes, report, risk=None):
     day = report['date']
     if not _day(day) or day != quotes.get('date'):
@@ -138,6 +168,7 @@ def build(quotes, report, risk=None):
     market = bench(index)
     days = index.date.tolist()
     result['patterns'] = {}
+    result.update(shapeVersion=1, shapes={})
     normal = _normal(risk, day)
     bars = quotes.get('bars')
     if isinstance(bars, dict):
@@ -148,6 +179,9 @@ def build(quotes, report, risk=None):
                 continue
             f = _frame(bars.get(code), row.get('close'), days)
             if f is not None:
+                shapes = _shapes(f, market)
+                if shapes:
+                    result['shapes'][code] = shapes
                 latest = _latest(f, market)
                 if latest:
                     result['stocks'][code] = latest
@@ -156,6 +190,9 @@ def build(quotes, report, risk=None):
     if isinstance(ref, dict) and ref.get('code') == '00632R' and ref.get('history') is True:
         f = _frame(quotes.get('etf'), ref.get('close'), days, etf=True)
         if f is not None:
+            shapes = _shapes(f, market, etf=True)
+            if shapes:
+                result['shapes']['00632R'] = shapes
             result['etf'] = _latest(f, market, etf=True)
             result['patterns']['00632R'] = current(f, market, True)
     return result
@@ -182,4 +219,5 @@ if __name__ == '__main__':
     parser.add_argument('report', type=Path)
     args = parser.parse_args()
     exp = publish(args.quotes, args.report)
-    print(exp['asOf'], '研究試算個股', len(exp['stocks']), '反一規則', len(exp['etf']))
+    print(exp['asOf'], '研究試算個股', len(exp['stocks']), '反一規則', len(exp['etf']),
+          '形態標的', len(exp.get('shapes', {})))
