@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#09121d">
-<title>阿波五燈 · 主跌段觀察</title>
+<title>阿波五燈 · 偏空選股</title>
 <link rel="stylesheet" href="style.css?v=41">
 <link rel="stylesheet" href="action-ui.css?v=44">
 <link rel="stylesheet" href="study-ui.css?v=3">
@@ -18,18 +18,44 @@
 <link rel="stylesheet" href="shape-ui.css?v=50">
 <script defer src="shape-chart.js?v=50"></script>
 <script defer src="shape-ui.js?v=50"></script>
-<script defer src="app.js?v=51"></script>
+<link rel="stylesheet" href="shortlist.css?v=60">
+<script defer src="shortlist.js?v=60"></script>
+<script defer src="app.js?v=60"></script>
 </head>
-<body>
+<body class="slim">
 <header><div class="wrap top">
-<div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#5fe4c5"/><path d="M7 10l7 7 6-4 9 12M21 25h8v-8" stroke="#09272c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg><div><h1>阿波五燈</h1><small>主跌段觀察　5.1</small></div></div>
-<div class="row"><a class="plain" href="../index.html">主升段 ↗</a><button id="refresh" class="primary">重新掃描</button></div>
+<div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#5fe4c5"/><path d="M7 10l7 7 6-4 9 12M21 25h8v-8" stroke="#09272c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg><div><h1>阿波五燈</h1><small>主跌段觀察　6.0</small></div></div>
+<div class="row"><a class="plain back-picks" href="?view=simple#picks">偏空選股</a><a class="plain" href="../index.html">主升段 ↗</a><button id="refresh" class="primary">重新掃描</button></div>
 </div></header>
 <main class="wrap">
+  <nav id="slimNav" aria-label="主要功能">
+    <button data-slim-tab="picks" aria-pressed="true">偏空選股</button>
+    <button data-slim-tab="calc" aria-pressed="false">資金試算</button>
+    <button data-slim-tab="watch" aria-pressed="false">策略追蹤<span id="pickCount"></span></button>
+  </nav>
+  <section id="picks">
+    <div class="pick-heading"><h2>偏空名單 <span id="pickTotal"></span></h2><span id="pickDate">核對收盤中</span></div>
+    <div class="pick-filter"><input type="search" id="pickQuery" aria-label="搜尋代號、公司或型態" placeholder="搜尋代號、公司或型態">
+      <select id="pickMin" aria-label="最低達標淨利"><option value="3">淨利 ≥ 3%</option><option value="5">淨利 ≥ 5%</option><option value="8">淨利 ≥ 8%</option><option value="10">淨利 ≥ 10%</option><option value="15">淨利 ≥ 15%</option></select>
+    </div>
+    <div class="pick-sort" aria-label="排序">
+      <button data-sort-pick="win" aria-pressed="true">勝率 ↓</button><button data-sort-pick="gain" aria-pressed="false">達標淨利 ↓</button>
+      <span id="pickTie">同勝率看淨利</span>
+    </div>
+    <div class="pick-list" id="pickList" aria-live="polite"><div class="pick-empty">正在核對逐檔回測…</div></div>
+    <p id="pickWarning" hidden></p>
+    <details class="pick-help"><summary>怎麼看這份名單？</summary>
+      <p>先放空賣出，跌到目標買回。漲到停損也要買回。次日開盤不在區間就跳過。</p>
+      <p>達標淨利是到達目標時的試算，依區間最低與最高價計算，排序取較低值。歷史平均包含所有獲利與虧損。跳空可能讓損失更大。</p>
+      <p id="pickMethod"></p><p id="pickAll"></p>
+      <p>試算採雙邊手續費各 0.1425%（每次至少 20 元）、單邊滑價 0.05%、賣出稅 0.3%、年券費 6%。卡片估 10 天券費，回測按持有日數。歷史績效不保證未來結果。</p>
+      <a href="short-trades.csv.gz" download>下載逐筆回測 ↗</a>
+    </details>
+  </section>
   <div class="pre"><span>台股收盤研究　／　模擬</span><span id="asof">核對日期中</span></div>
   <section id="overview" class="hero" aria-live="polite"><h2>核對收盤行情中…</h2></section>
   <div id="studyHint" class="studyHint" hidden></div>
-  <nav aria-label="研究功能">
+  <nav id="researchNav" aria-label="研究功能">
     <button data-tab="stocks" aria-pressed="true">個股</button><button data-tab="inverse">反一</button><button data-tab="patterns">型態學</button><button data-tab="rank">勝率榜</button><button data-tab="calc">試算</button><button data-tab="watch">追蹤<span id="nwatch"></span></button>
     <button data-tab="study">前版回測</button>
   </nav>
@@ -77,7 +103,8 @@
     <div id="result" aria-live="polite"></div>
     <p>每張 1,000 股。雙邊手續費各 0.1425%（最低 20 元）、單邊滑價 0.05%，賣出稅依個股 0.3% 或反一 0.1% 試算。個股另計預估券費，未含股息補償、追繳或跳空風險。策略價位依升降單位試算。單筆估損沒有保證上限。</p>
   </section>
-  <section id="watch" hidden><h2>我的追蹤</h2><p>只存於此瀏覽器。保留加入時的收盤與型態，對照最新一筆快照。期間內是否觸價或成交，無法由兩個收盤判定。</p><div id="saved" class="grid"></div></section>
+  <section id="watch" hidden><h2>我的追蹤</h2><small id="pickWatchDate"></small><p>只存於此瀏覽器。保留加入時的收盤與型態，對照最新一筆快照。期間內是否觸價或成交，無法由兩個收盤判定。</p><div id="saved" class="grid"></div></section>
+  <div class="pick-links" id="pickLinks"><a href="?view=classic#inverse">反一</a><a href="?view=classic#patterns">K 線回測</a><a href="?view=classic#rank">策略勝率榜</a><a href="?view=classic#stocks">舊版五燈</a></div>
   <details class="guide" id="guide">
     <summary>原版怎麼看反抽失敗？<span>型態圖解與規則</span></summary>
     <div class="guidebody">

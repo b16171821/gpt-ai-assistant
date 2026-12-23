@@ -7,6 +7,8 @@ test('空方獨立頁面、試算、追蹤與降級均可操作',async({page})=>
   await page.route('**/bear/report.json*',r=>r.abort());
   await page.goto('/index.html');
   await page.locator('a[href="bear/"]').click();
+  await expect(page.locator('#picks')).toBeVisible();
+  await page.locator('a[href="?view=classic#stocks"]').click();
   await expect(page.locator('#list')).toContainText('只顯示前兩燈');
   await expect(page.locator('#overview')).toContainText('日 K 核實 0 檔');
   const row=page.locator('#list .card').first();
@@ -177,7 +179,7 @@ test('手機跨日保留有日期的放空與反一歷史試算，不能當成�
         {key:'hi',label:'最高',entry:'11.38',target:'11.52',stop:'11.15',gain:'+0.74%',loss:'-2.50%'}
       ]}
   ];
-  await page.goto('/bear/#stocks');
+  await page.goto('/bear/?view=classic#stocks');
   await expect(page.locator('#overview')).toContainText('歷史快照');
   for(const {tab,selector,labels,prices,edges} of cases){
     await page.locator('[data-tab="'+tab+'"]').click();
@@ -210,7 +212,7 @@ test('手機跨日保留有日期的放空與反一歷史試算，不能當成�
     }
   }
   await page.clock.setFixedTime(new Date('2026-12-22T18:16:00+08:00'));
-  await page.goto('/bear/index.html#stocks');
+  await page.goto('/bear/index.html?view=classic#stocks');
   for(const {tab,selector,prices} of cases){
     await page.locator('[data-tab="'+tab+'"]').click();
     const preview=page.locator(selector+' .card .ba-preview');

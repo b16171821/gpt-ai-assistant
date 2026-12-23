@@ -36,7 +36,7 @@ test('型態學手機版依勝率排序，三種進場價共用型態目標和�
   expect(study.ok()).toBe(true);
   const {results}=await study.json();
   const fits=async()=>expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
-  await page.goto('/bear/#patterns');
+  await page.goto('/bear/?view=classic#patterns');
   const panel=page.locator('#patterns');
   for(const {side,code,plan,net} of cases){
     await panel.locator('[data-pattern-side="'+side+'"]').click();
@@ -150,7 +150,7 @@ test('十一組型態逐頁核對原始成交、K 線買賣點與十年回測統
 test('型態回放可隱藏與重看交易點，再換到下一筆',async({page})=>{
   const {trades}=await archive('shape-bars/M5-0.json');
   await page.route('https://raw.githubusercontent.com/**',r=>r.abort());
-  await page.goto('/bear/#patterns');
+  await page.goto('/bear/?view=classic#patterns');
   const panel=page.locator('#shapeReplay');
   const svg=panel.locator('svg');
   const entry=svg.locator('[data-point="entry"]');

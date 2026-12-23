@@ -432,7 +432,7 @@ function tab(name) {
   });
   document.querySelector('main').classList.toggle('show-patterns',name==='patterns');
   if(name==='patterns')ShapeView.paint();
-  if(seen)document.querySelector('nav').scrollIntoView();
+  if(seen)$('researchNav').scrollIntoView();
 }
 function calc(){
   const etf=$('side').value==='etf';
@@ -443,7 +443,7 @@ function calc(){
   $('stopLabel').textContent=names.stop;
   $('targetLabel').textContent=names.target;
   const tied=lastRef && lastRef.etf===etf;
-  const past=tied&&(lastRef.past||!active()||lastRef.date!==report?.date);
+  const past=tied&&(lastRef.past||(lastRef.pick?!PickBoard.active(lastRef.date):!active()||lastRef.date!==report?.date));
   $('entryEdges').hidden=!tied;
   if(tied){
     for(const [key,n] of Object.entries({lo:lastRef.plan.lo,mid:lastRef.plan.entry??lastRef.close,hi:lastRef.plan.hi})){
@@ -464,12 +464,12 @@ function calc(){
   if(!p){$('result').innerHTML='<b class="warn">確認數字與方向</b><p>'+(etf?'反一買進須符合 停損 ＜ 參考價 ＜ 目標。':'個股放空須符合 目標 ＜ 參考價 ＜ 停損。')+'</p>';return;}
   const out=BearLeader.outcome({...v,etf},p);
   const deviation=v.entry/(lastRef?.close||v.entry)-1;
-  const why=[!p.lots?'預算不足一張':'',p.rr<2?'淨風報比不足 2':'',
-    !etf && (v.stop/v.entry>1.04+1e-9||v.stop/v.entry<1.01-1e-9)?'停損距離超出 1～4%':'',
+  const why=[!p.lots?'預算不足一張':'',p.rr<(tied&&lastRef.pick?1:2)?(tied&&lastRef.pick?'獲利空間小於風險':'淨風報比不足 2'):'',
+    !etf && (v.stop/v.entry>1.04+1e-9||v.stop/v.entry<(tied&&lastRef.pick?1.0075:1.01)-1e-9)?(tied&&lastRef.pick?'停損距離超出 0.75～4%':'停損距離超出 1～4%'):'',
     [v.entry,v.target,v.stop].some(n=>BearPlans.tick(n,etf)!==n)?'價格不符合升降單位':'',
-    tied&&(v.entry<lastRef.plan.lo||v.entry>lastRef.plan.hi||(!lastRef.rank&&Math.abs(deviation)>.01+1e-9))?'開盤超出區間，取消':'',
+    tied&&(v.entry<lastRef.plan.lo||v.entry>lastRef.plan.hi||(!lastRef.rank&&!lastRef.pick&&Math.abs(deviation)>.01+1e-9))?'開盤超出區間，取消':'',
     tied&&!lastRef.rank&&(v.target!==lastRef.plan.target||v.stop!==lastRef.plan.stop)?'已另改目標或停損':'',
-    past?'歷史試算，不適用於今日':tied&&lastRef.shape?'型態回顧，未啟動交易':tied&&!lastRef.ready?'來源未通過今日條件':''].filter(Boolean);
+    past?'歷史試算，不適用於今日':tied&&lastRef.pick?'偏空觀察，仍須確認券源':tied&&lastRef.shape?'型態回顧，未啟動交易':tied&&!lastRef.ready?'來源未通過今日條件':''].filter(Boolean);
   $('result').innerHTML=`<h2 class="${why.length?'warn':'pos'}">${why.length?'只作試算':'風險預算可容納 '+p.lots+' 張'}</h2>
     ${out?`<div class="calc-percent"><b>達標 ${BearAction.changeText(out.gain)}</b><b>停損 ${BearAction.changeText(out.loss)}</b></div>
     <small>${p.lots?'以預算內張數':'超出預算，僅按一張'}試算，已扣成本。分母為進場金額。</small>`:''}
@@ -563,9 +563,14 @@ $('form').oninput=calc;
 $('side').onchange=()=>preset($('side').value==='etf');
 $('reset').onclick=()=>{$('form').reset();preset(false);};
 $('prompt').onclick=async()=>{try{await copy(await get('PROMPT.md','text'));}catch{toast('請從右側開啟全文');}};
+if(PickBoard.simple){
+  PickBoard.mount();
+}else{
+document.body.classList.remove('slim');
 let wasOpen=false;
 function recheck(){if(wasOpen!==active()){wasOpen=active();display();}}
 setInterval(recheck,30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)recheck();});
 addEventListener('hashchange',()=>tab(location.hash.slice(1)||'stocks'));
 tab(location.hash.slice(1));diagram(0);calc();extra();load().then(()=>{wasOpen=active();});
+}
