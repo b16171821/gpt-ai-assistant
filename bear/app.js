@@ -55,21 +55,14 @@ function yahoo(r){
   const url=BearLeader.quote(r);
   return url?`<a class="priceLink" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="查看 ${esc(r.code)} 股價，開啟 Yahoo 股市">查看股價 ↗</a>`:'';
 }
-function rankedCard(r){
-  const p=r.plan,m=r.rank.full;
-  const etf=!!r.etf;
-  const take=etf?'賣出':'買回';
-  const exp=`<div class="rankMetric"><span>策略十年勝率 <b>${fmt(m.win_rate)}${m.n?'%':''}</b></span><span>${fmt(m.n,0)} 筆</span><span>平均淨報酬 <b class="${m.mean_ret>0?'pos':'up'}">${delta(m.mean_ret)}</b></span></div>`;
-  if(!active()||!p.lo)return exp+BearAction.render(r,active());
-  return exp+`<div class="ba-preview">
-    <div class="ba-head"><b>假設試算｜未啟動</b></div><p>${esc(r.reason)}</p>
-    <dl class="ba-prices">
-      <div class="ba-entry"><dt>${etf?'反一買入區':'放空賣出區'}</dt><dd>${fmt(p.lo)}～${fmt(p.hi)}</dd></div>
-      <div class="ba-loss"><dt>停損${take}</dt><dd>${fmt(p.stop)}</dd></div>
-      <div class="ba-win"><dt>${etf?'達標賣出':'達標回補'}</dt><dd>${fmt(p.target)}</dd></div>
-    </dl>
-    <small>假設開盤 ${fmt(p.entry)} 元，淨風報比 ${fmt(p.rr)}。依實際開盤重算，超區取消。</small>
-    <p>${esc(r.rank.exit_label)}。${etf?'':'券源與回補限制仍待查。'}</p></div>`;
+function referenceFor(r){
+  return BearAction.priceReference(r,{date:report?.date,verified:readOK,current:active()});
+}
+function planView(r,ref){
+  if(!r.rank)return ref?.past?BearAction.pricePanel(ref,r):BearAction.render(r,active());
+  const m=r.rank.full;
+  const metric=`<div class="rankMetric"><span>策略十年勝率 <b>${fmt(m.win_rate)}${m.n?'%':''}</b></span><span>${fmt(m.n,0)} 筆</span><span>平均淨報酬 <b class="${m.mean_ret>0?'pos':'up'}">${delta(m.mean_ret)}</b></span></div>`;
+  return (ref?BearAction.pricePanel(ref,r):'<div class="ba-note">沒有完整可核對的價位，暫停試算。</div>')+metric;
 }
 function rankPanel(scroll=false) {
   if(!rankings)return;
@@ -152,7 +145,7 @@ async function loadRanks(){
   }
 }
 function jumpRule(key){
-  if(!hasMasks()||!rankings.results[key]||!active()){
+  if(!hasMasks()||!rankings.results[key]||!readOK){
     toast('僅回顧歷史，尚無可核對的當日研究名單');return;
   }
   const side=keyKind(key);
@@ -162,7 +155,7 @@ function jumpRule(key){
   if(side==='stock')chosenStock=key;else chosenEtf=key;
   $('query').value='';
   const url=new URL(location.href);
-  url.searchParams.set('rule',key);
+  url.searchParams.set('rule',key);url.searchParams.delete('code');
   history.replaceState(null,'',url);
   selectView(true);display();tab(side==='stock'?'stocks':'inverse');
 }
@@ -192,6 +185,8 @@ function rankEvent(data){
 
 let study=null,original=null,chosenStock='',chosenEtf='',seen=false;
 const requested=new URLSearchParams(location.search).get('rule');
+const initialCode=new URLSearchParams(location.search).get('code');
+if(/^\d{4}$/.test(initialCode))$('query').value=initialCode;
 if(/^S[0-5]$/.test(requested)||newKey(requested)&&keyKind(requested)==='stock')chosenStock=requested;
 if(/^E[0-5]$/.test(requested)||newKey(requested)&&keyKind(requested)==='etf')chosenEtf=requested;
 const hasResearch=()=>!!(original&&study&&original.experiments?.asOf===original.date);
@@ -302,7 +297,7 @@ async function load() {
     const changed=r.date!==report?.date;
     original={...r,rows:r.rows.map(BearPlans.original),etf:r.etf?BearPlans.original(r.etf):null};
     readOK=true;selectView(changed);
-    if(lastRef)lastRef=null;
+    if(lastRef&&lastRef.date!==r.date)lastRef.past=true;
 
   } catch {readOK=false;}
   $('refresh').disabled=false;$('refresh').textContent='重新掃描';
@@ -319,7 +314,7 @@ function summary() {
   const count=rows.filter(s=>s.ready).length;
   let title,sub;
   if(!readOK){title='更新失敗，暫停判讀';sub='僅保留上次畫面，重新掃描後再核對。';}
-  else if(!active()){title='歷史快照，暫停判讀';sub='尚無台北當日完整收盤。休市、盤中或資料落後時，只瀏覽舊結果。';}
+  else if(!active()){title='歷史快照，僅供回顧';sub='價位以 '+date+' 收盤試算，尚未核實今日收盤，請勿沿用舊價。';}
   else if(!m.ready){title='資料暫停';sub='臺灣 50 日線不足，個股只看初篩，暫停空方候選。';}
   else if(!m.weak){title='空手觀察';sub=m.close>=m.ma5?'臺灣 50 仍在 5 日線附近或上方，等收盤跌破再看。':'等 5 日線低於月線，且月線下彎。';}
   else if(!t.normal){title='風險資料待核';sub='處置名單未與收盤對齊，個股暫停列入候選。';}
@@ -350,6 +345,7 @@ function spark(a){
 }
 function card(r,track=false) {
   const key=r.code,captions=names(r),signal=active()&&r.ready,saved=watch[key];
+  const reference=referenceFor(r);
   const stamp=!active()?'歷史回顧':signal?(r.etf?'等次日驗價':'待查券源'):r.stage;
   const lamps=r.lights.map((l,i)=>`<span class="lamp ${l.pass?'pass':l.pass===null?'unknown':''}" aria-label="${captions[i]} ${l.pass?'通過':l.pass===null?'未核實':'未通過'}"><i></i>${captions[i]}</span>`).join('');
   const detail=r.lights.map((l,i)=>`<div class="rule"><b class="${l.pass?'pos':l.pass===null?'warn':''}">${captions[i]} · ${l.pass?'通過':l.pass===null?'未核實':'未過'}</b>${esc(l.detail)}</div>`).join('');
@@ -360,12 +356,12 @@ function card(r,track=false) {
     <div class="price">${fmt(r.close)}<br><small class="${r.changePct>=0?'up':'pos'}">${delta(r.changePct)}</small></div></div>
     ${ref}<div class="lights">${lamps}</div>
     <div class="tagline"><span class="pill ${signal?'on':''}">${r.score} / 5 燈</span><span class="pill wait">${esc(stamp)}</span>${!active()?`<span class="pill">${esc(r.stage)}</span>`:''}</div>
-    ${r.captions&&active()&&!signal?'':`<p>${esc(checkList)}</p>`}
-    ${r.rank?rankedCard(r):BearAction.render(r,active())}
+    ${r.rank||reference?.past||r.captions&&active()&&!signal?'':`<p>${esc(checkList)}</p>`}
+    ${planView(r,reference)}
     ${active()&&r.plan.rule==='S4'&&r.plan.lo?`<details class="compareExit"><summary>比較兩日近目標 · 事後研究</summary><p>沿用上方試算賣出區間與停損，將買回目標改為 ${fmt(BearPlans.tick(r.close*.975,false,false))} 元。進場算第 1 天，兩天未觸價則在下一個可交易日開盤回補。此變體放寬風報比，無進場訊號。</p></details>`:''}
     <details ${r.etf?'open':''}><summary>逐燈依據${r.trace?.length?'與走勢':''}</summary>${spark(r.trace)}${detail}</details>
     <div class="actions">${yahoo(r)}<button data-action="watch" data-code="${key}" data-mode="${r.plan.rule}">${saved?'移除追蹤':'＋ 追蹤'}</button>
-    ${r.plan?.lo&&active()?`<button data-action="calc" data-code="${key}" data-mode="${r.plan.rule}">帶入試算</button>`:''}<button data-action="copy" data-code="${key}" data-mode="${r.plan.rule}">複製分析</button></div>
+    ${reference?`<button data-action="calc" data-code="${key}" data-mode="${r.plan.rule}">${reference.past?'帶入歷史試算':'帶入試算'}</button>`:''}<button data-action="copy" data-code="${key}" data-mode="${r.plan.rule}">複製分析</button></div>
   </article>`;
 }
 function lookup(code,key){
@@ -379,7 +375,7 @@ function list() {
   const query=$('query').value.trim().toLowerCase(),shape=$('shape').hidden?'':$('shape').value;
   const filter=groups.find(g=>g[0]===group)[2];
   const found=rows.filter(s=>filter(s) && (!shape||s.pattern===shape||s.stage===shape) && (s.code+s.name).toLowerCase().includes(query));
-  if(query&&report&&report.sk!=='S0'&&!rows.some(s=>(s.code+s.name).toLowerCase().includes(query))){
+  if(query&&report&&report.sk!=='S0'&&!(query===initialCode&&newKey(requested)&&!rankings)&&!rows.some(s=>(s.code+s.name).toLowerCase().includes(query))){
     chosenStock='S0';selectView(true);toast('研究組無此標的，已切回原版全市場');list();return;
   }
   $('listTitle').innerHTML=`<span>${found.length} 檔 · ${newKey(report?.sk)?'依策略勝率排序':group==='all'?'依流動性、燈數排序':'已篩流動性'}</span><span>亮燈通過　灰燈未過　虛線待核</span>`;
@@ -421,7 +417,12 @@ function calc(){
   const etf=$('side').value==='etf';
   document.querySelectorAll('.borrow').forEach(label=>{label.hidden=etf;label.querySelector('input').disabled=etf;});
   const v=Object.fromEntries(['entry','stop','target','capital','riskPct','capPct','borrowPct','days'].map(k=>[k,$(k).valueAsNumber]));
+  const names=BearAction.labels(etf);
+  $('entryLabel').textContent=names.entry;
+  $('stopLabel').textContent=names.stop;
+  $('targetLabel').textContent=names.target;
   const tied=lastRef && lastRef.etf===etf;
+  const past=tied&&(lastRef.past||!active()||lastRef.date!==report?.date);
   if(tied&&lastRef.rank){
     const adj=BearLeader.price(lastRef.plan.policy,lastRef.close,etf,v.entry);
     if(adj){
@@ -429,7 +430,7 @@ function calc(){
     }
   }
   $('stop').readOnly=$('target').readOnly=!!(tied&&lastRef.rank);
-  $('origin').textContent=tied?lastRef.code+' · '+lastRef.plan.rule+' · '+lastRef.date+' 收盤帶入，原區間 '+fmt(lastRef.plan.lo)+'～'+fmt(lastRef.plan.hi)+(lastRef.rank?' 元。修改參考價會連動停損與目標，按還原範例可改成自訂。':' 元。修改不會改動燈號。'):'以下是自訂試算，範例數字不代表行情。';
+  $('origin').textContent=tied?(past?'歷史試算，僅供回顧。':'')+lastRef.code+' · '+lastRef.plan.rule+' · '+lastRef.date+' 收盤帶入，原區間 '+fmt(lastRef.plan.lo)+'～'+fmt(lastRef.plan.hi)+(lastRef.rank?' 元。修改參考價會連動停損與目標，按還原範例可改成自訂。':' 元。修改不會改動燈號。'):'以下是自訂試算，範例數字不代表行情。';
   const p=Bear.size({...v,etf});
   if(!p){$('result').innerHTML='<b class="warn">確認數字與方向</b><p>'+(etf?'反一買進須符合 停損 ＜ 參考價 ＜ 目標。':'個股放空須符合 目標 ＜ 參考價 ＜ 停損。')+'</p>';return;}
   const deviation=v.entry/(lastRef?.close||v.entry)-1;
@@ -438,7 +439,7 @@ function calc(){
     [v.entry,v.target,v.stop].some(n=>BearPlans.tick(n,etf)!==n)?'價格不符合升降單位':'',
     tied&&(v.entry<lastRef.plan.lo||v.entry>lastRef.plan.hi||(!lastRef.rank&&Math.abs(deviation)>.01+1e-9))?'開盤超出區間，取消':'',
     tied&&!lastRef.rank&&(v.target!==lastRef.plan.target||v.stop!==lastRef.plan.stop)?'已另改目標或停損':'',
-    tied&&(!active()||lastRef.date!==report?.date||!lastRef.ready)?'來源未通過今日條件':''].filter(Boolean);
+    past?'歷史試算，不適用於今日':tied&&!lastRef.ready?'來源未通過今日條件':''].filter(Boolean);
   $('result').innerHTML=`<h2 class="${why.length?'warn':'pos'}">${why.length?'只作試算':'風險預算可容納 '+p.lots+' 張'}</h2>
     <p>${why.join('，')||'需另查實際成交條件。'}</p>
     ${metrics([['預算內張數',fmt(p.lots,0)+' 張'],['名目金額',fmt(p.amount,0)],['停損估損',fmt(p.loss,0)],['達標估益',fmt(p.gain,0)],[p.lots?'淨風報比':'一張理論比',fmt(p.rr)],['單筆預算',fmt(v.capital*v.riskPct/100,0)]])}
@@ -488,23 +489,28 @@ document.addEventListener('click',async e=>{
     list();extra();
   }
   if(!r)return;
-  if(action==='calc'&&r.plan?.lo&&active()){
+  const ref=referenceFor(r);
+  if(action==='calc'&&ref){
     $('side').value=r.etf?'etf':'short';
-    $('entry').value=r.plan.entry??r.close;$('target').value=r.plan.target;$('stop').value=r.plan.stop;
-    lastRef={...r,etf:!!r.etf,date:report.date};tab('calc');calc();
+    $('entry').value=ref.entry;$('target').value=r.plan.target;$('stop').value=r.plan.stop;
+    lastRef={...r,etf:!!r.etf,date:report.date,past:ref.past};tab('calc');calc();
   }
   if(action==='copy')await copy([
     `阿波空方研究｜${report.date} ${active()?'收盤':'歷史，暫停判讀'}`,
     `${r.code} ${r.name}　收盤 ${fmt(r.close)}　${r.score}/5 燈`,
-    r.pattern+' · '+r.stage+' · '+r.reason,
+    ref?ref.summary:'沒有可核實的完整價位。',
+    ref?ref.method+ref.exit+' 淨風報比 '+fmt(ref.rr)+'。':'',
+    ref?.past?r.pattern+' · 當時的條件僅供回顧':r.pattern+' · '+r.stage+' · '+r.reason,
+    r.rank?'策略十年勝率 '+fmt(r.rank.full.win_rate)+'%，平均淨報酬 '+delta(r.rank.full.mean_ret)+'。':'',
+    ref&&r.plan.lots===0?'預設風險或部位上限不足一張。':'',
     ...r.lights.map((l,i)=>names(r)[i]+' '+(l.pass?'通過':l.pass===null?'待核':'未過')+'｜'+l.detail),
-    active()&&r.plan?.lo?`${r.ready?'模擬候選':'假設試算，未啟動'}｜${r.etf?'反一買進':'個股放空'} ${fmt(r.plan.lo)}～${fmt(r.plan.hi)} 元，次日開盤超區取消。停損 ${fmt(r.plan.stop)}，目標 ${fmt(r.plan.target)}，參考淨風報比 ${fmt(r.plan.rr)}。${r.rank?'以 '+fmt(r.plan.entry)+' 元試算，按實際開盤重算。'+r.rank.exit_label:r.plan.hold+' 個交易日都未觸價，在下一個可交易日開盤退出。'}`:'沒有啟用的價位。',
     r.etf?'單日反向，未確認次日開盤。':'未核券源與回補限制。僅供研究。'
   ].filter(Boolean).join('\n'));
 });
 $('refresh').onclick=load;
 $('query').oninput=()=>{
   seen=true;pageSize=12;group='all';
+  if(initialCode){const url=new URL(location.href);url.searchParams.delete('code');history.replaceState(null,'',url);}
   if($('query').value.trim()&&report&&report.sk!=='S0'&&
     !report?.rows.some(r=>(r.code+r.name).includes($('query').value.trim()))){
      chosenStock='S0';selectView(true);toast('研究組無此標的，已切回原版全市場');

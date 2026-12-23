@@ -84,3 +84,43 @@
   .ba-guide summary span {font-size:12px;margin-left:5px}
   .ba-entry dd {font-size:19px}
 }
+
+/* A dated calculation remains readable even when its signal is inactive. */
+.price-reference {
+  min-width:0;
+  margin-top:12px;
+  padding:13px;
+  border:1px solid #365263;
+  border-radius:13px;
+  background:#0b1926;
+  font-variant-numeric:tabular-nums;
+  overflow-wrap:anywhere;
+  container-type:inline-size;
+}
+.price-reference.ref-history {background:#151e28;border-color:#574936}
+.ref-date,.ref-range {display:flex;align-items:baseline;justify-content:space-between;gap:4px 8px;flex-wrap:wrap}
+.ref-date {font-size:13px;color:var(--dim)}
+.ref-date b {color:var(--warm)}
+.ref-numbers {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  margin:12px 0 9px;
+  padding:12px 0;
+  gap:4px;
+  border-block:1px solid #2b4052;
+}
+.ref-numbers dt {font-size:clamp(12px,4.3cqi,14px);color:#c4d4df}
+.ref-numbers dd {font-weight:750;font-size:clamp(16px,6.6cqi,24px);line-height:1.4;margin:2px 0 0;letter-spacing:-.03em}
+.ref-target dd {color:var(--teal)}
+.ref-stop dd {color:var(--rose)}
+.ref-range {font-size:14px;color:#bcd0e0}
+.ref-range b {font-size:16px;color:var(--white)}
+.card .price-reference p {font-size:13px;line-height:1.6;margin:5px 0 0}
+.card .ref-alert,.card .ref-risk {color:var(--warm)}
+.price-reference .ref-more {margin:5px 0 0}
+.price-reference .ref-more summary {padding:6px 0 1px;min-height:32px;font-size:13px}
+@container (max-width:265px) {
+  .ref-numbers {display:block}
+  .ref-numbers div {display:flex;justify-content:space-between;align-items:baseline;gap:4px}
+}
+@media (max-width:420px){.price-reference{padding:10px}}

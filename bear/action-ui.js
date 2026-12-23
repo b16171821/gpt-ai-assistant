@@ -31,13 +31,70 @@
     return inverse(row) ? p.stop < p.lo && p.hi < p.target : p.target < p.lo && p.hi < p.stop;
   }
 
-  function prices(p, etf) {
+  // Prices recalled from a verified, dated plan never change its trading status.
+  function labels(etf) {
+    return etf ? {entry:'參考買入價',target:'目標賣出價',stop:'停損賣出價',zone:'買入區間'} :
+      {entry:'參考放空價',target:'目標買回價',stop:'停損買回價',zone:'放空區間'};
+  }
+
+  function priceReference(row,{date,verified,current,now=Date.now()}={}) {
+    if(verified!==true || row?.history!==true || !row.plan || row.stage==='收復失效' ||
+       !/^\d{4}-\d\d-\d\d$/.test(date) || !Number.isFinite(Date.parse(date)) ||
+       new Date(date).toISOString().slice(0,10)!==date) return null;
+    const today=new Date(now+8*3600000).toISOString().slice(0,10);
+    if(date>today || (date===today && current!==true)) return null;
+    const past=date<today, p=row.plan, etf=inverse(row), entry=p.entry??row.close;
+    if(p.preview!==true && p.enabled!==true) return null;
+    if(![row.close,p.lo,p.hi,entry,p.target,p.stop].every(v=>quoted(v,etf)) ||
+       p.lo>entry || entry>p.hi || !Number.isFinite(p.rr) ||
+       !(etf?p.stop<entry&&entry<p.target:p.target<entry&&entry<p.stop)) return null;
+    if(row.rank) {
+      if(p.preview!==true || p.enabled!==false || !row.rank.key || row.rank.key!==p.rule ||
+         !Number.isFinite(p.entry) || row.rank.side!==(etf?'etf':'stock')) return null;
+    } else if(!validPlan(row)) return null;
+    const hold=Number.isSafeInteger(p.hold)&&p.hold>=0?p.hold:null;
+    const exit=hold===null?'':hold===0?'未觸價則當日收盤退出。':
+      `進場算第 1 天。${hold} 個交易日未觸價，下一個可交易日開盤${etf?'賣出':'買回'}。`;
+    const names=labels(etf);
+    const range=price(p.lo)+'～'+price(p.hi);
+    const status=past?'歷史試算，僅供回顧':row.rank||row.ready!==true?'參考試算，未啟動':'模擬候選，待驗價';
+    const summary=`${date} 收盤｜${status}。${names.entry} ${price(entry)} 元，${names.zone} ${range} 元，${names.target} ${price(p.target)} 元，${names.stop} ${price(p.stop)} 元。`;
+    const method=row.rank?'僅用下一交易日開盤價，超出區間就取消，區間內重算目標與停損。':'次日開盤超出區間就取消。';
+    return {date,past,entry,etf,names,range,status,summary,method,exit,rr:p.rr,stop:p.stop,target:p.target};
+  }
+
+  function pricePanel(ref,row) {
+    if(!ref)return '';
+    const {date,past,entry,etf,names,range,method,exit,stop,target,rr}=ref;
+    const field=(label,n,style)=>`<div class="${style}"><dt>${label}</dt><dd>${price(n)}</dd></div>`;
+    const explanation=etf?'先買反一，漲到目標或跌到停損時賣出。':'先賣出，跌到目標或漲到停損時買回。';
+    const reason=row.rank?escape(row.reason):'';
+    const risk=row.rank&&row.plan.lots===0&&positive(row.plan.oneLotLoss)?
+      `<p class="ref-risk">預設可模擬 0 張。每張停損估損約 ${Math.round(row.plan.oneLotLoss).toLocaleString('zh-TW')} 元，${row.plan.oneLotLoss>2500?'超過預設風險上限 2,500 元。':'超過預設部位上限。'}</p>`:'';
+    return `<div class="price-reference ${past?'ref-history':'ba-preview'}">
+      <div class="ref-date"><b>${past?'歷史試算 · 僅供回顧':'參考試算 · 未啟動'}</b><span>${date} 收盤</span></div>
+      <dl class="ref-numbers">
+        ${field(names.entry,entry,'ref-entry')}
+        ${field(names.target,target,'ref-target')}
+        ${field(names.stop,stop,'ref-stop')}
+      </dl>
+      <div class="ref-range"><span>${names.zone}</span><b>${range} 元</b></div>
+      <p>${explanation}</p>
+      ${past?'<p class="ref-alert">這是當時的假設價格，不代表今日行情或實際成交。</p>':''}
+      ${reason?`<p>${reason}。</p>`:''}${risk}
+      <details class="ref-more"><summary>怎麼算？何時退出？</summary>
+      <p>${method}${exit}</p><p>淨風報比 ${price(rr)}。${etf?'以 00632R 自身價格計算。':'未核實券源與回補限制。'}</p></details></div>`;
+  }
+
+
+  function prices(p, etf, entry=p.entry) {
     const range = price(p.lo) + (p.lo === p.hi ? '' : '～' + price(p.hi));
     const buyback = etf ? '賣出' : '買回';
     return `<dl class="ba-prices">
+      ${quoted(entry,etf)?`<div class="ba-entry"><dt>${labels(etf).entry}</dt><dd>${price(entry)}<small> 元</small></dd></div>`:''}
       <div class="ba-entry"><dt>${etf ? '反一買入區' : '放空賣出區'}</dt><dd>${range}<small> 元</small></dd></div>
-      <div class="ba-loss"><dt>停損${buyback}</dt><dd>${price(p.stop)}</dd></div>
-      <div class="ba-win"><dt>${etf ? '達標賣出' : '達標回補'}</dt><dd>${price(p.target)}</dd></div>
+      <div class="ba-loss"><dt>停損${buyback}價</dt><dd>${price(p.stop)}</dd></div>
+      <div class="ba-win"><dt>${labels(etf).target} · ${etf ? '達標賣出' : '達標回補'}</dt><dd>${price(p.target)}</dd></div>
     </dl>`;
   }
 
@@ -95,14 +152,14 @@
         return `<div class="ba-preview">
           <div class="ba-head"><b>假設試算｜未啟動</b>${reference(row)}</div>
           <p>${why}</p>
-          ${prices(p,etf)}
+          ${prices(p,etf,row.close)}
           <small>僅供推演 · 以收盤價試算淨風報比 ${price(p.rr)}</small>
-          <p>次日開盤超區就取消。${Number.isSafeInteger(p.hold)?p.hold+" 個交易日未觸價，下一個可交易日開盤退出。":""}</p>
+          <p>次日開盤超出區間就取消。${Number.isSafeInteger(p.hold)?p.hold+" 個交易日未觸價，下一個可交易日開盤退出。":""}</p>
         </div>`;
       }
       const title = !current ? '歷史回顧' : expired ? '型態失效' : '僅觀察';
       const why = escape(p?.why);
-      const note = !current ? '資料未更新至有效收盤，暫停列出進出價。' :
+      const note = !current ? '尚無可核實的完整價位，請等收盤資料更新。' :
         expired || !positive(row.close) ? nextStep(row) : why ||
         (p?.enabled === true && !validPlan(row) ? '價位或淨風報比未通過核對，暫不列出區間。' : nextStep(row));
       return `<div class="ba-note"><div class="ba-head"><b>${title}</b>${reference(row)}</div><p>${note}</p></div>`;
@@ -111,7 +168,7 @@
       `<p>進場日算第 1 天。若 ${p.hold} 個交易日都沒觸價，下一個可交易日開盤${etf?'賣出':'回補'}。</p>` : '';
     return `<div class="ba-plan">
       <div class="ba-head"><b>次日開盤核價 · 模擬候選</b>${reference(row)}</div>
-      ${prices(p,etf)}
+      ${prices(p,etf,row.close)}
       <small>以收盤價試算淨風報比 ${price(p.rr)}</small>
       <p>${etf ? '只看 00632R 本身的開盤價。' : '先查券源、費率、停券與最後回補日。'}開盤超出區間就取消，${etf ? '不追買' : '不追空'}。</p>
       ${hold}
@@ -123,7 +180,7 @@
     const label = etf ? '00632R' : '個股';
     return `<div class="ba-example">
       <h3>${etf ? '00632R · 先買入，再賣出' : '個股 · 先賣出，再買回'}</h3>
-      ${prices(p,etf)}
+      ${prices(p,etf,p.entry)}
       <p>${etf ? '假設買在 12.00 元，漲到 12.90 元賣出。若先跌到 11.70 元，停損賣出。' :
         '假設空在 49.00 元，跌到 45.00 元買回。若先漲到 50.30 元，停損回補。'}</p>
       <button type="button" data-demo="${key}">帶入${label}試算 · ${price(p.entry)} 元</button>
@@ -140,5 +197,5 @@
       <small>個股須另查券源及回補限制。跳空或鎖住漲跌停時，實際損失可能超過試算。</small>
     </details>`;
   }
-  return Object.freeze({render,overview,examples});
+  return Object.freeze({render,overview,examples,labels,priceReference,pricePanel});
 });

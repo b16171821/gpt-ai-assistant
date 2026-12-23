@@ -5,21 +5,21 @@
 <meta name="theme-color" content="#09121d">
 <title>阿波五燈 · 主跌段觀察</title>
 <link rel="stylesheet" href="style.css?v=41">
-<link rel="stylesheet" href="action-ui.css?v=3">
+<link rel="stylesheet" href="action-ui.css?v=42">
 <link rel="stylesheet" href="study-ui.css?v=3">
 <script defer src="engine.js?v=2"></script>
 <script defer src="model.js?v=2"></script>
 <script defer src="plans.js?v=3"></script>
-<script defer src="action-ui.js?v=3"></script>
+<script defer src="action-ui.js?v=42"></script>
 <script defer src="study-ui.js?v=41"></script>
 <link rel="stylesheet" href="rank-ui.css?v=41">
-<script defer src="leader.js?v=41"></script>
+<script defer src="leader.js?v=42"></script>
 <script defer src="rank-ui.js?v=41"></script>
-<script defer src="app.js?v=41"></script>
+<script defer src="app.js?v=42"></script>
 </head>
 <body>
 <header><div class="wrap top">
-<div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#5fe4c5"/><path d="M7 10l7 7 6-4 9 12M21 25h8v-8" stroke="#09272c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg><div><h1>阿波五燈</h1><small>主跌段觀察　4.0</small></div></div>
+<div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#5fe4c5"/><path d="M7 10l7 7 6-4 9 12M21 25h8v-8" stroke="#09272c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg><div><h1>阿波五燈</h1><small>主跌段觀察　4.1</small></div></div>
 <div class="row"><a class="plain" href="../index.html">主升段 ↗</a><button id="refresh" class="primary">重新掃描</button></div>
 </div></header>
 <main class="wrap">
@@ -55,9 +55,9 @@
     <form id="form" class="form" autocomplete="off">
       <label>方向<select id="side"><option value="short">個股放空</option><option value="etf">買進反一</option></select></label>
       <label>虛擬本金（元）<input id="capital" type="number" inputmode="numeric" min="1" value="1000000" required></label>
-      <label>參考價<input id="entry" type="number" step="any" inputmode="decimal" min=".01" value="49" required></label>
-      <label>停損價<input id="stop" type="number" step="any" inputmode="decimal" min=".01" value="50.30" required></label>
-      <label>目標價<input id="target" type="number" step="any" inputmode="decimal" min=".01" value="45" required></label>
+      <label><span id="entryLabel">參考價</span><input id="entry" type="number" step="any" inputmode="decimal" min=".01" value="49" required></label>
+      <label><span id="stopLabel">停損價</span><input id="stop" type="number" step="any" inputmode="decimal" min=".01" value="50.30" required></label>
+      <label><span id="targetLabel">目標價</span><input id="target" type="number" step="any" inputmode="decimal" min=".01" value="45" required></label>
       <label>單筆風險 %<input id="riskPct" type="number" step="any" inputmode="decimal" min=".001" max="100" value="0.25" required></label>
       <label>部位上限 %<input id="capPct" type="number" step="any" inputmode="decimal" min=".01" max="100" value="20" required></label>
       <label class="borrow">年券費 %<input id="borrowPct" type="number" step="any" inputmode="decimal" min="0" value="6" required></label>

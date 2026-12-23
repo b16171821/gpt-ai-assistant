@@ -117,3 +117,30 @@ test('explicit preview is distinct from a current candidate, and is always gated
     assert.doesNotMatch(render({...r,plan:{...r.plan,preview:true}},true),/ba-preview/);
   }
 });
+
+test('東陽與反一的已核實快照在跨日後仍能解讀，價格與方向各自獨立',()=>{
+  const leader=require('./leader.js');
+  const now=Date.parse('2026-12-23T18:16:00+08:00');
+  const source={now,date:'2026-12-22',verified:true,current:false};
+  for(const [etf,code,close,key,policy,expected] of [
+    [false,'1319',77.6,'A02-1',['兩日',-1.5,1.5,3.5,1.8,2],['參考放空價 77.60','放空區間 76.50～78.70','目標買回價 76.20','停損買回價 80.40']],
+    [true,'00632R',11.27,'B01-1',['兩日',-1,1,2,1.15,2],['參考買入價 11.27','買入區間 11.16～11.38','目標賣出價 11.40','停損賣出價 11.04']]
+  ]){
+    const defs={key,policy,side:etf?'etf':'stock',labels:['a','b','c','d','e']};
+    const r=leader.match({etf,code,close,history:true},{[key.split('-')[0]]:31},[defs],false);
+    const ref=ui.priceReference(r,source);
+    const html=ui.pricePanel(ref,r);
+    assert.equal(ref.past,true);
+    for(const field of expected)assert.ok(ref.summary.includes(field));
+    assert.match(html,/歷史試算.*2026-12-22/);
+    assert.doesNotMatch(html,/模擬候選|ba-prices|ba-plan/);
+    if(!etf)assert.match(html,/3,465.*2,500/);
+    assert.equal(r.ready,false);
+    assert.equal(ui.priceReference(r,{...source,verified:false}),null);
+    for(const date of ['2026-12-24','2026-12-23','2026-02-29','bad'])assert.equal(ui.priceReference(r,{...source,date}),null);
+    for(const patch of [{history:false},{stage:'收復失效'},{plan:null},{plan:{...r.plan,target:r.plan.stop}},
+      {plan:{...r.plan,entry:9999}},{plan:{...r.plan,stop:4.001}}]){
+      assert.equal(ui.priceReference({...r,...patch},source),null);
+    }
+  }
+});

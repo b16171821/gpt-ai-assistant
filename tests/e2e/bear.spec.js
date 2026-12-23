@@ -131,3 +131,53 @@ test('手機勝率榜、當日五燈、Yahoo 市場代碼與模擬價位',async(
   await expect(page.locator('#result')).toContainText('開盤超出區間');
   expect(errors).toEqual([]);
 });
+
+test('手機跨日保留有日期的放空與反一歷史試算，不能當成當日訊號',async({page})=>{
+  await page.setViewportSize({width:360,height:800});
+  const errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  await page.clock.setFixedTime(new Date('2026-12-23T18:16:00+08:00'));
+  await page.route('https://raw.githubusercontent.com/**',r=>r.abort());
+  const lights=[false,false,false,false,true].map(pass=>({pass,detail:'條件'}));
+  const stock={code:'1319',name:'東陽',market:'上市',close:77.6,stage:'待核',history:true,liquid:true,score:1,lights,ready:false};
+  const date='2026-12-22';
+  const json={version:2,date,market:{ready:true,weak:false,close:36060,ma5:35810,ma20:36579},rows:[stock],
+    etf:{...stock,code:'00632R',market:'ETF',name:'反一',etf:true,close:11.27},
+    stats:{total:1,liquid:1,checked:1,normal:1},experiments:{asOf:date,stocks:{'1319':{}},etf:{},
+      patterns:{'1319':{A01:0,A02:31},'00632R':{B01:31}}}};
+  await page.route('**/bear/report.json*',r=>r.fulfill({json}));
+  const cases=[
+    {tab:'stocks',selector:'#list',labels:['參考放空價','目標買回價','停損買回價'],prices:['77.60','76.50～78.70','76.20','80.40']},
+    {tab:'inverse',selector:'#inverse',labels:['參考買入價','目標賣出價','停損賣出價'],prices:['11.27','11.16～11.38','11.40','11.04']}
+  ];
+  await page.goto('/bear/#stocks');
+  await expect(page.locator('#overview')).toContainText('歷史快照');
+  for(const {tab,selector,labels,prices} of cases){
+    await page.locator('[data-tab="'+tab+'"]').click();
+    const row=page.locator(selector+' .card');
+    const history=row.locator('.price-reference');
+    await expect(history).toBeVisible();
+    for(const text of ['歷史試算',date,...labels,...prices])await expect(history).toContainText(text);
+    await expect(row.locator('.ba-prices,.ba-plan')).toHaveCount(0);
+    await expect(row).not.toContainText('模擬候選');
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+    await row.locator('[data-action="calc"]').click();
+    await expect(page.locator('#origin')).toContainText('歷史試算');
+    await expect(page.locator('#origin')).toContainText(date);
+    await expect(page.locator('#result')).toContainText('只作試算');
+    for(const [field,index] of [['entry',0],['target',2],['stop',3]]){
+      expect(Number(await page.locator('#'+field).inputValue())).toBe(Number(prices[index]));
+    }
+  }
+  await page.clock.setFixedTime(new Date('2026-12-22T18:16:00+08:00'));
+  await page.goto('/bear/index.html#stocks');
+  for(const {tab,selector,prices} of cases){
+    await page.locator('[data-tab="'+tab+'"]').click();
+    const preview=page.locator(selector+' .card .ba-preview');
+    await expect(preview).toBeVisible();
+    for(const text of prices)await expect(preview).toContainText(text);
+    await expect(preview).not.toContainText('歷史試算');
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+  }
+  expect(errors).toEqual([]);
+});

@@ -21,7 +21,7 @@
     const stop=tick(entry*(1-sign*r/100),etf,!etf),target=tick(entry*(1+sign*g/100),etf,etf);
     const p=size({etf,entry,stop,target});
     if(!p)return null;
-    return {lo,hi,entry,stop,target,rr:p.rr,hold:h,lots:p.lots,policy,enabled:false,preview:true};
+    return {lo,hi,entry,stop,target,rr:p.rr,hold:h,lots:p.lots,oneLotLoss:p.oneLotLoss,policy,enabled:false,preview:true};
   }
   function pool(d,side){
     return Object.values(d?.results||{}).filter(r=>r.side===side&&/^[AB]\d\d-[1-7]$/.test(r.key)
@@ -44,7 +44,7 @@
     const lights=q.labels.map((detail,i)=>({pass:!!(mask&(1<<i)),detail}));
     const state=!q.qualified?'未達穩定獲利門檻':'仍待新期間驗證';
     const reason=[best!==5?'型態未齊':'型態成立',state,
-      !p?'無可用區間':!p.lots?'預算不足一張':p.rr<2?'淨風報比低於 2':''].filter(Boolean).join('，');
+      !p?'無可用區間':p.rr<2?'淨風報比低於 2':''].filter(Boolean).join('，');
     return {...r,pattern:q.key+' '+q.name+' · '+q.policy[0],level:null,breakDate:null,liquid:true,
       captions:['第一燈','第二燈','第三燈','第四燈','第五燈'],score:best,lights,ready:false,
       stage:'研究觀察',reason,rank:q,plan:{...p,rule:q.key,why:reason}};
