@@ -26,7 +26,8 @@ permissions:
   contents: read
 concurrency:
   group: bear-research-main
-  cancel-in-progress: false
+  # New source revisions invalidate older scans. Serialise ordinary schedules.
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 jobs:
   report:
     if: github.ref == 'refs/heads/main'
@@ -88,10 +89,15 @@ jobs:
         if: steps.session.outputs.current == 'true'
         run: |
           git fetch origin main
-          git diff --quiet HEAD origin/main -- bear/collect.py bear/engine.js bear/model.js bear/publish.cjs bear/rules.py bear/simulator.py bear/screen.py bear/shape_study.py bear/shape_stock.py bear/shape_etf.py bear/patterns.py bear/short_setups.py bear/inverse_setups.py bear/report.json .github/workflows/bear-research.yml scripts || { echo "::error::Sources changed while scanning"; exit 1; }
+          git diff --quiet HEAD origin/main -- bear/collect.py bear/engine.js bear/model.js bear/publish.cjs bear/rules.py bear/simulator.py bear/screen.py bear/shape_study.py bear/shape_stock.py bear/shape_etf.py bear/patterns.py bear/short_setups.py bear/inverse_setups.py bear/report.json bear/shape-log .github/workflows/bear-research.yml scripts || { echo "::error::Sources changed while scanning"; exit 1; }
           git merge --ff-only origin/main
           cp "$BEAR_TEMP/bear/report.json" bear/report.json
           git add -- bear/report.json
+          if [ -d "$BEAR_TEMP/bear/shape-log" ]; then
+            mkdir -p bear/shape-log
+            cp "$BEAR_TEMP/bear/shape-log/"*.json bear/shape-log/
+            git add -- bear/shape-log
+          fi
           if ! git diff --cached --quiet; then
             git config user.name github-actions
             git config user.email actions@github.com

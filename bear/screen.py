@@ -1,6 +1,7 @@
 """Attach same-session research diagnostics to the already validated report.
 
-No source prices, watch lists or account state are copied into experiments.
+Chart candles are limited to validated research names on the close's basis.
+No other source fields, watch lists or account state enter experiments.
 The original report controls, including the normal-risk list, remain separate.
 """
 import argparse
@@ -143,13 +144,21 @@ def _shapes(f, market, etf=False):
         lower, upper = (p['stop'], p['target']) if etf else (p['target'], p['stop'])
         if not lower < p['lo'] <= p['entry'] <= p['hi'] < upper:
             continue
-        if (p['lo'] <= p['level']) if etf else (p['hi'] >= p['level']):
+        if (etf and p['lo'] <= p['level']) or (not etf and p['hi'] >= p['level']):
             continue
         if abs(p['entry'] - f.raw_close.iloc[-1]) > .005001:
             continue
         p['hold'] = int(p['hold'])
         plans.append(dict(key=key, **p))
     return plans
+
+
+def _chart(f, etf=False):
+    """One dated OHLC trace per verified name. Never export the full source."""
+    view = f if etf else f.tail(60)
+    return [[day, *(round(float(v), 4) for v in prices)]
+            for day, *prices in view[['date', 'open', 'high', 'low', 'close']].itertuples(
+                index=False, name=None)]
 
 
 def build(quotes, report, risk=None):
@@ -168,7 +177,7 @@ def build(quotes, report, risk=None):
     market = bench(index)
     days = index.date.tolist()
     result['patterns'] = {}
-    result.update(shapeVersion=1, shapes={})
+    result.update(shapeVersion=1, shapes={}, shapeCharts={})
     normal = _normal(risk, day)
     bars = quotes.get('bars')
     if isinstance(bars, dict):
@@ -186,6 +195,8 @@ def build(quotes, report, risk=None):
                 if latest:
                     result['stocks'][code] = latest
                     result['patterns'][code] = current(f, market)
+                if shapes or code in result['patterns']:
+                    result['shapeCharts'][code] = _chart(f)
     ref = report.get('etf')
     if isinstance(ref, dict) and ref.get('code') == '00632R' and ref.get('history') is True:
         f = _frame(quotes.get('etf'), ref.get('close'), days, etf=True)
@@ -195,6 +206,7 @@ def build(quotes, report, risk=None):
                 result['shapes']['00632R'] = shapes
             result['etf'] = _latest(f, market, etf=True)
             result['patterns']['00632R'] = current(f, market, True)
+            result['shapeCharts']['00632R'] = _chart(f, etf=True)
     return result
 
 
@@ -213,11 +225,43 @@ def publish(quotes_path, report_path):
     return experiments
 
 
+def remember(report_path):
+    """Freeze signal-day candles by day, without storing portfolios or future bars."""
+    body = json.loads(report_path.read_text(encoding='utf-8'))
+    day = body['date']
+    exp = body['experiments']
+    if (_day(day) is None or exp.get('asOf') != day or exp.get('shapeVersion') != 1
+            or not exp.get('shapeCharts')):
+        return False
+    folder = report_path.parent / 'shape-log'
+    folder.mkdir(exist_ok=True)
+    daily_file = folder / (day + '.json')
+    signals = []
+    for r in [*body['rows'], body.get('etf')]:
+        if not r or r['code'] not in exp['shapes']:
+            continue
+        code = r['code']
+        bars = exp['shapeCharts'][code]
+        if bars[-1][0] != day or any(b[0] > day for b in bars):
+            raise ValueError('unverified candle date')
+        signals.append(dict(code=code,name=r.get('name',''),market=r.get('market',''),
+                            close=r['close'],plans=exp['shapes'][code],bars=bars))
+    def write(p,obj):
+        p.write_text(json.dumps(obj,allow_nan=False,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')
+    if not daily_file.exists():
+        write(daily_file,dict(date=day,signals=signals))
+    days = sorted([p.stem for p in folder.glob('*.json') if _day(p.stem)], reverse=True)
+    write(folder/'index.json',days)
+    return True
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('quotes', type=Path)
     parser.add_argument('report', type=Path)
     args = parser.parse_args()
     exp = publish(args.quotes, args.report)
+    if args.report.name == 'report.json' and args.report.parent.name == 'bear':
+        remember(args.report)
     print(exp['asOf'], '研究試算個股', len(exp['stocks']), '反一規則', len(exp['etf']),
           '形態標的', len(exp.get('shapes', {})))
