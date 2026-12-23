@@ -186,3 +186,8 @@ main.show-rank > :is(.pre,#overview,#studyHint,#guide){display:none}
  .br-name strong{font-size:14px}
  .br-count{font-size:13px}
 }
+.br-score,.br-list-label span:nth-child(4){text-align:right}
+.br-score .br-net,.br-list-label small{display:block;font-weight:550;font-size:13px;line-height:1.4;white-space:nowrap}
+.br-list-label small{font-size:12px;color:var(--dim)}
+.br-score .br-net{margin-top:2px}
+@media(max-width:375px){.br-list-label small,.br-score .br-net{font-size:11px}}

@@ -130,7 +130,7 @@
           <span class="br-index">${value===null?'—':i+1}</span>
           <span class="br-name"><strong>${name||key}</strong><span>${sub}</span></span>
           <span class="br-count">${number(m?.n)}${note?`<small>${note}</small>`:''}</span>
-          <span class="br-rate"><strong>${pct(rate)}</strong></span>
+          <span class="br-score"><span class="br-rate"><strong>${pct(rate)}</strong></span><span class="br-net ${tone(net)}" aria-label="平均每筆淨報酬">${net>0?'+':''}${pct(net)}</span></span>
           <span class="br-chevron" aria-hidden="true"></span>
         </span>
       </summary>
@@ -204,7 +204,7 @@
       </div>
       <div class="br-list-label" role="status">
         <span>名次</span><span>${period==='full'?'十年':periods[period]}策略${filter?' · 已篩選':''}</span>
-        <span>筆數${order==='n'?' ↓':''}</span><span>勝率${order==='win'?' ↓':''}</span><span></span>
+        <span>筆數${order==='n'?' ↓':''}</span><span>勝率${order==='win'?' ↓':''}<small>每筆淨報酬${order==='ret'?' ↓':''}</small></span><span></span>
       </div>
       ${order==='ret'?'<p>目前按平均淨報酬由高到低排列</p>':''}
       ${list.length?list.slice(offset,offset+pageSize).map((r,i)=>card(r,offset+i,info)).join(''):`<div class="empty">${noRows}</div>`}

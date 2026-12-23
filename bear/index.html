@@ -5,21 +5,21 @@
 <meta name="theme-color" content="#09121d">
 <title>阿波五燈 · 主跌段觀察</title>
 <link rel="stylesheet" href="style.css?v=41">
-<link rel="stylesheet" href="action-ui.css?v=42">
+<link rel="stylesheet" href="action-ui.css?v=44">
 <link rel="stylesheet" href="study-ui.css?v=3">
 <script defer src="engine.js?v=2"></script>
 <script defer src="model.js?v=2"></script>
 <script defer src="plans.js?v=3"></script>
-<script defer src="action-ui.js?v=42"></script>
+<script defer src="action-ui.js?v=44"></script>
 <script defer src="study-ui.js?v=41"></script>
-<link rel="stylesheet" href="rank-ui.css?v=43">
-<script defer src="leader.js?v=42"></script>
-<script defer src="rank-ui.js?v=43"></script>
-<script defer src="app.js?v=43"></script>
+<link rel="stylesheet" href="rank-ui.css?v=44">
+<script defer src="leader.js?v=44"></script>
+<script defer src="rank-ui.js?v=44"></script>
+<script defer src="app.js?v=44"></script>
 </head>
 <body>
 <header><div class="wrap top">
-<div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#5fe4c5"/><path d="M7 10l7 7 6-4 9 12M21 25h8v-8" stroke="#09272c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg><div><h1>阿波五燈</h1><small>主跌段觀察　4.2</small></div></div>
+<div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#5fe4c5"/><path d="M7 10l7 7 6-4 9 12M21 25h8v-8" stroke="#09272c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg><div><h1>阿波五燈</h1><small>主跌段觀察　4.3</small></div></div>
 <div class="row"><a class="plain" href="../index.html">主升段 ↗</a><button id="refresh" class="primary">重新掃描</button></div>
 </div></header>
 <main class="wrap">
@@ -54,6 +54,11 @@
   <section id="calc" class="panel" hidden>
     <div class="between"><h2>資金試算</h2><button id="reset">還原範例</button></div>
     <p id="origin"></p>
+    <div id="entryEdges" role="group" aria-label="選擇試算價位" hidden>
+      <button type="button" data-fill-edge="lo">最低價<b></b></button>
+      <button type="button" data-fill-edge="mid">參考價<b></b></button>
+      <button type="button" data-fill-edge="hi">最高價<b></b></button>
+    </div>
     <form id="form" class="form" autocomplete="off">
       <label>方向<select id="side"><option value="short">個股放空</option><option value="etf">買進反一</option></select></label>
       <label>虛擬本金（元）<input id="capital" type="number" inputmode="numeric" min="1" value="1000000" required></label>

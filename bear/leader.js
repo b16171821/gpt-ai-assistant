@@ -49,6 +49,35 @@
       captions:['第一燈','第二燈','第三燈','第四燈','第五燈'],score:best,lights,ready:false,
       stage:'研究觀察',reason,rank:q,plan:{...p,rule:q.key,why:reason}};
   }
-  const api={price,quote,pool,match,dense};
+  // Returns on entry notional. With no affordable lot we show the explicitly
+  // labelled theoretical one-lot ratio, never an invented position.
+  function outcome(input, sized=size(input)){
+    if(!sized)return null;
+    const {entry,target,stop,etf}=input;
+    const divisor=sized.lots?sized.amount:entry*1000;
+    const sign=etf?1:-1;
+    if(![entry,target,stop,divisor].every(n=>Number.isFinite(n)&&n>0))return null;
+    const gain=100*(sized.lots?sized.gain:sized.oneLotGain)/divisor;
+    const loss=-100*(sized.lots?sized.loss:sized.oneLotLoss)/divisor;
+    if(![gain,loss].every(Number.isFinite))return null;
+    return {entry,target,stop,lots:sized.lots,gain,loss,
+      grossGain:100*sign*(target-entry)/entry,grossLoss:100*sign*(stop-entry)/entry};
+  }
+  function edges(ref,row){
+    if(!ref||row?.history!==true||!row.plan)return null;
+    const {lo,hi,policy}=row.plan,etf=ref.etf;
+    const rows=[];
+    for(const [key,label,entry] of [['lo','最低價',lo],['mid','參考價',ref.entry],['hi','最高價',hi]]){
+      if(!Number.isFinite(entry)||entry<=0||entry<lo||entry>hi||tick(entry,etf)!==entry)return null;
+      const plan=row.rank?price(policy,row.close,etf,entry):row.plan;
+      if(!plan||plan.lo!==lo||plan.hi!==hi)return null;
+      if(key==='mid'&&(plan.target!==ref.target||plan.stop!==ref.stop))return null;
+      const stat=outcome({entry,etf,target:plan.target,stop:plan.stop});
+      if(!stat)return null;
+      rows.push({key,label,...stat});
+    }
+    return rows;
+  }
+  const api={price,quote,pool,match,dense,outcome,edges};
   if(node)module.exports=api;else root.BearLeader=api;
 })(globalThis);

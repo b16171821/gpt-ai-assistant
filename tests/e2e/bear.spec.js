@@ -104,6 +104,8 @@ test('手機勝率榜、當日五燈、Yahoo 市場代碼與模擬價位',async(
   await expect(page.locator('#rankTools')).toBeHidden();
   await expect(first.locator('.br-rate')).toHaveText('72.73%');
   await expect(first.locator('.br-count')).toHaveText('154');
+  await expect(first.locator('.br-net')).toBeVisible();
+  await expect(first.locator('.br-net')).toContainText('-0.01%');
   await expect(first.locator('.br-outcome')).toBeHidden();
   await expect(first.locator('.br-stats').first()).toBeHidden();
   const rates=async()=>page.locator('.br-head .br-rate').evaluateAll(els=>els.map(el=>parseFloat(el.textContent)));
@@ -164,17 +166,30 @@ test('手機跨日保留有日期的放空與反一歷史試算，不能當成�
       patterns:{'1319':{A01:0,A02:31},'00632R':{B01:31}}}};
   await page.route('**/bear/report.json*',r=>r.fulfill({json}));
   const cases=[
-    {tab:'stocks',selector:'#list',labels:['參考放空價','目標買回價','停損買回價'],prices:['77.60','76.50～78.70','76.20','80.40']},
-    {tab:'inverse',selector:'#inverse',labels:['參考買入價','目標賣出價','停損賣出價'],prices:['11.27','11.16～11.38','11.40','11.04']}
+    {tab:'stocks',selector:'#list',labels:['參考放空價','目標買回價','停損買回價'],prices:['77.60','76.50～78.70','76.20','80.40'],
+      edges:[
+        {key:'lo',label:'最低',entry:'76.50',target:'75.10',stop:'79.20',gain:'+0.98%',loss:'-4.39%'},
+        {key:'hi',label:'最高',entry:'78.70',target:'77.20',stop:'81.50',gain:'+1.06%',loss:'-4.41%'}
+      ]},
+    {tab:'inverse',selector:'#inverse',labels:['參考買入價','目標賣出價','停損賣出價'],prices:['11.27','11.16～11.38','11.40','11.04'],
+      edges:[
+        {key:'lo',label:'最低',entry:'11.16',target:'11.29',stop:'10.93',gain:'+0.68%',loss:'-2.54%'},
+        {key:'hi',label:'最高',entry:'11.38',target:'11.52',stop:'11.15',gain:'+0.74%',loss:'-2.50%'}
+      ]}
   ];
   await page.goto('/bear/#stocks');
   await expect(page.locator('#overview')).toContainText('歷史快照');
-  for(const {tab,selector,labels,prices} of cases){
+  for(const {tab,selector,labels,prices,edges} of cases){
     await page.locator('[data-tab="'+tab+'"]').click();
     const row=page.locator(selector+' .card');
     const history=row.locator('.price-reference');
     await expect(history).toBeVisible();
     for(const text of ['歷史試算',date,...labels,...prices])await expect(history).toContainText(text);
+    for(const {key,label,entry,target,stop,gain,loss} of edges){
+      const edge=history.locator('[data-edge="'+key+'"]');
+      await expect(edge).toBeVisible();
+      for(const text of [label,entry,target,stop,gain,loss])await expect(edge).toContainText(text);
+    }
     await expect(row.locator('.ba-prices,.ba-plan')).toHaveCount(0);
     await expect(row).not.toContainText('模擬候選');
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
@@ -184,6 +199,14 @@ test('手機跨日保留有日期的放空與反一歷史試算，不能當成�
     await expect(page.locator('#result')).toContainText('只作試算');
     for(const [field,index] of [['entry',0],['target',2],['stop',3]]){
       expect(Number(await page.locator('#'+field).inputValue())).toBe(Number(prices[index]));
+    }
+    for(const {key,entry,target,stop,gain,loss} of edges){
+      await page.locator('#calc [data-fill-edge="'+key+'"]').click();
+      for(const [field,value] of Object.entries({entry,target,stop})){
+        expect(Number(await page.locator('#'+field).inputValue())).toBe(Number(value));
+      }
+      for(const text of ['只作試算',gain,loss])await expect(page.locator('#result')).toContainText(text);
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
     }
   }
   await page.clock.setFixedTime(new Date('2026-12-22T18:16:00+08:00'));

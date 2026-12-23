@@ -124,3 +124,27 @@
   .ref-numbers div {display:flex;justify-content:space-between;align-items:baseline;gap:4px}
 }
 @media (max-width:420px){.price-reference{padding:10px}}
+
+/* Three opening prices, each with its own rounded targets and costed returns. */
+.price-grid{margin-top:10px;color:var(--white);container-type:inline-size}
+.price-grid-table{width:100%;border-collapse:collapse;table-layout:fixed;margin:8px 0;font-variant-numeric:tabular-nums}
+.price-grid-table th,.price-grid-table td{text-align:center;vertical-align:middle;line-height:1.4;padding:7px 1px;border-bottom:1px solid #2c4252;overflow-wrap:anywhere}
+.price-grid-table thead th{font-size:clamp(12px,4.3cqi,14px);color:#bfd0e0;background:#101f2d;font-weight:500}
+.price-grid-table tbody th{font-weight:500}
+.price-grid-table b{display:block;font-size:clamp(15px,6.2cqi,20px);letter-spacing:-.02em}
+.price-grid-table span{display:block;font-size:clamp(12px,4.7cqi,15px);font-weight:600}
+.price-grid-table th span,.price-grid small{color:#bdccdb}
+.price-grid-table tr[data-edge=mid]{background:#21374a}
+.price-grid-table tr[data-edge=mid] th span{color:#a9d9fa}
+.price-grid .ref-plus,.calc-percent .ref-plus{color:var(--teal)}
+.price-grid .ref-minus,.calc-percent .ref-minus{color:var(--rose)}
+.price-grid small{font-size:12px;line-height:1.45}
+#entryEdges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0 16px}
+#entryEdges button{font-size:14px;padding:8px 2px}
+#entryEdges b{display:block;font-size:17px;overflow-wrap:anywhere}
+#entryEdges [aria-pressed=true]{color:var(--teal);background:#113335;border-color:#36776c}
+.calc-percent{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:17px;margin:10px 0 3px}
+@container (max-width:260px){
+ .price-grid-table b{font-size:14px}
+ .price-grid-table thead th,.price-grid-table span{font-size:11px}
+}

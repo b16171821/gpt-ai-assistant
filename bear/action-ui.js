@@ -63,7 +63,40 @@
     return {date,past,entry,etf,names,range,status,summary,method,exit,rr:p.rr,stop:p.stop,target:p.target};
   }
 
-  function pricePanel(ref,row) {
+  const percent=n=>Number.isFinite(n)?(n>0?'+':'')+n.toFixed(2)+'%':'—';
+  function changeText(n){
+    return `<span class="${n>0?'ref-plus':n<0?'ref-minus':'ref-even'}">${percent(n)}</span>`;
+  }
+  function edgeSummary(ref,rows){
+    if(!ref||!rows)return '';
+    return rows.map(x=>`${x.label} ${price(x.entry)} 元｜${ref.names.target} ${price(x.target)}（${percent(x.gain)}），${ref.names.stop} ${price(x.stop)}（${percent(x.loss)}）${x.lots?'':'，僅按一張估算'}`).join('\n')
+      +'\n達標與停損均以進場金額估算，已扣預設成本。'+(ref.etf?'':'券費以年息 6%、10 天估算。');
+  }
+  function edgeTable(ref,rows){
+    if(!ref||!rows)return '';
+    const {names,range}=ref;
+    const anyZero=rows.some(r=>!r.lots);
+    const zero=anyZero?(rows.every(r=>!r.lots)?'預算不足一張，僅按一張估算。':'標 * 的價位僅按一張估算，超過預設預算。'):'';
+    const partial=anyZero&&!rows.every(r=>!r.lots);
+    return `<div class="price-grid">
+      <div class="ref-range"><span>${names.zone}</span><b>${range} 元</b></div>
+      <table class="price-grid-table" aria-label="${names.zone}及預估淨報酬">
+        <thead><tr><th scope="col">${names.entry}</th><th scope="col">${names.target}</th><th scope="col">${names.stop}</th></tr></thead>
+        <tbody>${rows.map(x=>`<tr data-edge="${x.key}">
+          <th scope="row"><b>${price(x.entry)}</b><span>${x.label}${partial&&!x.lots?' *':''}</span></th>
+          <td><b>${price(x.target)}</b>${changeText(x.gain)}</td>
+          <td><b>${price(x.stop)}</b>${changeText(x.loss)}</td>
+        </tr>`).join('')}</tbody>
+      </table>
+      <small>％ 為達標或停損時的預估淨報酬，已扣成本。${zero}</small>
+      <details class="ref-more"><summary>查看未扣成本的報酬</summary>
+        ${rows.map(x=>`<p>${x.label} ${price(x.entry)} 元　達標 ${percent(x.grossGain)}　停損 ${percent(x.grossLoss)}</p>`).join('')}
+        <p>分母為進場金額。預估淨報酬已扣手續費、稅與滑價。${ref.etf?'':'券費以年息 6%、10 天估算。'}實際成交仍可能有落差。</p>
+      </details>
+    </div>`;
+  }
+
+  function pricePanel(ref,row,table) {
     if(!ref)return '';
     const {date,past,entry,etf,names,range,method,exit,stop,target,rr}=ref;
     const field=(label,n,style)=>`<div class="${style}"><dt>${label}</dt><dd>${price(n)}</dd></div>`;
@@ -73,12 +106,12 @@
       `<p class="ref-risk">預設可模擬 0 張。每張停損估損約 ${Math.round(row.plan.oneLotLoss).toLocaleString('zh-TW')} 元，${row.plan.oneLotLoss>2500?'超過預設風險上限 2,500 元。':'超過預設部位上限。'}</p>`:'';
     return `<div class="price-reference ${past?'ref-history':'ba-preview'}">
       <div class="ref-date"><b>${past?'歷史試算 · 僅供回顧':'參考試算 · 未啟動'}</b><span>${date} 收盤</span></div>
-      <dl class="ref-numbers">
+      ${table||`<dl class="ref-numbers">
         ${field(names.entry,entry,'ref-entry')}
         ${field(names.target,target,'ref-target')}
         ${field(names.stop,stop,'ref-stop')}
       </dl>
-      <div class="ref-range"><span>${names.zone}</span><b>${range} 元</b></div>
+      <div class="ref-range"><span>${names.zone}</span><b>${range} 元</b></div>`}
       <p>${explanation}</p>
       ${past?'<p class="ref-alert">這是當時的假設價格，不代表今日行情或實際成交。</p>':''}
       ${reason?`<p>${reason}。</p>`:''}${risk}
@@ -137,7 +170,7 @@
     return `<small class="ba-level">${label} ${price(level)} ${etf ? '點' : '元'}</small>`;
   }
 
-  function render(row, active) {
+  function render(row, active, table) {
     if (!row || typeof row !== 'object') return '';
     const p = row.plan;
     const etf = inverse(row);
@@ -152,7 +185,7 @@
         return `<div class="ba-preview">
           <div class="ba-head"><b>假設試算｜未啟動</b>${reference(row)}</div>
           <p>${why}</p>
-          ${prices(p,etf,row.close)}
+          ${table||prices(p,etf,row.close)}
           <small>僅供推演 · 以收盤價試算淨風報比 ${price(p.rr)}</small>
           <p>次日開盤超出區間就取消。${Number.isSafeInteger(p.hold)?p.hold+" 個交易日未觸價，下一個可交易日開盤退出。":""}</p>
         </div>`;
@@ -168,7 +201,7 @@
       `<p>進場日算第 1 天。若 ${p.hold} 個交易日都沒觸價，下一個可交易日開盤${etf?'賣出':'回補'}。</p>` : '';
     return `<div class="ba-plan">
       <div class="ba-head"><b>次日開盤核價 · 模擬候選</b>${reference(row)}</div>
-      ${prices(p,etf,row.close)}
+      ${table||prices(p,etf,row.close)}
       <small>以收盤價試算淨風報比 ${price(p.rr)}</small>
       <p>${etf ? '只看 00632R 本身的開盤價。' : '先查券源、費率、停券與最後回補日。'}開盤超出區間就取消，${etf ? '不追買' : '不追空'}。</p>
       ${hold}
@@ -197,5 +230,5 @@
       <small>個股須另查券源及回補限制。跳空或鎖住漲跌停時，實際損失可能超過試算。</small>
     </details>`;
   }
-  return Object.freeze({render,overview,examples,labels,priceReference,pricePanel});
+  return Object.freeze({render,overview,examples,labels,priceReference,pricePanel,edgeTable,edgeSummary,changeText});
 });

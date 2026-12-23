@@ -59,10 +59,11 @@ function referenceFor(r){
   return BearAction.priceReference(r,{date:report?.date,verified:readOK,current:active()});
 }
 function planView(r,ref){
-  if(!r.rank)return ref?.past?BearAction.pricePanel(ref,r):BearAction.render(r,active());
+  const table=BearAction.edgeTable(ref,BearLeader.edges(ref,r));
+  if(!r.rank)return ref?.past?BearAction.pricePanel(ref,r,table):BearAction.render(r,active(),table);
   const m=r.rank.full;
   const metric=`<div class="rankMetric"><span>策略十年勝率 <b>${fmt(m.win_rate)}${m.n?'%':''}</b></span><span>${fmt(m.n,0)} 筆</span><span>平均淨報酬 <b class="${m.mean_ret>0?'pos':'up'}">${delta(m.mean_ret)}</b></span></div>`;
-  return (ref?BearAction.pricePanel(ref,r):'<div class="ba-note">沒有完整可核對的價位，暫停試算。</div>')+metric;
+  return (ref?BearAction.pricePanel(ref,r,table):'<div class="ba-note">沒有完整可核對的價位，暫停試算。</div>')+metric;
 }
 function rankPanel(scroll=false) {
   if(!rankings)return;
@@ -436,6 +437,14 @@ function calc(){
   $('targetLabel').textContent=names.target;
   const tied=lastRef && lastRef.etf===etf;
   const past=tied&&(lastRef.past||!active()||lastRef.date!==report?.date);
+  $('entryEdges').hidden=!tied;
+  if(tied){
+    for(const [key,n] of Object.entries({lo:lastRef.plan.lo,mid:lastRef.plan.entry??lastRef.close,hi:lastRef.plan.hi})){
+      const b=$('entryEdges').querySelector('[data-fill-edge="'+key+'"]');
+      b.querySelector('b').textContent=fmt(n);
+      b.setAttribute('aria-pressed',v.entry===n);
+    }
+  }
   if(tied&&lastRef.rank){
     const adj=BearLeader.price(lastRef.plan.policy,lastRef.close,etf,v.entry);
     if(adj){
@@ -446,6 +455,7 @@ function calc(){
   $('origin').textContent=tied?(past?'歷史試算，僅供回顧。':'')+lastRef.code+' · '+lastRef.plan.rule+' · '+lastRef.date+' 收盤帶入，原區間 '+fmt(lastRef.plan.lo)+'～'+fmt(lastRef.plan.hi)+(lastRef.rank?' 元。修改參考價會連動停損與目標，按還原範例可改成自訂。':' 元。修改不會改動燈號。'):'以下是自訂試算，範例數字不代表行情。';
   const p=Bear.size({...v,etf});
   if(!p){$('result').innerHTML='<b class="warn">確認數字與方向</b><p>'+(etf?'反一買進須符合 停損 ＜ 參考價 ＜ 目標。':'個股放空須符合 目標 ＜ 參考價 ＜ 停損。')+'</p>';return;}
+  const out=BearLeader.outcome({...v,etf},p);
   const deviation=v.entry/(lastRef?.close||v.entry)-1;
   const why=[!p.lots?'預算不足一張':'',p.rr<2?'淨風報比不足 2':'',
     !etf && (v.stop/v.entry>1.04+1e-9||v.stop/v.entry<1.01-1e-9)?'停損距離超出 1～4%':'',
@@ -454,6 +464,8 @@ function calc(){
     tied&&!lastRef.rank&&(v.target!==lastRef.plan.target||v.stop!==lastRef.plan.stop)?'已另改目標或停損':'',
     past?'歷史試算，不適用於今日':tied&&!lastRef.ready?'來源未通過今日條件':''].filter(Boolean);
   $('result').innerHTML=`<h2 class="${why.length?'warn':'pos'}">${why.length?'只作試算':'風險預算可容納 '+p.lots+' 張'}</h2>
+    ${out?`<div class="calc-percent"><b>達標 ${BearAction.changeText(out.gain)}</b><b>停損 ${BearAction.changeText(out.loss)}</b></div>
+    <small>${p.lots?'以預算內張數':'超出預算，僅按一張'}試算，已扣成本。分母為進場金額。</small>`:''}
     <p>${why.join('，')||'需另查實際成交條件。'}</p>
     ${metrics([['預算內張數',fmt(p.lots,0)+' 張'],['名目金額',fmt(p.amount,0)],['停損估損',fmt(p.loss,0)],['達標估益',fmt(p.gain,0)],[p.lots?'淨風報比':'一張理論比',fmt(p.rr)],['單筆預算',fmt(v.capital*v.riskPct/100,0)]])}
     <small>每張停損估損 ${fmt(p.oneLotLoss,0)} 元，跳空或軋空可能擴大損失。</small>`;
@@ -481,6 +493,11 @@ function diagram(i) {
 document.addEventListener('click',async e=>{
   const btn=e.target.closest('button');if(!btn)return;
   seen=true;
+  if(btn.dataset.fillEdge&&lastRef){
+    const p=lastRef.plan;
+    $('entry').value={lo:p.lo,mid:p.entry??lastRef.close,hi:p.hi}[btn.dataset.fillEdge];
+    calc();return;
+  }
   if(Object.keys(btn.dataset).some(k=>k.startsWith('rank'))){rankEvent(btn.dataset);return;}
   const {tab:dest,action,code,filter,diagram:d,mode,demo,open}=btn.dataset;
   if(open)tab(open);
@@ -512,6 +529,7 @@ document.addEventListener('click',async e=>{
     `阿波空方研究｜${report.date} ${active()?'收盤':'歷史，暫停判讀'}`,
     `${r.code} ${r.name}　收盤 ${fmt(r.close)}　${r.score}/5 燈`,
     ref?ref.summary:'沒有可核實的完整價位。',
+    BearAction.edgeSummary(ref,BearLeader.edges(ref,r)),
     ref?ref.method+ref.exit+' 淨風報比 '+fmt(ref.rr)+'。':'',
     ref?.past?r.pattern+' · 當時的條件僅供回顧':r.pattern+' · '+r.stage+' · '+r.reason,
     r.rank?'策略十年勝率 '+fmt(r.rank.full.win_rate)+'%，平均淨報酬 '+delta(r.rank.full.mean_ret)+'。':'',
