@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-23 22:21:33",
+    "updatedAt": "2026-12-23 23:12:22",
     "version": "strategy-tracking-v4",
     "activeCount": 71,
     "endedCount": 976,
@@ -10,7 +10,7 @@
     "maxWaitingTradingDays": 15,
     "legacyLocksImported": 343,
     "legacySnapshotStocksImported": 467,
-    "lifecycleHistoriesEvaluated": 1030
+    "lifecycleHistoriesEvaluated": 1045
   },
   "records": [
     {
@@ -5734,8 +5734,8 @@
       "currentProfitPct": 2.6,
       "maxProfitPct": 2.6,
       "result": "",
-      "trackingStatus": "BREAKOUT_CONFIRMED",
-      "trackingStatusText": "突破確認，策略成立",
+      "trackingStatus": "PULLBACK_CONFIRM",
+      "trackingStatusText": "回踩不破，可持續追蹤",
       "originalStrategy": {
         "originalStage": "回踩確認",
         "originalSignal": "回踩買點",
@@ -5773,7 +5773,7 @@
         "closeHeldNeckline": true,
         "inBuyZone": true,
         "aboveBuyZoneHigh": true,
-        "pullbackHeld": false,
+        "pullbackHeld": true,
         "stopBroken": false,
         "nearTarget": false,
         "targetHit": false,
@@ -5787,6 +5787,10 @@
           {
             "date": "2026-12-23",
             "text": "產生主升段安全觀察策略卡；風報比達 2 以上；距離頸線在 0%～5%；停損距離小於 5.5%"
+          },
+          {
+            "date": "2026-12-23",
+            "text": "今日重新出現新觀察訊號，但既有持股仍以原始策略為準。新策略僅供空手者參考。"
           }
         ],
         "manualNote": ""
@@ -5797,7 +5801,7 @@
       "statusHistory": [
         {
           "date": "2026-12-23",
-          "status": "BREAKOUT_CONFIRMED",
+          "status": "PULLBACK_CONFIRM",
           "close": 19.5,
           "latestStatus": {
             "latestClose": 19.5,
@@ -7884,8 +7888,8 @@
       "currentProfitPct": 0.46,
       "maxProfitPct": 0.46,
       "result": "",
-      "trackingStatus": "WAIT_CONFIRM",
-      "trackingStatusText": "接近買點，等待收盤確認",
+      "trackingStatus": "PULLBACK_CONFIRM",
+      "trackingStatusText": "回踩不破，可持續追蹤",
       "originalStrategy": {
         "originalStage": "突破確認",
         "originalSignal": "突破買點",
@@ -7923,7 +7927,7 @@
         "closeHeldNeckline": true,
         "inBuyZone": true,
         "aboveBuyZoneHigh": false,
-        "pullbackHeld": false,
+        "pullbackHeld": true,
         "stopBroken": false,
         "nearTarget": false,
         "targetHit": false,
@@ -7937,6 +7941,10 @@
           {
             "date": "2026-12-23",
             "text": "產生主升段安全觀察策略卡；風報比達 2 以上；距離頸線在 0%～5%；停損距離小於 5.5%"
+          },
+          {
+            "date": "2026-12-23",
+            "text": "今日重新出現新觀察訊號，但既有持股仍以原始策略為準。新策略僅供空手者參考。"
           }
         ],
         "manualNote": ""
@@ -7947,7 +7955,7 @@
       "statusHistory": [
         {
           "date": "2026-12-23",
-          "status": "WAIT_CONFIRM",
+          "status": "PULLBACK_CONFIRM",
           "close": 285.0,
           "latestStatus": {
             "latestClose": 285.0,
@@ -9408,8 +9416,8 @@
       "currentProfitPct": -0.45,
       "maxProfitPct": -0.45,
       "result": "",
-      "trackingStatus": "WAIT_CONFIRM",
-      "trackingStatusText": "接近買點，等待收盤確認",
+      "trackingStatus": "PULLBACK_CONFIRM",
+      "trackingStatusText": "回踩不破，可持續追蹤",
       "originalStrategy": {
         "originalStage": "突破確認",
         "originalSignal": "突破買點",
@@ -9447,7 +9455,7 @@
         "closeHeldNeckline": true,
         "inBuyZone": true,
         "aboveBuyZoneHigh": false,
-        "pullbackHeld": false,
+        "pullbackHeld": true,
         "stopBroken": false,
         "nearTarget": false,
         "targetHit": false,
@@ -9461,6 +9469,10 @@
           {
             "date": "2026-12-23",
             "text": "產生主升段安全觀察策略卡；風報比達 2 以上；距離頸線在 0%～5%；停損距離小於 5.5%"
+          },
+          {
+            "date": "2026-12-23",
+            "text": "今日重新出現新觀察訊號，但既有持股仍以原始策略為準。新策略僅供空手者參考。"
           }
         ],
         "manualNote": ""
@@ -9471,7 +9483,7 @@
       "statusHistory": [
         {
           "date": "2026-12-23",
-          "status": "WAIT_CONFIRM",
+          "status": "PULLBACK_CONFIRM",
           "close": 387.0,
           "latestStatus": {
             "latestClose": 387.0,
@@ -10156,8 +10168,8 @@
       "currentProfitPct": -0.09,
       "maxProfitPct": -0.09,
       "result": "",
-      "trackingStatus": "WAIT_CONFIRM",
-      "trackingStatusText": "接近買點，等待收盤確認",
+      "trackingStatus": "PULLBACK_CONFIRM",
+      "trackingStatusText": "回踩不破，可持續追蹤",
       "originalStrategy": {
         "originalStage": "突破確認",
         "originalSignal": "突破買點",
@@ -10195,7 +10207,7 @@
         "closeHeldNeckline": true,
         "inBuyZone": true,
         "aboveBuyZoneHigh": false,
-        "pullbackHeld": false,
+        "pullbackHeld": true,
         "stopBroken": false,
         "nearTarget": false,
         "targetHit": false,
@@ -10209,6 +10221,10 @@
           {
             "date": "2026-12-23",
             "text": "產生主升段安全觀察策略卡；風報比達 2 以上；距離頸線在 0%～5%；停損距離小於 5.5%"
+          },
+          {
+            "date": "2026-12-23",
+            "text": "今日重新出現新觀察訊號，但既有持股仍以原始策略為準。新策略僅供空手者參考。"
           }
         ],
         "manualNote": ""
@@ -10219,7 +10235,7 @@
       "statusHistory": [
         {
           "date": "2026-12-23",
-          "status": "WAIT_CONFIRM",
+          "status": "PULLBACK_CONFIRM",
           "close": 396.0,
           "latestStatus": {
             "latestClose": 396.0,
@@ -11580,8 +11596,8 @@
       "currentProfitPct": 0.36,
       "maxProfitPct": 0.36,
       "result": "",
-      "trackingStatus": "WAIT_CONFIRM",
-      "trackingStatusText": "接近買點，等待收盤確認",
+      "trackingStatus": "PULLBACK_CONFIRM",
+      "trackingStatusText": "回踩不破，可持續追蹤",
       "originalStrategy": {
         "originalStage": "突破確認",
         "originalSignal": "突破買點",
@@ -11619,7 +11635,7 @@
         "closeHeldNeckline": true,
         "inBuyZone": true,
         "aboveBuyZoneHigh": false,
-        "pullbackHeld": false,
+        "pullbackHeld": true,
         "stopBroken": false,
         "nearTarget": false,
         "targetHit": false,
@@ -11633,6 +11649,10 @@
           {
             "date": "2026-12-23",
             "text": "產生主升段安全觀察策略卡；風報比達 2 以上；距離頸線在 0%～5%；停損距離小於 5.5%"
+          },
+          {
+            "date": "2026-12-23",
+            "text": "今日重新出現新觀察訊號，但既有持股仍以原始策略為準。新策略僅供空手者參考。"
           }
         ],
         "manualNote": ""
@@ -11643,7 +11663,7 @@
       "statusHistory": [
         {
           "date": "2026-12-23",
-          "status": "WAIT_CONFIRM",
+          "status": "PULLBACK_CONFIRM",
           "close": 137.0,
           "latestStatus": {
             "latestClose": 137.0,
