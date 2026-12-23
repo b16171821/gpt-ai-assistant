@@ -93,6 +93,10 @@ jobs:
           git merge --ff-only origin/main
           cp "$BEAR_TEMP/bear/report.json" bear/report.json
           git add -- bear/report.json
+          if [ -s bear/short-history.json ]; then
+            python bear/shortlist.py bear/report.json bear/short-history.json bear/shortlist.json
+            git add -- bear/shortlist.json
+          fi
           if [ -d "$BEAR_TEMP/bear/shape-log" ]; then
             mkdir -p bear/shape-log
             cp "$BEAR_TEMP/bear/shape-log/"*.json bear/shape-log/

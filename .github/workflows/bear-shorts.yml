@@ -1,0 +1,117 @@
+name: Per-stock short history
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/bear-shorts.yml'
+      - 'bear/short_patterns.py'
+      - 'bear/short_history.py'
+      - 'bear/shortlist.py'
+      - 'bear/simulator.py'
+      - 'bear/rules.py'
+      - 'bear/history.py'
+      - 'bear/test_short_history.py'
+      - 'bear/test_short_patterns.py'
+concurrency:
+  group: per-stock-shorts
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  inputs:
+    if: github.ref == 'refs/heads/main'
+    strategy:
+      fail-fast: false
+      matrix:
+        source: [benchmark, history]
+    runs-on: ubuntu-latest
+    timeout-minutes: 38
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - if: matrix.source == 'history'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 9ca3bd2bfe40bf367183b378979d01f54ac57fdc
+          path: stock-universe
+          sparse-checkout: data/latest.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        id: cache
+        with:
+          key: apo-20161223-20261222-v1-${{ matrix.source }}-${{ hashFiles(format('bear/{0}.py',matrix.source)) }}
+          path: .research/${{ matrix.source }}
+      - if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          python -m pip install -q pandas numpy requests 'yfinance>=0.2.54,<2'
+          if [ "${{ matrix.source }}" = "benchmark" ]; then
+            python bear/benchmark.py .research/benchmark
+          else
+            # The reference membership is fixed even when data/latest.json changes.
+            cp stock-universe/data/latest.json data/latest.json
+            python bear/history.py --out "$RUNNER_TEMP/bear-history"
+            mkdir -p .research
+            mv "$RUNNER_TEMP/bear-history" .research/history
+            python -c 'import json; d=json.load(open(".research/history/summary.json")); print({s:d["symbols"].get(s,d["failed"].get(s)) for s in ("00632R.TW","0050.TW","^TWII")}); assert "00632R.TW" in d["symbols"] and d["written"]>1000'
+          fi
+  study:
+    needs: inputs
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: main
+          fetch-depth: 2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          fail-on-cache-miss: true
+          key: apo-20161223-20261222-v1-history-${{ hashFiles('bear/history.py') }}
+          path: .research/history
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          fail-on-cache-miss: true
+          key: apo-20161223-20261222-v1-benchmark-${{ hashFiles('bear/benchmark.py') }}
+          path: .research/benchmark
+      - name: Validate simulator and screen
+        run: |
+          python -m pip install -q -r requirements.txt
+          python -m unittest discover -s bear -p 'test_*.py'
+          node --test bear/*.node.cjs
+      - name: Compute per-stock net win rates on the fixed ten-year window
+        run: python -u bear/short_history.py .research
+      - name: Refresh candidates from the most recently verified close
+        run: |
+          git fetch origin main
+          git diff --quiet HEAD origin/main -- bear/short_patterns.py bear/short_history.py bear/shortlist.py bear/short-history.json bear/short-trades.csv.gz bear/shortlist.json bear/simulator.py bear/rules.py bear/history.py bear/replay.py .github/workflows/bear-shorts.yml || exit 1
+          git merge --ff-only origin/main
+          python bear/shortlist.py bear/report.json bear/short-history.json bear/shortlist.json
+          git add -- bear/short-history.json bear/short-trades.csv.gz bear/shortlist.json
+          if ! git diff --cached --quiet; then
+            git config user.name github-actions
+            git config user.email actions@github.com
+            git commit -m "Publish costed per-stock history and ranked bearish candidates"
+            for attempt in 1 2 3; do
+              if git push origin HEAD:main; then exit 0; fi
+              sleep 5
+              git fetch origin main
+              git diff --quiet HEAD^ origin/main -- bear/short_patterns.py bear/short_history.py bear/shortlist.py bear/short-history.json bear/short-trades.csv.gz bear/shortlist.json bear/simulator.py bear/rules.py bear/history.py bear/replay.py .github/workflows/bear-shorts.yml bear/report.json || exit 1
+              git rebase origin/main
+            done
+            exit 1
+          fi

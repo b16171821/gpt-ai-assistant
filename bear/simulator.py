@@ -82,7 +82,7 @@ def _exit(o, h, l, stop, target, etf, due):
     return None, None
 
 
-def simulate(frame, signals, *, symbol, etf=False, slip=0.0005, audit=None):
+def simulate(frame, signals, *, symbol, etf=False, slip=0.0005, audit=None, single_lot=False):
     """Return completed hypothetical trades only, in chronological order.
 
     'i' is a positional index. 'lo', 'hi', 'stop', 'target' are nominal
@@ -133,6 +133,12 @@ def simulate(frame, signals, *, symbol, etf=False, slip=0.0005, audit=None):
         stop, target = float(signal['stop']), float(signal['target'])
         hold, minimum = int(signal['hold']), float(signal['min_rr'])
         plan = size(entry, stop, target, etf=etf, slip=slip)
+        if single_lot and plan['rr'] is not None:
+            # Per-symbol research normalises each trade to exactly one lot,
+            # independent of the account-size illustration on the calculator.
+            loss = -_settle(entry, stop, LOT, etf, slip, 10)['net']
+            gain = _settle(entry, target, LOT, etf, slip, 10)['net']
+            plan = dict(lots=1, rr=gain/loss, loss=loss, gain=gain)
         if not plan['lots']:
             count('size_or_geometry')
             continue
