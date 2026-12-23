@@ -41,3 +41,20 @@ class TestMeasured(unittest.TestCase):
         self.assertFalse(summary['qualified'])
         self.assertIsNone(summary['example'])
 
+
+    def test_candles_split_observed_history_from_later_outcome(self):
+        from shape_study import candle_window
+        f = pd.DataFrame(dict(date=['2024-01-02','2024-01-03','2024-01-04','2024-01-05'],
+                              dividends=[0,0,0,0], splits=[0,0,0,0]))
+        for k in ('open','high','low','close'):
+            f[k]=f['raw_'+k]=[40,39,38,37]
+        f['adjclose']=[39,39,38,37]
+        t=dict(entry_date='2024-01-04',exit_date='2024-01-05',entry=38)
+        d = candle_window(f,t,1,3,False)
+        self.assertEqual(d['before'],[['2024-01-02',39,39,39,39],['2024-01-03',39,39,39,39]])
+        self.assertEqual(d['after'][0][1],38)
+        self.assertFalse(d['actions'])
+        f.loc[3,'raw_low']=22
+        self.assertEqual(candle_window(f,t,1,3,False)['before'],d['before'])
+        with self.assertRaises(ValueError):
+            candle_window(f,dict(t,entry=44),1,3,False)

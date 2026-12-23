@@ -103,9 +103,9 @@ jobs:
       - name: Publish only derived statistics and closed simulations
         run: |
           git fetch origin main
-          git diff --quiet HEAD origin/main -- bear/shape_study.py bear/shape_stock.py bear/shape_etf.py bear/test_shape_stock.py bear/test_shape_etf.py bear/test_shape_study.py .github/workflows/bear-shapes.yml bear/replay.py bear/decade.py bear/rules.py bear/simulator.py bear/history.py bear/benchmark.py bear/inverse_history.py bear/shapes.json bear/shape-trades.csv.gz || exit 1
+          git diff --quiet HEAD origin/main -- bear/shape_study.py bear/shape_stock.py bear/shape_etf.py bear/test_shape_stock.py bear/test_shape_etf.py bear/test_shape_study.py .github/workflows/bear-shapes.yml bear/replay.py bear/decade.py bear/rules.py bear/simulator.py bear/history.py bear/benchmark.py bear/inverse_history.py bear/shapes.json bear/shape-trades.csv.gz bear/shape-bars || exit 1
           git merge --ff-only origin/main
-          git add -- bear/shapes.json bear/shape-trades.csv.gz
+          git add -- bear/shapes.json bear/shape-trades.csv.gz bear/shape-bars
           if ! git diff --cached --quiet; then
             git config user.name github-actions
             git config user.email actions@github.com
@@ -114,7 +114,7 @@ jobs:
               if git push origin HEAD:main; then exit 0; fi
               sleep 5
               git fetch origin main
-              git diff --quiet HEAD^ origin/main -- bear/shape_study.py bear/shape_stock.py bear/shape_etf.py bear/test_shape_stock.py bear/test_shape_etf.py bear/test_shape_study.py .github/workflows/bear-shapes.yml bear/replay.py bear/decade.py bear/rules.py bear/simulator.py bear/history.py bear/benchmark.py bear/inverse_history.py bear/shapes.json bear/shape-trades.csv.gz || exit 1
+              git diff --quiet HEAD^ origin/main -- bear/shape_study.py bear/shape_stock.py bear/shape_etf.py bear/test_shape_stock.py bear/test_shape_etf.py bear/test_shape_study.py .github/workflows/bear-shapes.yml bear/replay.py bear/decade.py bear/rules.py bear/simulator.py bear/history.py bear/benchmark.py bear/inverse_history.py bear/shapes.json bear/shape-trades.csv.gz bear/shape-bars || exit 1
               git rebase origin/main
             done
             exit 1

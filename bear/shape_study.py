@@ -6,6 +6,7 @@ from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
 import json
 import math
+import numpy as np
 from pathlib import Path
 import sys
 import pandas as pd
@@ -13,7 +14,7 @@ import pandas as pd
 import decade as dec
 import replay
 from rules import prices, tick
-from simulator import simulate, size
+from simulator import simulate
 import shape_stock
 import shape_etf
 
@@ -63,6 +64,47 @@ def daily(f, m, etf=False):
     return out
 
 
+def candle_window(f, t, signal, end, etf):
+    """Use only trailing history for the formation. Keep outcomes separate.
+    Stock candles left of the signal are rebased to the signal close so an
+    ex-dividend step cannot masquerade as a technical breakdown. Subsequent
+    candles show actual nominal quotes; annotate distributions explicitly.
+    """
+    start = max(0,signal - (25 if etf else 44))
+    pre = f.iloc[start:signal+1]
+    close = pre.raw_close.iloc[-1]
+    scale = (pre.adjclose / pre.close * (close / pre.adjclose.iloc[-1])).to_numpy()
+    prior = pre[['open','high','low','close']].to_numpy(float)*scale[:,None]
+    post = f.iloc[signal+1:end+1]
+    following = post[['raw_open','raw_high','raw_low','raw_close']].to_numpy(float)
+    if not len(post) or post.date.iloc[0]!=t['entry_date'] or post.date.iloc[-1]!=t['exit_date']:
+        raise ValueError('misaligned chart')
+    if abs(following[0,0]-t['entry'])>.0002:
+        raise ValueError('opening print mismatch')
+    def pack(dates,values):
+        if not (np.isfinite(values).all() and (values>0).all()):
+            raise ValueError('bad chart bars')
+        return [[str(d),*row] for d,row in zip(dates,np.round(values,4).tolist())]
+    return dict(before=pack(pre.date,prior),after=pack(post.date,following),
+                actions=bool((post.dividends!=0).any() or (post.splits!=0).any()))
+
+
+def pages(folder, key, rows, page_size=20):
+    folder.mkdir(exist_ok=True)
+    for file in folder.glob(key+'-*.json'):
+        file.unlink()
+    records = sorted(rows, key=lambda t:(t['entry_date'],t['symbol']),reverse=True)
+    fields = ('symbol','signal_date','entry_date','exit_date','level','reference',
+              'entry','stop','target','lo','hi','lots','exit','reason','ret','net','hold','rr',
+              'fees','slippage','borrow_cost','tax','before','after','actions')
+    for i in range(0,len(records),page_size):
+        batch = [{k:t[k] for k in fields} for t in records[i:i+page_size]]
+        pack = dict(key=key,offset=i,total=len(records),trades=batch)
+        (folder/(key+'-'+str(i//page_size)+'.json')).write_text(
+            json.dumps(dec.tidy(pack),allow_nan=False,separators=(',',':'))+'\n', encoding='utf-8')
+    return len(records)
+
+
 def run_one(ticker):
     etf = ticker == '00632R.TW'
     f = (dec.inverse(dec.DATA/'inverse_history/inverse.csv') if etf
@@ -95,6 +137,9 @@ def run_one(ticker):
                 p = lookup[t['signal_date']]
                 t['level'] = p['level']
                 t['reference'] = p['entry']
+                if rr == 2:
+                    end = int(np.searchsorted(dates,t['exit_date']))
+                    t.update(candle_window(f,t,p['i'],end,etf))
                 assert t['signal_date'] < t['entry_date'] <= t['exit_date']
                 assert t['rr'] >= rr and t['lo'] <= t['entry'] <= t['hi']
             res[(key, rr)] = (trades, audit)
@@ -143,6 +188,9 @@ def main(folder):
             result = summarize(key, rr, logs[k], audit[k])
             if rr == 2:
                 results[key] = result
+                result['recordCount'] = pages(ROOT/'shape-bars', key, logs[k])
+                if result['recordCount']!=result['full']['n']:
+                    raise ValueError('chart coverage')
                 results[key]['controls'] = []
             else:
                 results[key]['controls'].append(result)
@@ -150,7 +198,7 @@ def main(folder):
             print(key, rr, a['n'], a['win_rate'], a['mean_ret'], a['stress'], result['test']['mean_ret'], result['qualified'])
     if not all(any(r['audit'].get('signals') for r in results.values() if r['side']==s) for s in ('etf','stock')):
         raise ValueError('No setups. Inspect coverage.')
-    data = dict(version=1, from_date=dec.CUTS[0], to_date=dec.END, stocks=len(symbols),
+    data = dict(version=1, charts=1, pageSize=20, from_date=dec.CUTS[0], to_date=dec.END, stocks=len(symbols),
                 sessions=len(sessions), gaps=gaps, results=results)
     replay.archive({key+'-R'+str(rr):v for (key,rr),v in logs.items()}, 'shape-trades.csv.gz')
     (ROOT/'shapes.json').write_text(json.dumps(dec.tidy(data), ensure_ascii=False,
