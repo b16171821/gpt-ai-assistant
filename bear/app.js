@@ -33,12 +33,15 @@ function valid(r) {
       /^\d{4}$/.test(s.code) && s.lights?.length===5 && Number.isFinite(s.close));
 }
 async function read() {
-  // A token-driven data commit may reach raw GitHub before Pages rebuilds.
-  const remote=raw+'bear/report.json';
-  let r=await get(remote).catch(()=>null);
-  if(!valid(r) || !BearModel.tradeWindow(r.date)){
-    const site=await get('report.json').catch(()=>null);
-    if(valid(site) && (!valid(r)||site.date>=r.date)) r=site;
+  // The two mirrors may have different versions for the same date.
+  // Prefer a complete same-origin report, never splice two snapshots.
+  const charted=v=>valid(v)&&v.experiments?.asOf===v.date&&
+    v.experiments.shapeVersion===1&&Object.keys(v.experiments.shapeCharts||{}).length>0;
+  let r=await get('report.json').catch(()=>null);
+  if(!charted(r)||!BearModel.tradeWindow(r.date)){
+    const remote=await get(raw+'bear/report.json').catch(()=>null);
+    if(valid(remote)&&(!valid(r)||remote.date>r.date||
+        (remote.date===r.date&&!charted(r)&&charted(remote))))r=remote;
   }
   if(valid(r))return r;
   let fallback=await get('../data/latest.json').catch(()=>get(raw+'data/latest.json'));
@@ -355,7 +358,7 @@ function spark(a){
     <polygon points="10,86 ${line} 350,86" fill="#5fe4c50c"/>
     <polyline points="${line}" fill="none" stroke="#65dfcf" stroke-width="2.3" stroke-linejoin="round"/>
     <circle cx="350" cy="${points.at(-1)[1]}" fill="#5fe4c5" r="4"/></svg>
-    <small>近 ${a.length} 日收盤走勢 · 以最新收盤為基準</small>`;
+    <small>缺少完整開高低收，僅顯示近 ${a.length} 日收盤折線。</small>`;
 }
 function card(r,track=false) {
   const key=r.code,captions=names(r),signal=active()&&r.ready,saved=watch[key];

@@ -168,3 +168,23 @@ test('型態回放可隱藏與重看交易點，再換到下一筆',async({page}
   await expect(svg).toHaveAttribute('aria-label',new RegExp(trades[1].exit_date));
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 });
+
+test('同一收盤日的兩份快照，保留含真實開高低收的版本',async({page})=>{
+  await page.clock.setFixedTime(new Date('2026-12-23T18:16:00+08:00'));
+  const old=report(),fresh=report();
+  delete old.experiments.shapeVersion;
+  delete old.experiments.shapes;
+  fresh.experiments.shapeCharts={'1319':[['2026-12-22',41.5,42,40.5,41],[day,41,41.1,39.8,40]]};
+  const remote='https://raw.githubusercontent.com/';
+  for(const sameOrigin of [true,false]){
+    await page.route('**/bear/report.json*',r=>r.fulfill({json:r.request().url().startsWith(remote)===sameOrigin?old:fresh,
+        headers:{'access-control-allow-origin':'*'}}));
+    await page.goto('/bear/?code=1319#stocks');
+    const chart=page.locator('#list .shape-chart');
+    await expect(chart).toBeVisible();
+    await expect(chart.locator('[data-bar]')).toHaveCount(2);
+    await expect(chart.locator('[data-point]')).toHaveCount(0);
+    await expect(page.locator('#list .spark')).toHaveCount(0);
+    await page.unroute('**/bear/report.json*');
+  }
+});
