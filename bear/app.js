@@ -301,6 +301,7 @@ function studyHint(){
 async function load() {
   if($('refresh').disabled)return;
   if(!study)loadStudy();
+  ShapeView.init();
   if(!rankings||!gapData||!breadth)loadRanks();
 
   $('refresh').disabled=true;$('refresh').textContent='核對中…';
@@ -314,7 +315,7 @@ async function load() {
 
   } catch {readOK=false;}
   $('refresh').disabled=false;$('refresh').textContent='重新掃描';
-  display();
+  display();ShapeView.refreshDates();
 }
 function summary() {
   if(!report) {
@@ -359,6 +360,7 @@ function spark(a){
 function card(r,track=false) {
   const key=r.code,captions=names(r),signal=active()&&r.ready,saved=watch[key];
   const reference=referenceFor(r);
+  const candles=ShapeView.live(r,reference);
   const stamp=!active()?'歷史回顧':signal?(r.etf?'等次日驗價':'待查券源'):r.stage;
   const lamps=r.lights.map((l,i)=>`<span class="lamp ${l.pass?'pass':l.pass===null?'unknown':''}" aria-label="${captions[i]} ${l.pass?'通過':l.pass===null?'未核實':'未通過'}"><i></i>${captions[i]}</span>`).join('');
   const detail=r.lights.map((l,i)=>`<div class="rule"><b class="${l.pass?'pos':l.pass===null?'warn':''}">${captions[i]} · ${l.pass?'通過':l.pass===null?'未核實':'未過'}</b>${esc(l.detail)}</div>`).join('');
@@ -372,7 +374,7 @@ function card(r,track=false) {
     ${r.rank||reference?.past||r.captions&&active()&&!signal?'':`<p>${esc(checkList)}</p>`}
     ${planView(r,reference)}
     ${active()&&r.plan.rule==='S4'&&r.plan.lo?`<details class="compareExit"><summary>比較兩日近目標 · 事後研究</summary><p>沿用上方試算賣出區間與停損，將買回目標改為 ${fmt(BearPlans.tick(r.close*.975,false,false))} 元。進場算第 1 天，兩天未觸價則在下一個可交易日開盤回補。此變體放寬風報比，無進場訊號。</p></details>`:''}
-    <details ${r.etf?'open':''}><summary>逐燈依據${r.trace?.length?'與走勢':''}</summary>${spark(r.trace)}${detail}</details>
+    <details ${r.etf||initialCode===key?'open':''}><summary>逐燈依據${candles?'與 K 線':r.trace?.length?'與走勢':''}</summary>${candles||spark(r.trace)}${detail}</details>
     <div class="actions">${yahoo(r)}<button data-action="watch" data-code="${key}" data-mode="${r.plan.rule}">${saved?'移除追蹤':'＋ 追蹤'}</button>
     ${reference?`<button data-action="calc" data-code="${key}" data-mode="${r.plan.rule}">${reference.past?'帶入歷史試算':'帶入試算'}</button>`:''}<button data-action="copy" data-code="${key}" data-mode="${r.plan.rule}">複製分析</button></div>
   </article>`;
@@ -411,13 +413,13 @@ function extra() {
   }).join(''):'<div class="empty"><b>還沒有追蹤標的</b><p>在個股或反一卡片按「＋ 追蹤」，就能保留當時的燈號與收盤。</p></div>';
 }
 function display(){
-  summary();studyHint();list();extra();calc();
+  summary();studyHint();list();extra();calc();ShapeView.paint();
   const open=$('lesson').querySelector('details')?.open;
   $('lesson').innerHTML=BearAction.overview(report,active());
   if(open)$('lesson').querySelector('details').open=true;
 }
 function tab(name) {
-  if(!['stocks','inverse','calc','watch','study','rank'].includes(name))return;
+  if(!['stocks','inverse','calc','watch','study','rank','patterns'].includes(name))return;
   document.querySelector('main').classList.toggle('show-rank',name==='rank');
   $('lesson').hidden=!['stocks','inverse'].includes(name);
   if(location.hash!=='#'+name)history.replaceState(null,'','#'+name);
@@ -425,6 +427,8 @@ function tab(name) {
     const on=name===btn.dataset.tab;
     btn.setAttribute('aria-pressed',on);$(btn.dataset.tab).hidden=!on;
   });
+  document.querySelector('main').classList.toggle('show-patterns',name==='patterns');
+  if(name==='patterns')ShapeView.paint();
   if(seen)document.querySelector('nav').scrollIntoView();
 }
 function calc(){
@@ -462,7 +466,7 @@ function calc(){
     [v.entry,v.target,v.stop].some(n=>BearPlans.tick(n,etf)!==n)?'價格不符合升降單位':'',
     tied&&(v.entry<lastRef.plan.lo||v.entry>lastRef.plan.hi||(!lastRef.rank&&Math.abs(deviation)>.01+1e-9))?'開盤超出區間，取消':'',
     tied&&!lastRef.rank&&(v.target!==lastRef.plan.target||v.stop!==lastRef.plan.stop)?'已另改目標或停損':'',
-    past?'歷史試算，不適用於今日':tied&&!lastRef.ready?'來源未通過今日條件':''].filter(Boolean);
+    past?'歷史試算，不適用於今日':tied&&lastRef.shape?'型態回顧，未啟動交易':tied&&!lastRef.ready?'來源未通過今日條件':''].filter(Boolean);
   $('result').innerHTML=`<h2 class="${why.length?'warn':'pos'}">${why.length?'只作試算':'風險預算可容納 '+p.lots+' 張'}</h2>
     ${out?`<div class="calc-percent"><b>達標 ${BearAction.changeText(out.gain)}</b><b>停損 ${BearAction.changeText(out.loss)}</b></div>
     <small>${p.lots?'以預算內張數':'超出預算，僅按一張'}試算，已扣成本。分母為進場金額。</small>`:''}
@@ -493,6 +497,7 @@ function diagram(i) {
 document.addEventListener('click',async e=>{
   const btn=e.target.closest('button');if(!btn)return;
   seen=true;
+  if(ShapeView.event(btn))return;
   if(btn.dataset.fillEdge&&lastRef){
     const p=lastRef.plan;
     $('entry').value={lo:p.lo,mid:p.entry??lastRef.close,hi:p.hi}[btn.dataset.fillEdge];

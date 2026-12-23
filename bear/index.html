@@ -15,11 +15,14 @@
 <link rel="stylesheet" href="rank-ui.css?v=44">
 <script defer src="leader.js?v=44"></script>
 <script defer src="rank-ui.js?v=44"></script>
-<script defer src="app.js?v=44"></script>
+<link rel="stylesheet" href="shape-ui.css?v=50">
+<script defer src="shape-chart.js?v=50"></script>
+<script defer src="shape-ui.js?v=50"></script>
+<script defer src="app.js?v=50"></script>
 </head>
 <body>
 <header><div class="wrap top">
-<div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#5fe4c5"/><path d="M7 10l7 7 6-4 9 12M21 25h8v-8" stroke="#09272c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg><div><h1>阿波五燈</h1><small>主跌段觀察　4.3</small></div></div>
+<div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#5fe4c5"/><path d="M7 10l7 7 6-4 9 12M21 25h8v-8" stroke="#09272c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg><div><h1>阿波五燈</h1><small>主跌段觀察　5.0</small></div></div>
 <div class="row"><a class="plain" href="../index.html">主升段 ↗</a><button id="refresh" class="primary">重新掃描</button></div>
 </div></header>
 <main class="wrap">
@@ -27,10 +30,11 @@
   <section id="overview" class="hero" aria-live="polite"><h2>核對收盤行情中…</h2></section>
   <div id="studyHint" class="studyHint" hidden></div>
   <nav aria-label="研究功能">
-    <button data-tab="stocks" aria-pressed="true">個股</button><button data-tab="inverse">反一</button><button data-tab="rank">勝率榜</button><button data-tab="calc">試算</button><button data-tab="watch">追蹤<span id="nwatch"></span></button>
+    <button data-tab="stocks" aria-pressed="true">個股</button><button data-tab="inverse">反一</button><button data-tab="patterns">型態學</button><button data-tab="rank">勝率榜</button><button data-tab="calc">試算</button><button data-tab="watch">追蹤<span id="nwatch"></span></button>
     <button data-tab="study">前版回測</button>
   </nav>
   <div id="lesson"></div>
+  <section id="patterns" hidden><p class="empty">正在讀取型態與逐筆 K 線…</p></section>
   <section id="rank" hidden>
     <div id="regimeSwitch" hidden>
       <button data-rank-scope="all">全部排名</button><button data-rank-scope="main">每日掃描</button>
