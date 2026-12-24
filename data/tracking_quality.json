@@ -2,7 +2,7 @@
   "meta": {
     "version": "quality-v1",
     "initializedAt": "2026-09-23T02:12:44.245Z",
-    "updatedAt": "2026-12-24T03:03:46.552Z",
+    "updatedAt": "2026-12-24T14:25:45.464Z",
     "policy": "建立時固定資格；歷史回算另列，不以今日條件篩選過去輸贏。"
   },
   "records": {
@@ -30714,6 +30714,714 @@
       "exclusionReasons": [
         "安全分未達 85",
         "建立時僅供觀察",
+        "建立時不開放進場",
+        "歷史回補"
+      ]
+    },
+    "台股:1294:2026-12-24": {
+      "version": "quality-v1",
+      "basis": "RECORDED_AT_CREATION",
+      "firstSignalDate": "2026-12-24",
+      "eligible": false,
+      "originalMarketRegime": "NO_DATA",
+      "effectiveAtCreation": false,
+      "metrics": {
+        "expectedProfitPercent": 21.274450494051216,
+        "stopLossDistancePercent": 0,
+        "distanceToNecklinePercent": 3.359683794466395,
+        "safetyScore": 60,
+        "riskReward": 2.5,
+        "targetProgressPercent": 86.96375124709012,
+        "highQualityTracking": false,
+        "highPriority": false,
+        "lowQuality": false,
+        "reasons": [
+          "安全分未達 85",
+          "停損距離不在 0%～5.5%",
+          "原始價位不完整或無效"
+        ],
+        "entry": 49.59
+      },
+      "exclusionReasons": [
+        "安全分未達 85",
+        "停損距離不在 0%～5.5%",
+        "原始價位不完整或無效",
+        "建立時僅供觀察",
+        "建立時尚未確認有效策略",
+        "建立時不開放進場",
+        "歷史回補"
+      ]
+    },
+    "台股:1432:2026-12-24": {
+      "version": "quality-v1",
+      "basis": "RECORDED_AT_CREATION",
+      "firstSignalDate": "2026-12-24",
+      "eligible": false,
+      "originalMarketRegime": "NO_DATA",
+      "effectiveAtCreation": false,
+      "metrics": {
+        "expectedProfitPercent": 15.815602836879423,
+        "stopLossDistancePercent": 1.985815602836875,
+        "distanceToNecklinePercent": 0.7092198581560258,
+        "safetyScore": 60,
+        "riskReward": 4.4,
+        "targetProgressPercent": 86.95652173913044,
+        "highQualityTracking": false,
+        "highPriority": false,
+        "lowQuality": false,
+        "reasons": [
+          "安全分未達 85"
+        ],
+        "entry": 14.1
+      },
+      "exclusionReasons": [
+        "安全分未達 85",
+        "建立時僅供觀察",
+        "建立時尚未確認有效策略",
+        "建立時不開放進場",
+        "歷史回補"
+      ]
+    },
+    "台股:1732:2026-12-24": {
+      "version": "quality-v1",
+      "basis": "RECORDED_AT_CREATION",
+      "firstSignalDate": "2026-12-24",
+      "eligible": false,
+      "originalMarketRegime": "NO_DATA",
+      "effectiveAtCreation": false,
+      "metrics": {
+        "expectedProfitPercent": 21.82978723404255,
+        "stopLossDistancePercent": 1.9999999999999951,
+        "distanceToNecklinePercent": 5.957446808510633,
+        "safetyScore": 60,
+        "riskReward": 1.78,
+        "targetProgressPercent": 88.36884387006637,
+        "highQualityTracking": false,
+        "highPriority": false,
+        "lowQuality": true,
+        "reasons": [
+          "安全分未達 85",
+          "風報比未達 2",
+          "收盤延伸在頸線之上超過 5%"
+        ],
+        "entry": 23.5
+      },
+      "exclusionReasons": [
+        "安全分未達 85",
+        "風報比未達 2",
+        "收盤延伸在頸線之上超過 5%",
+        "建立時僅供觀察",
+        "建立時尚未確認有效策略",
+        "建立時不開放進場",
+        "歷史回補"
+      ]
+    },
+    "台股:1760:2026-12-24": {
+      "version": "quality-v1",
+      "basis": "RECORDED_AT_CREATION",
+      "firstSignalDate": "2026-12-24",
+      "eligible": false,
+      "originalMarketRegime": "NO_DATA",
+      "effectiveAtCreation": false,
+      "metrics": {
+        "expectedProfitPercent": 15.863377609108156,
+        "stopLossDistancePercent": 1.9924098671726835,
+        "distanceToNecklinePercent": 0.7590132827324451,
+        "safetyScore": 60,
+        "riskReward": 4.33,
+        "targetProgressPercent": 87.78250900753358,
+        "highQualityTracking": false,
+        "highPriority": false,
+        "lowQuality": false,
+        "reasons": [
+          "安全分未達 85"
+        ],
+        "entry": 52.7
+      },
+      "exclusionReasons": [
+        "安全分未達 85",
+        "建立時僅供觀察",
+        "建立時尚未確認有效策略",
+        "建立時不開放進場",
+        "歷史回補"
+      ]
+    },
+    "台股:3022:2026-12-24": {
+      "version": "quality-v1",
+      "basis": "RECORDED_AT_CREATION",
+      "firstSignalDate": "2026-12-24",
+      "eligible": false,
+      "originalMarketRegime": "STOP",
+      "effectiveAtCreation": false,
+      "metrics": {
+        "expectedProfitPercent": 16.848236436198903,
+        "stopLossDistancePercent": 0,
+        "distanceToNecklinePercent": -0.4228329809725069,
+        "safetyScore": 80,
+        "riskReward": 6.64,
+        "targetProgressPercent": 88.89504292439767,
+        "highQualityTracking": false,
+        "highPriority": false,
+        "lowQuality": false,
+        "reasons": [
+          "安全分未達 85",
+          "停損距離不在 0%～5.5%",
+          "原始價位不完整或無效"
+        ],
+        "entry": 92.71
+      },
+      "exclusionReasons": [
+        "安全分未達 85",
+        "停損距離不在 0%～5.5%",
+        "原始價位不完整或無效",
+        "建立時僅供觀察",
+        "建立時尚未確認有效策略",
+        "建立時不開放進場"
+      ]
+    },
+    "台股:3158:2026-12-24": {
+      "version": "quality-v1",
+      "basis": "RECORDED_AT_CREATION",
+      "firstSignalDate": "2026-12-24",
+      "eligible": false,
+      "originalMarketRegime": "NO_DATA",
+      "effectiveAtCreation": false,
+      "metrics": {
+        "expectedProfitPercent": 24.892473118279575,
+        "stopLossDistancePercent": -4.258064516129025,
+        "distanceToNecklinePercent": 8.60215053763441,
+        "safetyScore": 60,
+        "riskReward": 3.14,
+        "targetProgressPercent": 86.95652173913044,
+        "highQualityTracking": false,
+        "highPriority": false,
+        "lowQuality": false,
+        "reasons": [
+          "安全分未達 85",
+          "停損距離不在 0%～5.5%",
+          "收盤延伸在頸線之上超過 5%",
+          "原始價位不完整或無效"
+        ],
+        "entry": 93
+      },
+      "exclusionReasons": [
+        "安全分未達 85",
+        "停損距離不在 0%～5.5%",
+        "收盤延伸在頸線之上超過 5%",
+        "原始價位不完整或無效",
+        "建立時僅供觀察",
+        "建立時尚未確認有效策略",
+        "建立時不開放進場",
+        "歷史回補"
+      ]
+    },
+    "台股:3664:2026-12-24": {
+      "version": "quality-v1",
+      "basis": "RECORDED_AT_CREATION",
+      "firstSignalDate": "2026-12-24",
+      "eligible": false,
+      "originalMarketRegime": "NO_DATA",
+      "effectiveAtCreation": false,
+      "metrics": {
+        "expectedProfitPercent": 22.37499999999999,
+        "stopLossDistancePercent": 2.0000000000000018,
+        "distanceToNecklinePercent": 6.374999999999997,
+        "safetyScore": 60,
+        "riskReward": 1.7,
+        "targetProgressPercent": 86.92543411644536,
+        "highQualityTracking": false,
+        "highPriority": false,
+        "lowQuality": true,
+        "reasons": [
+          "安全分未達 85",
+          "風報比未達 2",
+          "收盤延伸在頸線之上超過 5%"
+        ],
+        "entry": 8
+      },
+      "exclusionReasons": [
+        "安全分未達 85",
+        "風報比未達 2",
+        "收盤延伸在頸線之上超過 5%",
+        "建立時僅供觀察",
+        "建立時尚未確認有效策略",
+        "建立時不開放進場",
+        "歷史回補"
+      ]
+    },
+    "台股:4106:2026-12-24": {
+      "version": "quality-v1",
+      "basis": "RECORDED_AT_CREATION",
+      "firstSignalDate": "2026-12-24",
+      "eligible": false,
+      "originalMarketRegime": "NO_DATA",
+      "effectiveAtCreation": false,
+      "metrics": {
+        "expectedProfitPercent": 15.650485436893208,
+        "stopLossDistancePercent": 2.019417475728154,
+        "distanceToNecklinePercent": 0.5825242718446546,
+        "safetyScore": 60,
+        "riskReward": 4.57,
+        "targetProgressPercent": 86.97112155809266,
+        "highQualityTracking": false,
+        "highPriority": false,
+        "lowQuality": false,
+        "reasons": [
+          "安全分未達 85"
+        ],
+        "entry": 25.75
+      },
+      "exclusionReasons": [
+        "安全分未達 85",
+        "建立時僅供觀察",
+        "建立時尚未確認有效策略",
+        "建立時不開放進場",
+        "歷史回補"
+      ]
+    },
+    "台股:4121:2026-12-24": {
+      "version": "quality-v1",
+      "basis": "RECORDED_AT_CREATION",
+      "firstSignalDate": "2026-12-24",
+      "eligible": false,
+      "originalMarketRegime": "NO_DATA",
+      "effectiveAtCreation": false,
+      "metrics": {
+        "expectedProfitPercent": 19.814814814814802,
+        "stopLossDistancePercent": 2.0370370370370425,
+        "distanceToNecklinePercent": 4.16666666666666,
+        "safetyScore": 60,
+        "riskReward": 2.21,
+        "targetProgressPercent": 87.32612055641424,
+        "highQualityTracking": false,
+        "highPriority": false,
+        "lowQuality": false,
+        "reasons": [
+          "安全分未達 85"
+        ],
+        "entry": 10.8
+      },
+      "exclusionReasons": [
+        "安全分未達 85",
+        "建立時僅供觀察",
+        "建立時尚未確認有效策略",
+        "建立時不開放進場",
+        "歷史回補"
+      ]
+    },
+    "台股:4745:2026-12-24": {
+      "version": "quality-v1",
+      "basis": "RECORDED_AT_CREATION",
+      "firstSignalDate": "2026-12-24",
+      "eligible": false,
+      "originalMarketRegime": "NO_DATA",
+      "effectiveAtCreation": false,
+      "metrics": {
+        "expectedProfitPercent": 15.504587155963298,
+        "stopLossDistancePercent": 2.0183486238532167,
+        "distanceToNecklinePercent": 0.45871559633026543,
+        "safetyScore": 60,
+        "riskReward": 4.75,
+        "targetProgressPercent": 86.9737887212073,
+        "highQualityTracking": false,
+        "highPriority": false,
+        "lowQuality": false,
+        "reasons": [
+          "安全分未達 85"
+        ],
+        "entry": 10.9
+      },
+      "exclusionReasons": [
+        "安全分未達 85",
+        "建立時僅供觀察",
+        "建立時尚未確認有效策略",
+        "建立時不開放進場",
+        "歷史回補"
+      ]
+    },
+    "台股:5283:2026-12-24": {
+      "version": "quality-v1",
+      "basis": "RECORDED_AT_CREATION",
+      "firstSignalDate": "2026-12-24",
+      "eligible": false,
+      "originalMarketRegime": "NO_DATA",
+      "effectiveAtCreation": false,
+      "metrics": {
+        "expectedProfitPercent": 16.89756097560975,
+        "stopLossDistancePercent": 0,
+        "distanceToNecklinePercent": -0.38240917782025957,
+        "safetyScore": 80,
+        "riskReward": 6.52,
+        "targetProgressPercent": 87.96528125521617,
+        "highQualityTracking": false,
+        "highPriority": false,
+        "lowQuality": false,
+        "reasons": [
+          "安全分未達 85",
+          "停損距離不在 0%～5.5%",
+          "原始價位不完整或無效"
+        ],
+        "entry": 51.25
+      },
+      "exclusionReasons": [
+        "安全分未達 85",
+        "停損距離不在 0%～5.5%",
+        "原始價位不完整或無效",
+        "建立時僅供觀察",
+        "建立時尚未確認有效策略",
+        "建立時不開放進場",
+        "歷史回補"
+      ]
+    },
+    "台股:6166:2026-12-24": {
+      "version": "quality-v1",
+      "basis": "RECORDED_AT_CREATION",
+      "firstSignalDate": "2026-12-24",
+      "eligible": false,
+      "originalMarketRegime": "NO_DATA",
+      "effectiveAtCreation": false,
+      "metrics": {
+        "expectedProfitPercent": 20.576892174192512,
+        "stopLossDistancePercent": 0,
+        "distanceToNecklinePercent": 2.7559055118110236,
+        "safetyScore": 60,
+        "riskReward": 2.76,
+        "targetProgressPercent": 88.95848603984807,
+        "highQualityTracking": false,
+        "highPriority": false,
+        "lowQuality": false,
+        "reasons": [
+          "安全分未達 85",
+          "停損距離不在 0%～5.5%",
+          "原始價位不完整或無效"
+        ],
+        "entry": 124.46
+      },
+      "exclusionReasons": [
+        "安全分未達 85",
+        "停損距離不在 0%～5.5%",
+        "原始價位不完整或無效",
+        "建立時僅供觀察",
+        "建立時尚未確認有效策略",
+        "建立時不開放進場",
+        "歷史回補"
+      ]
+    },
+    "台股:6235:2026-12-24": {
+      "version": "quality-v1",
+      "basis": "RECORDED_AT_CREATION",
+      "firstSignalDate": "2026-12-24",
+      "eligible": false,
+      "originalMarketRegime": "NO_DATA",
+      "effectiveAtCreation": false,
+      "metrics": {
+        "expectedProfitPercent": 17.76798825256975,
+        "stopLossDistancePercent": 0,
+        "distanceToNecklinePercent": 0.35971223021581966,
+        "safetyScore": 60,
+        "riskReward": 4.9,
+        "targetProgressPercent": 88.21695760598504,
+        "highQualityTracking": false,
+        "highPriority": false,
+        "lowQuality": false,
+        "reasons": [
+          "安全分未達 85",
+          "停損距離不在 0%～5.5%",
+          "原始價位不完整或無效"
+        ],
+        "entry": 27.24
+      },
+      "exclusionReasons": [
+        "安全分未達 85",
+        "停損距離不在 0%～5.5%",
+        "原始價位不完整或無效",
+        "建立時僅供觀察",
+        "建立時尚未確認有效策略",
+        "建立時不開放進場",
+        "歷史回補"
+      ]
+    },
+    "台股:6763:2026-12-24": {
+      "version": "quality-v1",
+      "basis": "RECORDED_AT_CREATION",
+      "firstSignalDate": "2026-12-24",
+      "eligible": false,
+      "originalMarketRegime": "NO_DATA",
+      "effectiveAtCreation": false,
+      "metrics": {
+        "expectedProfitPercent": 21.592178770949733,
+        "stopLossDistancePercent": 2.011173184357539,
+        "distanceToNecklinePercent": 5.726256983240236,
+        "safetyScore": 60,
+        "riskReward": 1.83,
+        "targetProgressPercent": 86.95152768205836,
+        "highQualityTracking": false,
+        "highPriority": false,
+        "lowQuality": true,
+        "reasons": [
+          "安全分未達 85",
+          "風報比未達 2",
+          "收盤延伸在頸線之上超過 5%"
+        ],
+        "entry": 35.8
+      },
+      "exclusionReasons": [
+        "安全分未達 85",
+        "風報比未達 2",
+        "收盤延伸在頸線之上超過 5%",
+        "建立時僅供觀察",
+        "建立時尚未確認有效策略",
+        "建立時不開放進場",
+        "歷史回補"
+      ]
+    },
+    "台股:6838:2026-12-24": {
+      "version": "quality-v1",
+      "basis": "RECORDED_AT_CREATION",
+      "firstSignalDate": "2026-12-24",
+      "eligible": false,
+      "originalMarketRegime": "NO_DATA",
+      "effectiveAtCreation": false,
+      "metrics": {
+        "expectedProfitPercent": 24.15384615384616,
+        "stopLossDistancePercent": -3.6410256410256454,
+        "distanceToNecklinePercent": 7.9487179487179525,
+        "safetyScore": 60,
+        "riskReward": 3.14,
+        "targetProgressPercent": 86.94754233787691,
+        "highQualityTracking": false,
+        "highPriority": false,
+        "lowQuality": false,
+        "reasons": [
+          "安全分未達 85",
+          "停損距離不在 0%～5.5%",
+          "收盤延伸在頸線之上超過 5%",
+          "原始價位不完整或無效"
+        ],
+        "entry": 19.5
+      },
+      "exclusionReasons": [
+        "安全分未達 85",
+        "停損距離不在 0%～5.5%",
+        "收盤延伸在頸線之上超過 5%",
+        "原始價位不完整或無效",
+        "建立時僅供觀察",
+        "建立時尚未確認有效策略",
+        "建立時不開放進場",
+        "歷史回補"
+      ]
+    },
+    "台股:6874:2026-12-24": {
+      "version": "quality-v1",
+      "basis": "RECORDED_AT_CREATION",
+      "firstSignalDate": "2026-12-24",
+      "eligible": false,
+      "originalMarketRegime": "NO_DATA",
+      "effectiveAtCreation": true,
+      "metrics": {
+        "expectedProfitPercent": 19.23562058526741,
+        "stopLossDistancePercent": 0,
+        "distanceToNecklinePercent": 1.6069221260815787,
+        "safetyScore": 80,
+        "riskReward": 3.48,
+        "targetProgressPercent": 91.71691526499525,
+        "highQualityTracking": false,
+        "highPriority": false,
+        "lowQuality": false,
+        "reasons": [
+          "安全分未達 85",
+          "停損距離不在 0%～5.5%",
+          "原始價位不完整或無效"
+        ],
+        "entry": 79.28
+      },
+      "exclusionReasons": [
+        "安全分未達 85",
+        "停損距離不在 0%～5.5%",
+        "原始價位不完整或無效",
+        "建立時僅供觀察",
+        "建立時不開放進場",
+        "歷史回補"
+      ]
+    },
+    "台股:6907:2026-12-24": {
+      "version": "quality-v1",
+      "basis": "RECORDED_AT_CREATION",
+      "firstSignalDate": "2026-12-24",
+      "eligible": false,
+      "originalMarketRegime": "STOP",
+      "effectiveAtCreation": false,
+      "metrics": {
+        "expectedProfitPercent": 14.996138996138985,
+        "stopLossDistancePercent": 2.0000000000000027,
+        "distanceToNecklinePercent": 0,
+        "safetyScore": 80,
+        "riskReward": 5.57,
+        "targetProgressPercent": 86.95944131077088,
+        "highQualityTracking": false,
+        "highPriority": false,
+        "lowQuality": true,
+        "reasons": [
+          "獲利空間低於 15%，移入備查，不列主追蹤。",
+          "安全分未達 85"
+        ],
+        "entry": 129.5
+      },
+      "exclusionReasons": [
+        "獲利空間低於 15%，移入備查，不列主追蹤。",
+        "安全分未達 85",
+        "建立時僅供觀察",
+        "建立時尚未確認有效策略",
+        "建立時不開放進場"
+      ]
+    },
+    "台股:6922:2026-12-24": {
+      "version": "quality-v1",
+      "basis": "RECORDED_AT_CREATION",
+      "firstSignalDate": "2026-12-24",
+      "eligible": false,
+      "originalMarketRegime": "STOP",
+      "effectiveAtCreation": true,
+      "metrics": {
+        "expectedProfitPercent": 17.653846153846146,
+        "stopLossDistancePercent": 1.9999999999999956,
+        "distanceToNecklinePercent": 2.307692307692308,
+        "safetyScore": 60,
+        "riskReward": 3,
+        "targetProgressPercent": 86.95652173913044,
+        "highQualityTracking": false,
+        "highPriority": false,
+        "lowQuality": false,
+        "reasons": [
+          "安全分未達 85"
+        ],
+        "entry": 260
+      },
+      "exclusionReasons": [
+        "安全分未達 85",
+        "建立時僅供觀察",
+        "建立時不開放進場"
+      ]
+    },
+    "台股:7805:2026-12-24": {
+      "version": "quality-v1",
+      "basis": "RECORDED_AT_CREATION",
+      "firstSignalDate": "2026-12-24",
+      "eligible": false,
+      "originalMarketRegime": "STOP",
+      "effectiveAtCreation": false,
+      "metrics": {
+        "expectedProfitPercent": 16.80493273542602,
+        "stopLossDistancePercent": 2.0000000000000036,
+        "distanceToNecklinePercent": 1.5695067264573992,
+        "safetyScore": 60,
+        "riskReward": 3.51,
+        "targetProgressPercent": 86.95652173913044,
+        "highQualityTracking": false,
+        "highPriority": false,
+        "lowQuality": false,
+        "reasons": [
+          "安全分未達 85"
+        ],
+        "entry": 446
+      },
+      "exclusionReasons": [
+        "安全分未達 85",
+        "建立時僅供觀察",
+        "建立時尚未確認有效策略",
+        "建立時不開放進場"
+      ]
+    },
+    "台股:8249:2026-12-24": {
+      "version": "quality-v1",
+      "basis": "RECORDED_AT_CREATION",
+      "firstSignalDate": "2026-12-24",
+      "eligible": false,
+      "originalMarketRegime": "NO_DATA",
+      "effectiveAtCreation": false,
+      "metrics": {
+        "expectedProfitPercent": 19.1772151898734,
+        "stopLossDistancePercent": 1.9936708860759573,
+        "distanceToNecklinePercent": 3.639240506329109,
+        "safetyScore": 60,
+        "riskReward": 2.39,
+        "targetProgressPercent": 88.28996282527882,
+        "highQualityTracking": false,
+        "highPriority": false,
+        "lowQuality": false,
+        "reasons": [
+          "安全分未達 85"
+        ],
+        "entry": 31.6
+      },
+      "exclusionReasons": [
+        "安全分未達 85",
+        "建立時僅供觀察",
+        "建立時尚未確認有效策略",
+        "建立時不開放進場",
+        "歷史回補"
+      ]
+    },
+    "台股:8411:2026-12-24": {
+      "version": "quality-v1",
+      "basis": "RECORDED_AT_CREATION",
+      "firstSignalDate": "2026-12-24",
+      "eligible": false,
+      "originalMarketRegime": "NO_DATA",
+      "effectiveAtCreation": false,
+      "metrics": {
+        "expectedProfitPercent": 15.555555555555568,
+        "stopLossDistancePercent": 2.028985507246368,
+        "distanceToNecklinePercent": 0.48309178743962045,
+        "safetyScore": 60,
+        "riskReward": 4.71,
+        "targetProgressPercent": 86.95652173913044,
+        "highQualityTracking": false,
+        "highPriority": false,
+        "lowQuality": false,
+        "reasons": [
+          "安全分未達 85"
+        ],
+        "entry": 10.35
+      },
+      "exclusionReasons": [
+        "安全分未達 85",
+        "建立時僅供觀察",
+        "建立時尚未確認有效策略",
+        "建立時不開放進場",
+        "歷史回補"
+      ]
+    },
+    "台股:9919:2026-12-24": {
+      "version": "quality-v1",
+      "basis": "RECORDED_AT_CREATION",
+      "firstSignalDate": "2026-12-24",
+      "eligible": false,
+      "originalMarketRegime": "NO_DATA",
+      "effectiveAtCreation": false,
+      "metrics": {
+        "expectedProfitPercent": 21.999999999999993,
+        "stopLossDistancePercent": 2.000000000000004,
+        "distanceToNecklinePercent": 6.086956521739125,
+        "safetyScore": 60,
+        "riskReward": 1.76,
+        "targetProgressPercent": 86.95652173913044,
+        "highQualityTracking": false,
+        "highPriority": false,
+        "lowQuality": true,
+        "reasons": [
+          "安全分未達 85",
+          "風報比未達 2",
+          "收盤延伸在頸線之上超過 5%"
+        ],
+        "entry": 11.5
+      },
+      "exclusionReasons": [
+        "安全分未達 85",
+        "風報比未達 2",
+        "收盤延伸在頸線之上超過 5%",
+        "建立時僅供觀察",
+        "建立時尚未確認有效策略",
         "建立時不開放進場",
         "歷史回補"
       ]
