@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-24 23:12:07",
+    "updatedAt": "2026-12-25 01:47:22",
     "version": "strategy-tracking-v4",
     "activeCount": 81,
     "endedCount": 988,
@@ -268238,7 +268238,7 @@
       "manualRemoved": false,
       "manualRemovedAt": null,
       "maxCloseDuringTracking": 12.15,
-      "activeStop": 11.66,
+      "activeStop": 10.61,
       "exitPriceBasis": "close",
       "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
     },
