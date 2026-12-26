@@ -18,8 +18,9 @@
 <link rel="stylesheet" href="shape-ui.css?v=50">
 <script defer src="shape-chart.js?v=50"></script>
 <script defer src="shape-ui.js?v=50"></script>
-<link rel="stylesheet" href="shortlist.css?v=70">
-<script defer src="shortlist.js?v=70"></script>
+<link rel="stylesheet" href="shortlist.css?v=71">
+<script defer src="optimization-ui.js?v=1"></script>
+<script defer src="shortlist.js?v=71"></script>
 <script defer src="app.js?v=70"></script>
 </head>
 <body class="slim">
@@ -39,6 +40,7 @@
     <button data-tab="inverse" aria-pressed="false">買進反一</button>
   </div>
   <div id="researchNav" class="unified-subnav" role="group" aria-label="回測研究分類" hidden>
+    <button data-tab="optimization" aria-pressed="false">百年優化</button>
     <button data-tab="patterns" aria-pressed="false">型態 K 線</button>
     <button data-tab="rank" aria-pressed="false">策略勝率榜</button>
     <button data-tab="study" aria-pressed="false">歷史封存</button>
@@ -73,6 +75,7 @@
   <section id="overview" class="hero" aria-live="polite"><h2>核對收盤行情中…</h2></section>
   <div id="studyHint" class="studyHint" hidden></div>
   <div id="lesson"></div>
+  <section id="optimization" hidden aria-live="polite"><div class="pick-empty">正在核對回測資料…</div></section>
   <section id="patterns" hidden><p class="empty">正在讀取型態與逐筆 K 線…</p></section>
   <section id="rank" hidden>
     <div id="regimeSwitch" hidden>

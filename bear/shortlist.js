@@ -1,8 +1,8 @@
 /* Stock returns are per name, not a strategy-wide rate. */
 const PickBoard=(()=>{
   const landing=location.hash.slice(1);
-  const routes=['picks','inverse','calc','watch','patterns','rank','study'];
-  const researchRoutes=['inverse','patterns','rank','study'];
+  const routes=['picks','inverse','calc','watch','optimization','patterns','rank','study'];
+  const researchRoutes=['inverse','optimization','patterns','rank','study'];
   const normalize=name=>routes.includes(name)?name:'picks';
   const initial=new URL(location.href);
   if(initial.searchParams.has('view')){
@@ -69,7 +69,8 @@ const PickBoard=(()=>{
     if(page==='watch')saved();
     if(page==='calc')calc();
     if(page==='patterns')ShapeView.paint();
-    if(researchRoutes.includes(page))ensureResearch();
+    if(page==='optimization')OptimizationView.load();
+    if(researchRoutes.includes(page)&&page!=='optimization')ensureResearch();
     if(scroll)window.scrollTo({top:0,behavior:'instant'});
   }
   function navigate(name,scroll=true){switchTo(name,scroll,true);}
@@ -78,7 +79,8 @@ const PickBoard=(()=>{
     $('refresh').disabled=true;$('refresh').textContent='更新中';
     try{
       const tasks=[refresh()];
-      if(researchAttempt||researchRoutes.includes(page))tasks.push(ensureResearch(true));
+      if(page==='optimization')tasks.push(OptimizationView.load(true));
+      if(researchAttempt||(researchRoutes.includes(page)&&page!=='optimization'))tasks.push(ensureResearch(true));
       await Promise.allSettled(tasks);
     }finally{$('refresh').disabled=false;$('refresh').textContent='更新';}
   }
@@ -198,7 +200,7 @@ const PickBoard=(()=>{
         $('pickTie').textContent=order==='win'?'同勝率看淨利':'同淨利看勝率';
         render();return;
       }
-      if(slimTab&&!b.dataset.tab){navigate(slimTab);return;}
+      if(slimTab&&!b.dataset.tab){navigate(slimTab==='patterns'?'optimization':slimTab);return;}
       if(pickWatch){
         if(watch[pickWatch])delete watch[pickWatch];
         else{

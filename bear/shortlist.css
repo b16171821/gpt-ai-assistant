@@ -114,3 +114,35 @@ body:not(.slim) .top{flex-wrap:wrap}
 .slim #slimNav button:focus-visible,.slim .unified-subnav button:focus-visible,.apo-direction a:focus-visible{outline:2px solid #93c5fd;outline-offset:2px}
 @media(max-width:420px){.unified-subnav button{font-size:13px}.slim .pick-filter select{max-width:132px}.slim .pick-date{font-size:12px}}
 @media(max-width:345px){#slimNav button{font-size:12px;letter-spacing:-.4px}.unified-subnav button{font-size:12px;letter-spacing:-.3px}#pickTie{display:none}.slim .pick-filter{grid-template-columns:1fr}.slim .pick-filter select{max-width:none}.slim #calc .form{grid-template-columns:1fr}}
+
+/* Century study uses the existing research navigation, no additional home tabs. */
+#researchNav{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#optimization{min-width:0;margin:0 0 20px;overflow-wrap:anywhere}
+#optimization .opt-head h2{margin:0 0 4px;font-size:22px}
+#optimization .opt-head p,#optimization .opt-muted{color:#a8bbd2;font-size:13px;margin:7px 0;line-height:1.55}
+#optimization .opt-status{border:1px solid #c58c42;background:#292017;border-radius:11px;padding:13px;margin:10px 0;color:#ffd99d}
+#optimization .opt-status p{margin:5px 0 0;color:#e9cda9;font-size:13px}
+#optimization .opt-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:13px 0}
+#optimization .opt-tabs button{min-height:44px;border:1px solid #334155;border-radius:8px;font-size:14px;background:#111827}
+#optimization .opt-tabs button[aria-pressed=true]{border-color:#93c5fd;color:#fff;background:#1e293b}
+#optimization .opt-cards{display:grid;gap:10px}
+#optimization .opt-card{border:1px solid #334155;border-radius:11px;padding:12px;background:#0e1627;min-width:0}
+#optimization .opt-card h3{font-size:16px;margin:0 0 4px;line-height:1.4}
+#optimization .opt-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:10px 0}
+#optimization .opt-metrics div{background:#182337;border-radius:7px;padding:8px 5px;min-width:0}
+#optimization .opt-metrics small{display:block;color:#a9b8cc;font-size:11px}
+#optimization .opt-metrics b{font-size:clamp(15px,4.6vw,24px);display:block;font-variant-numeric:tabular-nums;white-space:nowrap}
+#optimization .opt-pos{color:#6ee7b7}#optimization .opt-neg{color:#fda4af}
+#optimization .opt-note{color:#ffd185;font-size:12px;margin:5px 0}
+#optimization details{border-top:1px solid #334155;margin-top:9px;padding-top:9px}
+#optimization details summary{color:#a9cbfa;cursor:pointer;min-height:30px}
+#optimization details p{font-size:13px;line-height:1.55}
+#optimization .opt-table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:right;font-size:12px;margin:9px 0}
+#optimization .opt-table th,#optimization .opt-table td{padding:8px 3px;border-bottom:1px solid #334155;overflow-wrap:normal;font-variant-numeric:tabular-nums}
+#optimization .opt-table :is(td,th):first-child{text-align:left;width:24%}
+#optimization .opt-table th{color:#9fb0c5;font-weight:500}
+#optimization h3.opt-sub{font-size:17px;margin:18px 0 7px}
+#optimization select{max-width:100%;font-size:14px}
+#optimization .opt-source a{font-size:13px;color:#aac7ef;display:inline-block;padding:6px 4px 6px 0;margin-right:7px}
+@media(min-width:760px){#optimization .opt-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:345px){#researchNav button{font-size:11px;padding:6px 2px}#optimization .opt-card{padding:9px}#optimization .opt-table{font-size:11px}#optimization .opt-metrics b{font-size:15px}}

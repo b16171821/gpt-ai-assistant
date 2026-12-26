@@ -72,6 +72,7 @@ test('型態學手機版依勝率排序，三種進場價共用型態目標和�
       await fits();
     }
     await page.locator('[data-slim-tab="patterns"]').click();
+    await page.locator('#researchNav [data-tab="patterns"]').click();
   }
   expect(errors).toEqual([]);
 });
