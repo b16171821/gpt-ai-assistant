@@ -1,7 +1,5 @@
-/* Keep the familiar three workspaces; old research remains a separate view. */
-body:not(.slim) :is(#picks,#pickWatchDate,#slimNav,#pickLinks),
-.slim :is(.back-picks,#researchNav,#overview,#studyHint,#lesson,#rank,#patterns,#study,#stocks,#inverse,#guide,footer),
-.slim main>.pre{display:none!important}
+/* One workspace: only the selected panel is visible. Legacy stock lists stay archived. */
+.slim :is(#overview,#studyHint,#lesson,#stocks,#guide,footer),.slim main>.pre{display:none!important}
 body.slim{--bg:#0f172a;--panel:#111827;--line:#334155;--white:#f1f5f9;--dim:#a7b7cd;--teal:#93c5fd;--good:#5ee1bb;font-family:Arial,"Noto Sans TC",sans-serif}
 .slim .wrap{width:calc(100% - 24px);max-width:1056px}
 .slim header{border:0}
@@ -10,8 +8,8 @@ body.slim{--bg:#0f172a;--panel:#111827;--line:#334155;--white:#f1f5f9;--dim:#a7b
 .slim .brand svg{height:32px;width:32px}
 .slim .row{gap:4px}.slim .row .plain{font-size:14px;color:#bfdbfe}
 .slim #refresh,.slim .primary{background:#2563eb;color:white;border:0;font-size:14px;padding:8px 15px;min-height:38px;border-radius:8px}
-#slimNav{grid-template-columns:repeat(3,minmax(0,1fr));background:#0f172a;gap:0;border:0;border-bottom:1px solid #334155;box-shadow:none;border-radius:0;margin:7px 0 14px;padding:0}
-#slimNav button{color:#aabbd2;font-size:15px;padding:9px 2px;border-radius:7px 7px 0 0;min-height:43px}
+#slimNav{grid-template-columns:repeat(4,minmax(0,1fr));background:#0f172a;gap:0;border:0;border-bottom:1px solid #334155;box-shadow:none;border-radius:0;margin:7px 0 14px;padding:0}
+#slimNav button{color:#aabbd2;font-size:14px;padding:9px 2px;border-radius:7px 7px 0 0;min-height:43px}
 #slimNav [aria-pressed=true]{background:#111827;box-shadow:inset 0 -3px #3b82f6;color:#fff}
 .pick-heading,.pick-top,.pick-bottom,.pick-sort,.pick-top>div{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .pick-heading{margin:0 2px 10px}
@@ -77,5 +75,42 @@ body:not(.slim) .top{flex-wrap:wrap}
   .pick-card{padding:18px}
 }
 @media(max-width:395px){.slim .wrap{width:calc(100% - 18px)}.pick-card{padding:12px}.pick-actions :is(a,button){font-size:13px}.pick-filter select{padding:5px}.pick-tag{font-size:12px}}
-@media(max-width:345px){.slim .brand svg{display:none}.pick-card{padding:10px}#slimNav button{font-size:13px}.pick-top h3{font-size:17px}.pick-sort button{font-size:13px}.pick-filter input{font-size:13px}}
+@media(max-width:345px){.slim .brand svg{display:none}.pick-card{padding:10px}#slimNav button{font-size:12px}.pick-top h3{font-size:17px}.pick-sort button{font-size:13px}.pick-filter input{font-size:13px}}
 
+
+
+
+/* Shared navigation; the two direction links stay in the same place on all screens. */
+.slim{background:#050919;color:#edf2fa}
+.slim header{background:#050919}
+.slim .apo-direction{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:9px 0 5px;margin:auto}
+.apo-direction a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 8px;border:1px solid #34445f;border-radius:9px;background:#111827;color:#c2ccdb;font-weight:750;text-align:center;text-decoration:none}
+.apo-direction a[aria-current=page]{color:#6ee7b7;background:#123b35;border-color:#34d399}
+#slimNav{background:#050919;margin-top:4px;padding:0}
+#slimNav button{min-height:44px;white-space:nowrap}
+.unified-subnav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 15px}
+#researchNav{grid-template-columns:repeat(3,minmax(0,1fr))}
+.unified-subnav button{font-weight:650;color:#aabbd2;background:#0c1425;border:1px solid #334155;border-radius:8px;min-height:44px;padding:7px 4px}
+.unified-subnav button[aria-pressed=true]{background:#1e293b;color:#fff;border-color:#779bc5}
+#pickDate,#inverseDate{color:#ffd185;font-size:13px;text-align:right;overflow-wrap:anywhere}
+#pickDate:not(.stale){color:#aabbd2}
+.slim .pick-heading{flex-wrap:wrap}
+.slim main{min-width:0;padding-bottom:max(24px,env(safe-area-inset-bottom))}
+.slim #calc,.slim #watch,.slim #inverse,.slim #rank,.slim #patterns,.slim #study{min-width:0;margin-bottom:16px}
+.slim #inverse .card>.lights,.slim #inverse .card>.tagline{display:none}
+.slim #inverse .card .row{flex-wrap:wrap}
+.slim #etfMode{margin-bottom:10px}
+.slim #etfMode .mode{margin:8px 0 0;min-width:0}
+.slim #etfMode select{max-width:100%}
+.slim .research-review{padding:12px;margin:0 0 14px}
+.slim .research-review summary{font-weight:700;color:#cbd5e1}
+.slim .research-review p{font-size:13px}
+.slim #archiveLink{margin-bottom:16px}
+.slim .research-review .metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+.slim .research-review .metrics b{font-size:clamp(15px,4vw,20px)}
+.slim .pick-filter{grid-template-columns:minmax(0,1fr) minmax(100px,auto)}
+.slim .pick-card .pick-top{align-items:flex-start}
+.slim .pick-card .pick-tag{white-space:normal;overflow-wrap:anywhere;text-align:right;max-width:45%}
+.slim #slimNav button:focus-visible,.slim .unified-subnav button:focus-visible,.apo-direction a:focus-visible{outline:2px solid #93c5fd;outline-offset:2px}
+@media(max-width:420px){.unified-subnav button{font-size:13px}.slim .pick-filter select{max-width:132px}.slim .pick-date{font-size:12px}}
+@media(max-width:345px){#slimNav button{font-size:12px;letter-spacing:-.4px}.unified-subnav button{font-size:12px;letter-spacing:-.3px}#pickTie{display:none}.slim .pick-filter{grid-template-columns:1fr}.slim .pick-filter select{max-width:none}.slim #calc .form{grid-template-columns:1fr}}

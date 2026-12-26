@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>阿波五燈交易系統 1.0</title>
+<title>阿波五燈｜主升段</title>
 <link rel="stylesheet" href="site-analytics.css?v=20260929-auto-count">
 <script defer src="site-analytics.js?v=20260929-auto-count"></script>
 <style>
@@ -18,15 +18,23 @@ html,body{height:100%;overflow:hidden}.wrap{height:100dvh;box-sizing:border-box;
 </style>
 <link rel="stylesheet" href="tracking-ui.css?v=20260929-compact-toolbar">
 <link rel="stylesheet" href="calculator-ui.css?v=20260923-defaults2">
+<style>
+.apoMainTitle{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}.apoMainTitle h1{margin:0;font-size:21px}.apoMainTitle span{font-size:12px;color:#a7b7cd}
+.apo-direction{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+.apo-direction a{display:flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box;border:1px solid #34445f;border-radius:9px;background:#111827;color:#c2ccdb;font-weight:750;text-decoration:none;text-align:center}
+.apo-direction a[aria-current=page]{background:#37202a;border-color:#fb7185;color:#fda4af}.apo-direction a:focus-visible{outline:2px solid #93c5fd;outline-offset:2px}
+@media(max-width:360px){.apoMainTitle h1{font-size:19px}.apo-direction{margin:6px 0}.apo-direction a{min-height:42px}}
+</style>
 </head>
 <body>
 <div class="wrap">
 <header class="appHeader">
-<div style="display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap"><h1>阿波五燈交易系統 1.0</h1><a href="bear/" style="border:1px solid #397b76;border-radius:9px;background:#102d33;color:#79f3d7;padding:9px 13px;font-weight:800;text-decoration:none">空方五燈 ↘</a></div>
+<div class="apoMainTitle"><h1>阿波五燈</h1><span>多空交易系統</span></div>
+<div class="apo-direction" aria-label="交易方向"><a href="index.html" aria-current="page">主升段</a><a href="bear/">主跌段</a></div>
 <div class="muted">五燈為待執行名單，四燈為高優先觀察，三燈為觀察。勝率：尚未回測。瀏覽器只顯示後端已算好的燈號，不另外改評級。</div>
 <div id="workspaceTabs" class="workspaceTabs" role="tablist" aria-label="主功能" data-page="0">
-<button id="analysisTab" class="workspaceTab" type="button" role="tab" aria-selected="true" aria-controls="analysisPage" tabindex="0">主升段觀察</button>
-<button id="calculatorTab" class="workspaceTab" type="button" role="tab" aria-selected="false" aria-controls="calculatorPage" tabindex="-1">資金計算機</button>
+<button id="analysisTab" class="workspaceTab" type="button" role="tab" aria-selected="true" aria-controls="analysisPage" tabindex="0">選股</button>
+<button id="calculatorTab" class="workspaceTab" type="button" role="tab" aria-selected="false" aria-controls="calculatorPage" tabindex="-1">資金試算</button>
 <button id="trackingTab" class="workspaceTab" type="button" role="tab" aria-selected="false" aria-controls="trackingPage" tabindex="-1">策略追蹤</button>
 <span class="tabIndicator" aria-hidden="true"></span>
 </div>
@@ -281,4 +289,5 @@ loadAll();
 </script>
 </body>
 </html>
+
 

@@ -8,22 +8,18 @@ test('空方獨立頁面、試算、追蹤與降級均可操作',async({page})=>
   await page.goto('/index.html');
   await page.locator('a[href="bear/"]').click();
   await expect(page.locator('#picks')).toBeVisible();
-  await page.locator('a[href="?view=classic#stocks"]').click();
-  await expect(page.locator('#list')).toContainText('只顯示前兩燈');
-  await expect(page.locator('#overview')).toContainText('日 K 核實 0 檔');
-  const row=page.locator('#list .card').first();
-  const code=await row.locator('.ticker').innerText();
-  await page.locator('#query').fill(code);
-  await expect(page.locator('#list .card')).toHaveCount(1);
-  await row.locator('summary').click();
-  await expect(row.locator('.rule')).toHaveCount(5);
-  await row.locator('[data-action="watch"]').click();
+  await page.goto('/bear/?view=classic#stocks');
+  await expect(page.locator('#picks')).toBeVisible();
+  await expect(page.locator('#stocks')).toBeHidden();
+  await expect(page).toHaveURL(/#picks$/);
+  await page.evaluate(()=>localStorage.setItem('apo.bear.research.2',JSON.stringify({
+    '1319':{code:'1319',name:'歷史追蹤',date:'2026-12-23',close:40,stage:'研究'}
+  })));
   await page.reload();
-  await expect(page.locator('#list')).toContainText('只顯示前兩燈');
   await page.locator('[data-tab="watch"]').click();
-  await expect(page.locator('#saved')).toContainText(code);
-  await page.locator('#saved [data-action="watch"]').click();
-  await expect(page.locator('#saved')).toContainText('還沒有');
+  await expect(page.locator('#saved')).toContainText('1319');
+  await page.locator('#saved [data-pick-watch]').first().click();
+  await expect(page.locator('#saved')).not.toContainText('1319');
   await page.locator('[data-tab="calc"]').click();
   await expect(page.locator('#result')).toContainText('1 張');
   await page.locator('#stop').fill('45');
@@ -33,13 +29,12 @@ test('空方獨立頁面、試算、追蹤與降級均可操作',async({page})=>
   await expect(page.locator('#days')).toBeHidden();
   await page.locator('#capital').fill('999');
   await expect(page.locator('#result')).toContainText('不足一張');
+  await page.locator('[data-slim-tab="picks"]').click();
   await page.locator('[data-tab="inverse"]').click();
   await expect(page.locator('#inverse')).toContainText('反一資料暫停');
-  await page.locator('#guide summary').click();
-  await page.locator('[data-diagram="1"]').click();
-  await expect(page.locator('#diagram')).toContainText('兩峰');
-  await page.locator('[data-diagram="2"]').click();
-  await expect(page.locator('#diagram')).toContainText('失效');
+  await page.locator('[data-slim-tab="patterns"]').click();
+  await page.locator('#researchNav [data-tab="study"]').click();
+  await expect(page.locator('#archiveLink a').first()).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
   expect(errors).toEqual([]);
 });
@@ -62,7 +57,10 @@ test('十年回測、反一區間、研究組、操作卡與跨日保護',async(
   await expect(page.locator('.bs-explore tbody tr')).toHaveCount(20);
   await page.locator('.bs-strategy').first().locator('summary').first().click();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+  await page.locator('[data-slim-tab="picks"]').click();
   await page.locator('[data-tab="inverse"]').click();
+  await page.locator('#etfMode summary').click();
+  await page.locator('#ruleE').selectOption('E1');
   await expect(page.locator('#inverse .ba-preview')).toContainText('11.16～11.30');
   await expect(page.locator('#inverse .ba-preview')).toContainText('10.98');
   await expect(page.locator('#inverse .ba-preview')).toContainText('12.12');
@@ -70,16 +68,12 @@ test('十年回測、反一區間、研究組、操作卡與跨日保護',async(
   await expect(page.locator('#entry')).toHaveValue('11.27');
   await page.locator('#entry').fill('11.31');
   await expect(page.locator('#result')).toContainText('開盤超出區間');
-  await page.locator('[data-tab="stocks"]').click();
-  await expect(page.locator('#ruleS')).toHaveValue('S3');
-  await page.locator('#ruleS').selectOption('S0');
-  await expect(page.locator('#list')).toContainText('測試股票');
-  await page.locator('#lesson summary').click();
-  await page.locator('[data-demo="short"]').click();
-  await expect(page.locator('#stop')).toHaveValue('50.3');
+  await page.locator('#reset').click();
+  await expect(page.locator('#side')).toHaveValue('short');
+  await expect(page.locator('#stocks')).toBeHidden();
   await page.clock.setFixedTime(new Date('2026-12-23T02:00:00Z'));
   await page.goto('/bear/index.html#inverse');
-  await expect(page.locator('#overview')).toContainText('歷史快照');
+  await expect(page.locator('#inverseDate')).toContainText('歷史回顧');
   await expect(page.locator('#inverse .ba-prices')).toHaveCount(0);
   expect(errors).toEqual([]);
 });
@@ -120,7 +114,7 @@ test('手機勝率榜、當日五燈、Yahoo 市場代碼與模擬價位',async(
   await page.locator('[data-rank-tools]').click();
   await page.locator('[data-rank-scope="main"]').click();
   await expect(first).toHaveAttribute('data-rank-id','A07-1');
-  await expect(page.locator('#ruleS')).toHaveValue('mixS');
+  await expect(page.locator('#stocks')).toBeHidden();
   await page.locator('[data-rank-scope="pivot"]').click();
   await expect(page.locator('#gap')).toContainText('加測 24 組');
   await expect(first).toHaveAttribute('data-rank-id',/^B1[3-8]-[1-4]P$/);
@@ -138,16 +132,8 @@ test('手機勝率榜、當日五燈、Yahoo 市場代碼與模擬價位',async(
   await expect(page.locator('#ruleE')).toHaveValue('B08-1');
   await expect(page.locator('#inverse a.priceLink')).toHaveAttribute('href','https://tw.stock.yahoo.com/quote/00632R.TW');
   await expect(page.locator('#inverse .ba-preview')).toContainText('11.16～11.38');
-  await page.locator('[data-tab="stocks"]').click();
-  const a=page.locator('#list .card');
-  await expect(a).toHaveCount(2);
-  await expect(a.first().locator('.ticker')).toContainText('1101');
-  await expect(a.first().locator('a.priceLink')).toHaveAttribute('href','https://tw.stock.yahoo.com/quote/1101.TW');
-  await expect(a.last().locator('a.priceLink')).toHaveAttribute('href','https://tw.stock.yahoo.com/quote/6488.TWO');
-  await a.first().locator('[data-action="calc"]').click();
-  await expect(page.locator('#stop')).toHaveValue('45.65');
-  await page.locator('#entry').fill('44');
-  await expect(page.locator('#stop')).toHaveValue('45.55');
+  await page.locator('#inverse [data-action="calc"]').click();
+  await expect(page.locator('#side')).toHaveValue('etf');
   await page.locator('#entry').fill('50');
   await expect(page.locator('#result')).toContainText('開盤超出區間');
   expect(errors).toEqual([]);
@@ -168,11 +154,6 @@ test('手機跨日保留有日期的放空與反一歷史試算，不能當成�
       patterns:{'1319':{A01:0,A02:31},'00632R':{B01:31}}}};
   await page.route('**/bear/report.json*',r=>r.fulfill({json}));
   const cases=[
-    {tab:'stocks',selector:'#list',labels:['參考放空價','目標買回價','停損買回價'],prices:['77.60','76.50～78.70','76.20','80.40'],
-      edges:[
-        {key:'lo',label:'最低',entry:'76.50',target:'75.10',stop:'79.20',gain:'+0.98%',loss:'-4.39%'},
-        {key:'hi',label:'最高',entry:'78.70',target:'77.20',stop:'81.50',gain:'+1.06%',loss:'-4.41%'}
-      ]},
     {tab:'inverse',selector:'#inverse',labels:['參考買入價','目標賣出價','停損賣出價'],prices:['11.27','11.16～11.38','11.40','11.04'],
       edges:[
         {key:'lo',label:'最低',entry:'11.16',target:'11.29',stop:'10.93',gain:'+0.68%',loss:'-2.54%'},
@@ -180,8 +161,10 @@ test('手機跨日保留有日期的放空與反一歷史試算，不能當成�
       ]}
   ];
   await page.goto('/bear/?view=classic#stocks');
-  await expect(page.locator('#overview')).toContainText('歷史快照');
+  await expect(page.locator('#picks')).toBeVisible();
+  await expect(page.locator('#stocks')).toBeHidden();
   for(const {tab,selector,labels,prices,edges} of cases){
+    await page.locator('[data-slim-tab="picks"]').click();
     await page.locator('[data-tab="'+tab+'"]').click();
     const row=page.locator(selector+' .card');
     const history=row.locator('.price-reference');
@@ -214,6 +197,7 @@ test('手機跨日保留有日期的放空與反一歷史試算，不能當成�
   await page.clock.setFixedTime(new Date('2026-12-22T18:16:00+08:00'));
   await page.goto('/bear/index.html?view=classic#stocks');
   for(const {tab,selector,prices} of cases){
+    await page.locator('[data-slim-tab="picks"]').click();
     await page.locator('[data-tab="'+tab+'"]').click();
     const preview=page.locator(selector+' .card .ba-preview');
     await expect(preview).toBeVisible();
@@ -223,3 +207,4 @@ test('手機跨日保留有日期的放空與反一歷史試算，不能當成�
   }
   expect(errors).toEqual([]);
 });
+

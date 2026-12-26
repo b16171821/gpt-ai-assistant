@@ -137,7 +137,7 @@
       <div class="br-outcome">
         <b>${verdict} ${net===null||net===0?'':`<span class="${tone(net)}">${pct(Math.abs(net))}</span>`}（已扣成本）</b>
         <p>${escape(r.name)} · ${escape(r.policy?.[0])}　${key}</p>
-        ${r.regime?'<small>事後加測，僅供回顧</small>':`<button type="button" data-rank-rule="${key}">${r.side==='etf'?'查看反一':'查看個股名單'} ↗</button>`}
+        ${r.regime||r.side==='stock'?'<small>歷史研究，非當日選股訊號</small>':`<button type="button" data-rank-rule="${key}">查看反一 ↗</button>`}
         <details class="br-deeper"><summary>規則與回測明細</summary>
         <div class="br-stats">
           ${field('平倉筆數',number(m?.n))}
@@ -213,3 +213,4 @@
   }
   return Object.freeze({render});
 });
+

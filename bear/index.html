@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#09121d">
-<title>阿波五燈 · 偏空選股</title>
+<title>阿波五燈｜主跌段</title>
 <link rel="stylesheet" href="style.css?v=41">
 <link rel="stylesheet" href="action-ui.css?v=44">
 <link rel="stylesheet" href="study-ui.css?v=3">
@@ -14,25 +14,42 @@
 <script defer src="study-ui.js?v=41"></script>
 <link rel="stylesheet" href="rank-ui.css?v=44">
 <script defer src="leader.js?v=44"></script>
-<script defer src="rank-ui.js?v=44"></script>
+<script defer src="rank-ui.js?v=70"></script>
 <link rel="stylesheet" href="shape-ui.css?v=50">
 <script defer src="shape-chart.js?v=50"></script>
 <script defer src="shape-ui.js?v=50"></script>
-<link rel="stylesheet" href="shortlist.css?v=60">
-<script defer src="shortlist.js?v=60"></script>
-<script defer src="app.js?v=60"></script>
+<link rel="stylesheet" href="shortlist.css?v=70">
+<script defer src="shortlist.js?v=70"></script>
+<script defer src="app.js?v=70"></script>
 </head>
 <body class="slim">
 <header><div class="wrap top">
-<div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#5fe4c5"/><path d="M7 10l7 7 6-4 9 12M21 25h8v-8" stroke="#09272c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg><div><h1>阿波五燈</h1><small>主跌段觀察　6.0</small></div></div>
-<div class="row"><a class="plain back-picks" href="?view=simple#picks">偏空選股</a><a class="plain" href="../index.html">主升段 ↗</a><button id="refresh" class="primary">重新掃描</button></div>
-</div></header>
+<div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#5fe4c5"/><path d="M7 10l7 7 6-4 9 12M21 25h8v-8" stroke="#09272c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg><div><h1>阿波五燈</h1><small>多空交易系統</small></div></div>
+<button id="refresh" class="primary">更新</button>
+</div><div class="wrap apo-direction" aria-label="交易方向"><a href="../index.html">主升段</a><a href="./#picks" aria-current="page">主跌段</a></div></header>
 <main class="wrap">
   <nav id="slimNav" aria-label="主要功能">
-    <button data-slim-tab="picks" aria-pressed="true">偏空選股</button>
-    <button data-slim-tab="calc" aria-pressed="false">資金試算</button>
-    <button data-slim-tab="watch" aria-pressed="false">策略追蹤<span id="pickCount"></span></button>
+    <button data-slim-tab="picks" aria-pressed="true">選股</button>
+    <button data-slim-tab="calc" data-tab="calc" aria-pressed="false">資金試算</button>
+    <button data-slim-tab="watch" data-tab="watch" aria-pressed="false">策略追蹤<span id="pickCount"></span></button>
+    <button data-slim-tab="patterns" aria-pressed="false">回測研究</button>
   </nav>
+  <div id="selectNav" class="unified-subnav" role="group" aria-label="空方選股方向">
+    <button data-tab="picks" aria-pressed="true">個股放空</button>
+    <button data-tab="inverse" aria-pressed="false">買進反一</button>
+  </div>
+  <div id="researchNav" class="unified-subnav" role="group" aria-label="回測研究分類" hidden>
+    <button data-tab="patterns" aria-pressed="false">型態 K 線</button>
+    <button data-tab="rank" aria-pressed="false">策略勝率榜</button>
+    <button data-tab="study" aria-pressed="false">歷史封存</button>
+  </div>
+  <details id="strictReview" class="research-review panel" hidden>
+    <summary>交易紀律驗證：15% 目標／3 倍淨風報比／4% 停損</summary>
+    <p>2016/12/23～2026/12/22 既有形態模擬交易再篩選，非重新回放行情。</p>
+    <div class="metrics"><div><small>符合</small><b>238 筆</b></div><div><small>淨勝率</small><b>27.73%</b></div><div><small>平均淨報酬</small><b class="up">-0.78%</b></div></div>
+    <p>沒有通過高勝率驗證的策略。空頭旗形為研究候選（20 筆，55% 勝率，平均 +1.07%，樣本少），不是正式進場訊號。</p>
+    <a href="shape-trades.csv.gz" download>原始逐筆模擬紀錄</a>
+  </details>
   <section id="picks">
     <div class="pick-heading"><h2>偏空名單 <span id="pickTotal"></span></h2><span id="pickDate">核對收盤中</span></div>
     <div class="pick-filter"><input type="search" id="pickQuery" aria-label="搜尋代號、公司或型態" placeholder="搜尋代號、公司或型態">
@@ -55,10 +72,6 @@
   <div class="pre"><span>台股收盤研究　／　模擬</span><span id="asof">核對日期中</span></div>
   <section id="overview" class="hero" aria-live="polite"><h2>核對收盤行情中…</h2></section>
   <div id="studyHint" class="studyHint" hidden></div>
-  <nav id="researchNav" aria-label="研究功能">
-    <button data-tab="stocks" aria-pressed="true">個股</button><button data-tab="inverse">反一</button><button data-tab="patterns">型態學</button><button data-tab="rank">勝率榜</button><button data-tab="calc">試算</button><button data-tab="watch">追蹤<span id="nwatch"></span></button>
-    <button data-tab="study">前版回測</button>
-  </nav>
   <div id="lesson"></div>
   <section id="patterns" hidden><p class="empty">正在讀取型態與逐筆 K 線…</p></section>
   <section id="rank" hidden>
@@ -71,8 +84,10 @@
       <div id="breadth" hidden></div><div id="gap" hidden></div>
     </details>
   </section>
+  <details id="archiveLink" class="panel" open hidden><summary>舊版空方五燈封存</summary><p>原版規則、程式與資料已備份，僅供歷史研究，不列入現行選股。</p><a href="https://github.com/b16171821/gpt-ai-assistant/tree/eedfd401c2b7ba17161a1cd05feab0ea461c37e5/bear" target="_blank" rel="noopener noreferrer">查看封存版本 ↗</a>　<a href="decade.json" download>下載舊版回測統計</a></details>
   <section id="study" hidden>正在核對歷史模擬…</section>
-  <div id="stocks">
+
+  <div id="stocks" hidden inert aria-hidden="true">
     <div id="stockMode"></div>
     <div id="filters"></div>
     <div class="finder"><input type="search" id="query" aria-label="代號或公司" placeholder="搜尋代號或公司名稱" autocomplete="off"><select id="shape" aria-label="型態篩選"><option value="">所有型態</option><option>M 頭</option><option>跌破箱底</option><option>反抽失敗</option><option>初破不追</option><option>收復失效</option></select></div>
@@ -80,7 +95,7 @@
     <section id="list" class="grid"></section>
     <button id="more" hidden>再看 12 檔</button>
   </div>
-  <section id="inverse" hidden><div id="etfMode"></div><div id="etfBody"></div></section>
+  <section id="inverse" hidden><div class="pick-heading"><h2>反一觀察</h2><span id="inverseDate">核對收盤中</span></div><div id="etfMode"></div><div id="etfBody"><div class="pick-empty">正在核對反一資料…</div></div></section>
   <section id="calc" class="panel" hidden>
     <div class="between"><h2>資金試算</h2><button id="reset">還原範例</button></div>
     <p id="origin"></p>
@@ -104,8 +119,7 @@
     <p>每張 1,000 股。雙邊手續費各 0.1425%（最低 20 元）、單邊滑價 0.05%，賣出稅依個股 0.3% 或反一 0.1% 試算。個股另計預估券費，未含股息補償、追繳或跳空風險。策略價位依升降單位試算。單筆估損沒有保證上限。</p>
   </section>
   <section id="watch" hidden><h2>我的追蹤</h2><small id="pickWatchDate"></small><p>只存於此瀏覽器。保留加入時的收盤與型態，對照最新一筆快照。期間內是否觸價或成交，無法由兩個收盤判定。</p><div id="saved" class="grid"></div></section>
-  <div class="pick-links" id="pickLinks"><a href="?view=classic#inverse">反一</a><a href="?view=classic#patterns">K 線回測</a><a href="?view=classic#rank">策略勝率榜</a><a href="?view=classic#stocks">舊版五燈</a></div>
-  <details class="guide" id="guide">
+  <details class="guide" id="guide" hidden inert>
     <summary>原版怎麼看反抽失敗？<span>型態圖解與規則</span></summary>
     <div class="guidebody">
       <div id="diagram"></div>
@@ -126,3 +140,4 @@
 </main>
 <div role="status" id="toast" hidden></div><dialog id="clip"><textarea readonly aria-label="複製文字"></textarea><button onclick="this.parentElement.close()">關閉</button></dialog>
 </body></html>
+

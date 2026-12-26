@@ -1,11 +1,15 @@
 /* Stock returns are per name, not a strategy-wide rate. */
 const PickBoard=(()=>{
-  const qs=new URLSearchParams(location.search);
   const landing=location.hash.slice(1);
-  const simple=qs.get('view')!=='classic'&&!['code','rule','pattern','side','scope'].some(k=>qs.has(k))&&
-    ['', 'picks','stocks','patterns','watch','calc'].includes(landing);
+  const routes=['picks','inverse','calc','watch','patterns','rank','study'];
+  const researchRoutes=['inverse','patterns','rank','study'];
+  const normalize=name=>routes.includes(name)?name:'picks';
+  const initial=new URL(location.href);
+  if(initial.searchParams.has('view')){
+    initial.searchParams.delete('view');history.replaceState(null,'',initial);
+  }
   const openChart=new Set();
-  let data=null, rows=[], order='win', page='picks', current=false, busy=false;
+  let data=null, rows=[], order='win', page='picks', current=false, busy=false, researchAttempt=false, researchLoad=null;
   const dateOK=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s))&&
       new Date(s).toISOString().slice(0,10)===s;
   const reason={
@@ -40,17 +44,43 @@ const PickBoard=(()=>{
     const win=b.stats.win_rate-a.stats.win_rate, gain=b.plan.gain-a.plan.gain;
     return (order==='gain'?gain||win:win||gain)||a.code.localeCompare(b.code);
   };
-  function switchTo(name,scroll=false){
-    page=['watch','calc'].includes(name)?name:'picks';
-    for(const b of document.querySelectorAll('[data-slim-tab]')){
-      const on=b.dataset.slimTab===page;
-      b.setAttribute('aria-pressed',on);
-      $(b.dataset.slimTab).hidden=!on;
-    }
-    if(location.hash!=='#'+page)history.replaceState(null,'','#'+page);
+  function ensureResearch(force=false){
+    if(researchLoad)return researchLoad;
+    if(researchAttempt&&!force)return Promise.resolve();
+    researchAttempt=true;
+    researchLoad=load().catch(()=>{}).finally(()=>{researchLoad=null;});
+    return researchLoad;
+  }
+  function switchTo(name,scroll=false,push=false){
+    page=normalize(name);
+    const group=['picks','inverse'].includes(page)?'picks':researchRoutes.includes(page)?'patterns':page;
+    for(const id of routes)$(id).hidden=id!==page;
+    $('stocks').hidden=true;
+    for(const b of document.querySelectorAll('[data-slim-tab]'))b.setAttribute('aria-pressed',String(b.dataset.slimTab===group));
+    for(const b of document.querySelectorAll('#selectNav [data-tab],#researchNav [data-tab]'))
+      b.setAttribute('aria-pressed',String(b.dataset.tab===page));
+    $('selectNav').hidden=group!=='picks';
+    $('researchNav').hidden=group!=='patterns';
+    $('strictReview').hidden=page!=='patterns';
+    $('archiveLink').hidden=page!=='study';
+    document.querySelector('main').classList.toggle('show-rank',page==='rank');
+    document.querySelector('main').classList.toggle('show-patterns',page==='patterns');
+    if(location.hash!=='#'+page)history[push?'pushState':'replaceState'](null,'','#'+page);
     if(page==='watch')saved();
     if(page==='calc')calc();
-    if(scroll)window.scrollTo(0,0);
+    if(page==='patterns')ShapeView.paint();
+    if(researchRoutes.includes(page))ensureResearch();
+    if(scroll)window.scrollTo({top:0,behavior:'instant'});
+  }
+  function navigate(name,scroll=true){switchTo(name,scroll,true);}
+  async function update(){
+    if($('refresh').disabled)return;
+    $('refresh').disabled=true;$('refresh').textContent='更新中';
+    try{
+      const tasks=[refresh()];
+      if(researchAttempt||researchRoutes.includes(page))tasks.push(ensureResearch(true));
+      await Promise.allSettled(tasks);
+    }finally{$('refresh').disabled=false;$('refresh').textContent='更新';}
   }
   function draw(r,n,savedAt){
     const {code,stats:s,plan:p}=r;
@@ -113,6 +143,10 @@ const PickBoard=(()=>{
     $('saved').innerHTML=entries.length?entries.map(w=>{
       const r=rows.find(v=>v.code===w.code);
       if(r)return draw(r,rows.indexOf(r)+1,w);
+      if(w.code==='00632R'){
+        const latest=readOK&&original?.etf;
+        return `<article class="pick-card"><div class="pick-top"><h3>${esc(w.name||'元大台灣50反1')} <small>00632R</small></h3><button data-pick-watch="00632R">取消追蹤</button></div><p class="pick-notice">加入時 ${esc(w.date)} · 收盤 ${fmt(w.close)} 元</p><p>${latest?'最新快照 '+esc(original.date)+' · '+fmt(latest.close)+' 元':'最新行情待核'}</p><div class="pick-actions"><button data-tab="inverse">查看反一</button></div></article>`;
+      }
       return `<article class="pick-card"><div class="pick-top"><h3>${esc(w.name||'')} ${esc(w.code)}</h3><button data-pick-watch="${esc(w.code)}">取消追蹤</button></div>
        <p class="pick-notice">${esc(w.date)} 加入 · ${data?'目前不在偏空名單':'目前行情待核'}，不沿用舊價。</p></article>`;
     }).join(''):'<div class="pick-empty">在偏空名單按「＋ 追蹤」就會出現在這裡。</div>';
@@ -128,7 +162,7 @@ const PickBoard=(()=>{
   }
   async function refresh(){
     if(busy)return;
-    busy=true;$('refresh').disabled=true;$('refresh').textContent='更新中';
+    busy=true;
     try{
       let d=await get('shortlist.json').catch(()=>null);
       if(!validFile(d)||!BearModel.tradeWindow(d.date)){
@@ -143,12 +177,12 @@ const PickBoard=(()=>{
       $('pickAll').textContent=d.allStocks?.n?`整體回測 ${fmt(d.allStocks.n,0)} 筆，勝率 ${fmt(d.allStocks.win_rate)}%，平均每筆 ${delta(d.allStocks.mean_ret)}。使用期末股票名單，有存活者偏差，未核實歷年券源。`:'';
     }catch{data=null;rows=[];$('pickMethod').textContent='未取得可驗證的回測資料。';$('pickAll').textContent='';}
     finally{
-      busy=false;$('refresh').disabled=false;$('refresh').textContent='更新';
+      busy=false;
       timeState();render();saved();
     }
   }
   function mount(){
-    $('refresh').onclick=refresh;
+    $('refresh').onclick=update;
     $('pickQuery').oninput=render;$('pickMin').onchange=render;
     document.addEventListener('toggle',e=>{
       const d=e.target;
@@ -164,7 +198,7 @@ const PickBoard=(()=>{
         $('pickTie').textContent=order==='win'?'同勝率看淨利':'同淨利看勝率';
         render();return;
       }
-      if(slimTab){switchTo(slimTab,true);return;}
+      if(slimTab&&!b.dataset.tab){navigate(slimTab);return;}
       if(pickWatch){
         if(watch[pickWatch])delete watch[pickWatch];
         else{
@@ -181,14 +215,15 @@ const PickBoard=(()=>{
         const p=r.plan;
         $('side').value='short';$('entry').value=p.entry;$('stop').value=p.stop;$('target').value=p.target;
         lastRef={...r,etf:false,pick:true,ready:false,date:data.date,past:!current,plan:{...p,rule:r.pattern}};
-        switchTo('calc',true);
+        navigate('calc');
       }
     });
     addEventListener('hashchange',()=>switchTo(location.hash.slice(1)));
     document.addEventListener('visibilitychange',timeState);
     setInterval(timeState,30000);
-    switchTo(landing);saved();refresh();
+    switchTo(landing);saved();update();
   }
-  return {mount,simple,active:day=>current&&day===data?.date};
+  return {mount,navigate,saved,active:day=>current&&day===data?.date};
 })();
+
 

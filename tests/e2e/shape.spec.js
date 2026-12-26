@@ -71,7 +71,7 @@ test('型態學手機版依勝率排序，三種進場價共用型態目標和�
       for(const text of ['只作試算',...net[i]])await expect(page.locator('#result')).toContainText(text);
       await fits();
     }
-    await page.locator('[data-tab="patterns"]').click();
+    await page.locator('[data-slim-tab="patterns"]').click();
   }
   expect(errors).toEqual([]);
 });
@@ -179,12 +179,14 @@ test('同一收盤日的兩份快照，保留含真實開高低收的版本',asy
   for(const sameOrigin of [true,false]){
     await page.route('**/bear/report.json*',r=>r.fulfill({json:r.request().url().startsWith(remote)===sameOrigin?old:fresh,
         headers:{'access-control-allow-origin':'*'}}));
-    await page.goto('/bear/?code=1319#stocks');
-    const chart=page.locator('#list .shape-chart');
+    await page.goto('/bear/#patterns');
+    await page.locator('#patterns [data-pattern-side="stock"]').click();
+    const chart=page.locator('#patterns .shape-hit .shape-pic svg');
     await expect(chart).toBeVisible();
     await expect(chart.locator('[data-bar]')).toHaveCount(2);
     await expect(chart.locator('[data-point]')).toHaveCount(0);
-    await expect(page.locator('#list .spark')).toHaveCount(0);
+    await expect(page.locator('#patterns .shape-hit .spark')).toHaveCount(0);
     await page.unroute('**/bear/report.json*');
   }
 });
+
