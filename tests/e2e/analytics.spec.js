@@ -138,10 +138,10 @@ test('actual application tabs and form remain usable with production analytics',
   await page.screenshot({ path: test.info().outputPath('analytics-counter.png') });
   await expect.poll(async () => (await views(page)).length).toBe(1);
   expect((await views(page))[0][2].page_title).toBe('策略追蹤');
-  await page.getByRole('tab', { name: '資金計算機' }).click();
+  await page.getByRole('tab', { name: '資金試算' }).click();
   await expect(page.locator('#capital')).toBeVisible();
   await page.locator('#capital').fill('654321');
-  await page.getByRole('tab', { name: '主升段觀察' }).click();
+  await page.getByRole('tab', { name: '選股' }).click();
   await expect.poll(async () => (await views(page)).length).toBe(3);
   await expect(page.locator('#pageTrack')).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)');
   expect(JSON.stringify(await events(page))).not.toContain('654321');
@@ -173,3 +173,4 @@ test('old counts are labelled and invalid or failed data is not invented', async
   await page.reload();
   await expect(page.locator('#siteVisitorCount')).toHaveText('累積訪客：暫無資料');
 });
+

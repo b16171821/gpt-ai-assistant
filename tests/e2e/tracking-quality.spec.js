@@ -122,7 +122,7 @@ test('搜尋篩選可收合，手機只固定一行且切頁保留條件', async
   await expect(panel).toBeHidden();
   await expect(toggle).toHaveText('篩選 (2)');
   const before = await page.locator('#quality-main-list .trackingName').allTextContents();
-  await page.getByRole('tab', { name: '資金計算機' }).click();
+  await page.getByRole('tab', { name: '資金試算' }).click();
   await page.getByRole('tab', { name: '策略追蹤' }).click();
   await expect(page.locator('#trackingSearch')).toHaveValue('901');
   await expect(panel).toBeHidden();
@@ -228,7 +228,7 @@ test('行情、複製與試算沿用原始策略，背景刷新不蓋手動價�
   await page.locator('#entryPrice').fill('99.5');
   await page.evaluate(() => loadAll());
   await page.getByRole('tab', { name: '策略追蹤' }).click();
-  await page.getByRole('tab', { name: '資金計算機' }).click();
+  await page.getByRole('tab', { name: '資金試算' }).click();
   await expect(page.locator('#entryPrice')).toHaveValue('99.5');
   const actual = await page.evaluate(() => trackingData.records[19]);
   expect(actual.originalStrategy).toEqual(records[19].originalStrategy);
@@ -266,3 +266,4 @@ test('新資料檔缺漏不使網站壞掉，不捏造強勢證據或達成率',
   await page.locator('[data-quality-filter="STRONG"]').click();
   await expect(page.locator('#quality-main-list')).toContainText('沒有符合');
 });
+
