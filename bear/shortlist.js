@@ -12,37 +12,28 @@ const PickBoard=(()=>{
   let data=null, rows=[], order='win', page='picks', current=false, busy=false, researchAttempt=false, researchLoad=null;
   const dateOK=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s))&&
       new Date(s).toISOString().slice(0,10)===s;
-  const reason={
-    D1:'股價衝過前高又跌回來。以前高上方停損，回到前波低點買回。',
-    D2:'收盤跌破十日平台。從平台底部往下量一個箱高，站回平台上方停損。',
-    D3:'月線下彎，反彈沒過前高又收黑。以前波低點為目標，突破反彈高點上方就停損。',
-    D4:'高點、低點一路下移。從反彈高點往下量前一段跌幅，突破短線高點上方就停損。'
-  };
+  const reasons=['B20','B60','F','M','H','T','R','W'];
   function validFile(d){
-    return d?.version===1&&dateOK(d.date)&&dateOK(d.from_date)&&dateOK(d.to_date)&&d.from_date<d.to_date&&
-      d.to_date<d.date&&d.min_net>=3&&Array.isArray(d.rows)&&d.counts?.shown===d.rows.length&&
-      d.counts.checked>=d.rows.length&&d.counts.checked>0&&new Set(d.rows.map(v=>v?.code)).size===d.rows.length;
+    return d?.version===2&&dateOK(d.date)&&dateOK(d.from_date)&&d.from_date<d.date&&
+      Array.isArray(d.rows)&&d.counts?.shown===d.rows.length&&d.counts.checked>0&&d.counts.checked>=d.rows.length&&
+      new Set(d.rows.map(v=>v?.code)).size===d.rows.length&&Number.isFinite(d.qualified);
   }
   function passes(r,day){
-    const s=r?.stats,p=r?.plan;
-    if(!p||!s||!/^\d{4}$/.test(r.code)||!['上市','上櫃'].includes(r.market)||!Object.hasOwn(reason,p.key)||
-       !Number.isSafeInteger(s.n)||s.n<5||!Number.isSafeInteger(s.wins)||s.wins<0||s.wins>s.n||
-       !Number.isFinite(s.win_rate)||Math.abs(100*s.wins/s.n-s.win_rate)>.00001||
-       !Number.isFinite(s.mean_ret)||s.mean_ret<=0||!Number.isFinite(r.close)||r.close<=0||
-       !Array.isArray(r.bars)||r.bars.length!==60||r.bars.at(-1)?.[0]!==day||
-       !Number.isFinite(r.bars.at(-1)?.[4])||Math.abs(r.bars.at(-1)[4]-r.close)>.00501)return false;
-    if(![p.lo,p.hi,p.entry,p.stop,p.target].every(v=>Number.isFinite(v)&&v>0&&BearPlans.tick(v,false)===v)||
-       !(p.target<p.lo&&p.lo<p.hi&&p.hi<p.level&&p.level<=p.stop&&p.lo<=p.entry&&p.entry<=p.hi&&p.hold===7))return false;
-    for(const [entry,gain,loss] of [[p.lo,p.gain,p.risk],[p.hi,p.gainTop,p.riskTop]]){
-      const u=Bear.size({etf:false,entry,target:p.target,stop:p.stop});
-      if(!u||!Number.isFinite(gain)||!Number.isFinite(loss)||gain<3||loss>=0||gain+1e-6< -loss||
-         Math.abs(u.oneLotGain/(entry*10)-gain)>.0001||Math.abs(-u.oneLotLoss/(entry*10)-loss)>.0001)return false;
-    }
-    return true;
+    const s=r?.stats,p=r?.plan,m=r?.model;
+    if(!p||!s||!m||!/^\d{4}$/.test(r.code)||!['上市','上櫃'].includes(r.market)||!reasons.includes(p.key)||
+       !['watch','validated'].includes(r.status)||(r.status==='validated'&&m.qualified!==true)||
+       !Number.isSafeInteger(s.n)||s.n<0||!Number.isSafeInteger(s.wins)||s.wins<0||s.wins>s.n||
+       (s.n?(!Number.isFinite(s.win_rate)||Math.abs(100*s.wins/s.n-s.win_rate)>.00002||!Number.isFinite(s.mean_ret)):(s.win_rate!==null||s.mean_ret!==null))||
+       !Number.isFinite(r.close)||r.close<=0||!Array.isArray(r.bars)||r.bars.length!==100||r.bars.at(-1)?.[0]!==day||
+       Math.abs(r.bars.at(-1)[4]-r.close)>.00501)return false;
+    return [p.lo,p.hi,p.entry,p.stop,p.target,p.gain,p.gainTop,p.risk,p.riskTop].every(Number.isFinite)&&
+      p.target>0&&p.target<p.lo&&p.lo<=p.entry&&p.entry<=p.hi&&p.hi<p.stop&&
+      [15,20,25,30,40].includes(p.grossTarget)&&[20,40,60].includes(p.hold)&&p.gain>0&&p.risk<0;
   }
   const rank=(a,b)=>{
-    const win=b.stats.win_rate-a.stats.win_rate, gain=b.plan.gain-a.plan.gain;
-    return (order==='gain'?gain||win:win||gain)||a.code.localeCompare(b.code);
+    const quality=r=>Number(r.status==='validated')*8+Number(r.model.researchReady)*4+Number(r.stats.n>=5&&r.stats.mean_ret>0)*2+Number(r.stats.n>=5);
+    const win=(b.stats.win_rate??-1)-(a.stats.win_rate??-1),gain=b.plan.gain-a.plan.gain;
+    return quality(b)-quality(a)||(order==='gain'?gain||win:win||gain)||a.code.localeCompare(b.code);
   };
   function ensureResearch(force=false){
     if(researchLoad)return researchLoad;
@@ -85,37 +76,32 @@ const PickBoard=(()=>{
     }finally{$('refresh').disabled=false;$('refresh').textContent='更新';}
   }
   function draw(r,n,savedAt){
-    const {code,stats:s,plan:p}=r;
-    const score=fmt(s.win_rate,2)+'%';
-    const badge=s.n<20?' · 樣本少':'';
+    const {code,stats:s,plan:p,model:m}=r;
+    const score=s.n?fmt(s.win_rate,2)+'%':'無樣本';
+    const badge=s.n<5?' · 樣本少':'';
     const href=BearLeader.quote(r);
     const historic=savedAt?`<p class="pick-notice">加入追蹤 ${esc(savedAt.date)} · 當時收盤 ${fmt(savedAt.close)} 元</p>`:'';
-    const sample=Number.isFinite(r.same?.win_rate)?`<p>其中「${esc(r.pattern)}」出現 ${fmt(r.same.n,0)} 筆，${r.same.wins} 筆賺錢。</p>`:'';
     const button=watch[code]?'取消追蹤':'＋ 追蹤';
     return `<article class="pick-card" data-code="${code}">
-      <div class="pick-top"><div><span class="pick-no">${n}</span><h3>${esc(r.name)} <small>${code}</small></h3></div><span class="pick-tag">${esc(r.pattern)}</span></div>
-      ${historic}
+      <div class="pick-top"><div><h3>${esc(r.name)} <small>${code}</small></h3></div><span class="pick-tag">${esc(r.pattern)}</span></div>
+      <div class="wave-label ${r.status==='validated'?'pass':''}">${r.status==='validated'?'模型通過研究門檻，仍須核券源':'型態已確認・觀察候選（未達完整驗證）'}</div>${historic}
       <div class="pick-stats">
-        <div><span>個股十年勝率</span><b>${score}</b><small>${s.wins} 勝 / ${s.n} 筆${badge}</small></div>
-        <div><span>達標預估淨利</span><b class="pick-profit">${delta(p.gain)}<small>～${fmt(p.gainTop)}%</small></b><small>歷史平均每筆 ${delta(s.mean_ret)}</small></div>
+        <div><span>個股同策略淨勝率</span><b>${score}</b><small>${s.wins} 勝 / ${s.n} 筆${badge}</small></div>
+        <div><span>達標預估淨利</span><b class="pick-profit">${delta(p.gain)}</b><small>毛目標 ${p.grossTarget}% · 最長 ${p.hold} 日</small></div>
       </div>
+      <div class="wave-avg">個股歷史平均淨報酬 <b class="${s.mean_ret>0?'pick-profit':'pick-loss'}">${delta(s.mean_ret)}</b></div>
       <div class="pick-prices">
         <div><span>放空區間</span><b class="${p.hi>=1000?'long-band':''}">${fmt(p.lo)}～${fmt(p.hi)}</b></div>
         <div><span>目標買回</span><b class="pick-profit">${fmt(p.target)}</b></div>
         <div><span>停損買回</span><b class="pick-loss">${fmt(p.stop)}</b></div>
       </div>
       <div class="pick-bottom"><span>收盤 ${fmt(r.close)}</span><span>停損估損 ${delta(p.risk)}～${delta(p.riskTop)}</span></div>
-      ${s.test?.mean_ret<0||s.stress<0?'<div class="pick-caution">'+[s.test?.mean_ret<0?'近兩年平均 '+delta(s.test.mean_ret):'',s.stress<0?'滑價加重後轉虧':''].filter(Boolean).join(' · ')+'</div>':''}
-      <details class="pick-chart"  data-symbol="${code}">
-        <summary>看 K 線與買賣點</summary>
-        <div class="pick-drawing"></div>
-        <p>${reason[p.key]}</p>
-        <table aria-label="區間兩端的預估損益"><thead><tr><th>放空賣出</th><th>達標淨利</th><th>停損淨損</th></tr></thead><tbody>
-        <tr><td>最低 ${fmt(p.lo)}</td><td class="pick-profit">${delta(p.gain)}</td><td class="pick-loss">${delta(p.risk)}</td></tr>
-        <tr><td>最高 ${fmt(p.hi)}</td><td class="pick-profit">${delta(p.gainTop)}</td><td class="pick-loss">${delta(p.riskTop)}</td></tr></tbody></table>
-        ${sample}
-        ${Number.isFinite(s.test?.mean_ret)?`<p>近兩年 ${s.test.n} 筆，平均每筆 ${delta(s.test.mean_ret)}。</p>`:''}
-        <p>限次日開盤在區間內才模擬。含進場日共 7 個交易日未碰價，下一個可交易日開盤買回。</p>
+      ${s.n&&s.mean_ret<=0?'<div class="pick-caution">個股歷史平均虧損 · 僅供研究</div>':s.n<5?'<div class="pick-caution">個股樣本不足，不以策略平均替代</div>':''}
+      <details class="pick-chart" data-symbol="${code}"><summary>看 K 線及策略績效</summary>
+        <div class="pick-drawing"></div><p>${esc(r.rule||'')}</p>
+        <p>同策略股票池：${m.full.n} 筆，勝率 ${fmt(m.full.win_rate)}%，平均淨報酬 ${delta(m.full.mean_ret)}。</p>
+        <p>2025年起測試期：${m.test.n} 筆，勝率 ${fmt(m.test.win_rate)}%，平均 ${delta(m.test.mean_ret)}。</p>
+        <p>個股近兩年：${s.test?.n??0} 筆，平均 ${delta(s.test?.mean_ret)}。毛目標為模擬出場參數，非價格預測；跳空可能超過停損。</p>
       </details>
       <div class="pick-actions"><button data-pick-calc="${code}">帶入試算</button><button data-pick-watch="${code}">${button}</button>
         <a href="${href}" target="_blank" rel="noopener noreferrer" aria-label="${code} 查看 Yahoo 股價">Yahoo 股價 ↗</a></div>
@@ -130,11 +116,11 @@ const PickBoard=(()=>{
         <button class="shape-save" data-save-chart="${r.code} 放空試算-${data.date}">儲存 K 線圖 ↓</button></div>`:'K 線資料不足';
   }
   function render(){
-    const query=$('pickQuery').value.trim().toLowerCase(),min=Number($('pickMin').value)||3;
-    const found=rows.filter(r=>r.plan.gain>=min&&(r.name+r.code+r.pattern).toLowerCase().includes(query));
+    const query=$('pickQuery').value.trim().toLowerCase(),min=Number($('pickMin').value)||15;
+    const found=rows.filter(r=>r.plan.grossTarget>=min&&($('pickStatus').value==='all'||($('pickStatus').value==='validated'?r.status==='validated':r.stats.n>=5&&r.stats.mean_ret>0))&&(r.name+r.code+r.pattern).toLowerCase().includes(query));
     $('pickTotal').textContent=data?found.length+' 檔':'';
     $('pickList').innerHTML=found.length?found.map(r=>draw(r,rows.indexOf(r)+1)).join(''):
-      `<div class="pick-empty">${!data?'資料暫停，請稍後重新掃描。':query?'符合條件的名單裡查無此股票。':min>3?'沒有達標淨利至少 '+min+'% 的股票。':'這次沒有符合條件的偏空股。'}</div>`;
+      `<div class="pick-empty">${!data?'資料暫停，請稍後重新掃描。':query?'符合條件的名單裡查無此股票。':$('pickStatus').value==='validated'?'目前沒有通過完整驗證的股票，請切回觀察候選。':$('pickStatus').value==='positive'?'這個目標下沒有個股平均為正且至少5筆的候選，可切換全部觀察。':'沒有符合此目標的型態候選。'}</div>`;
     for(const d of $('pickList').querySelectorAll('.pick-chart')){
       if(openChart.has(d.dataset.symbol))d.open=true;
     }
@@ -155,9 +141,9 @@ const PickBoard=(()=>{
   }
   function timeState(){
     current=!!data&&BearModel.tradeWindow(data.date);
-    $('pickDate').textContent=data?data.date+(current?' 收盤':' 歷史回顧'):'資料未更新';
+    $('pickDate').textContent=data?data.date+(current?' 收盤':' 收盤快照'):'資料未更新';
     $('pickDate').classList.toggle('stale',!current);
-    $('pickWarning').textContent=current?'僅供觀察，放空前先確認券源。':'歷史價位僅供回顧，請勿沿用。';
+    $('pickWarning').textContent=current?'觀察候選非進場許可；先確認券源。':'上次收盤快照；新交易日須重新驗價，不沿用舊價。';
     $('pickWarning').hidden=!data;
     $('pickWatchDate').textContent=data?(current?'本次收盤 ':'歷史回顧 ')+data.date:'資料待核';
     if(page==='calc')calc();
@@ -166,18 +152,19 @@ const PickBoard=(()=>{
     if(busy)return;
     busy=true;
     try{
-      let d=await get('shortlist.json').catch(()=>null);
+      let d=await get('tw-wave.json').catch(()=>null);
       if(!validFile(d)||!BearModel.tradeWindow(d.date)){
-        const remote=await get(raw+'bear/shortlist.json').catch(()=>null);
+        const remote=await get(raw+'bear/tw-wave.json').catch(()=>null);
         if(validFile(remote)&&(!validFile(d)||remote.date>d.date))d=remote;
       }
       if(!validFile(d)||d.date>new Date(Date.now()+28800000).toISOString().slice(0,10)||
          (data&&d.date<data.date))throw Error('dated report unavailable');
       data=d;
       rows=d.rows.filter(r=>passes(r,d.date)).sort(rank);
-      $('pickMethod').textContent=`${d.from_date} 至 ${d.to_date}。以同一檔股票的四種偏空型態合計，扣成本後賺錢的筆數除以完成筆數。每筆以一張計。至少 5 筆、平均淨報酬為正才列出。${d.counts.checked} 檔有完整 K 線。`;
-      $('pickAll').textContent=d.allStocks?.n?`整體回測 ${fmt(d.allStocks.n,0)} 筆，勝率 ${fmt(d.allStocks.win_rate)}%，平均每筆 ${delta(d.allStocks.mean_ret)}。使用期末股票名單，有存活者偏差，未核實歷年券源。`:'';
-    }catch{data=null;rows=[];$('pickMethod').textContent='未取得可驗證的回測資料。';$('pickAll').textContent='';}
+      $('pickSummary').textContent=`已核對 ${d.counts.checked}/${d.universe} 檔流動性股票 · ${d.counts.validated} 檔通過完整門檻 · ${rows.length} 檔型態候選 · ${d.counts.positive??rows.filter(r=>r.stats.n>=5&&r.stats.mean_ret>0).length} 檔個股平均為正`;
+      $('pickMethod').textContent=`${d.from_date} 至 ${d.date}：以同一個股、同一策略的已完成交易計算。未達門檻仍可觀察，但不可當作正式訊號。`;
+      $('pickAll').textContent='達標淨利為假設跌至目標的名目報酬，扣估計手續費、交易稅、滑價及持有期券費；未含未知未來股息及券源。歷史報酬已計入資料可辨識的股息。';
+    }catch{data=null;rows=[];$('pickSummary').textContent='資料待核';$('pickMethod').textContent='未取得可驗證的回測資料。';$('pickAll').textContent='';}
     finally{
       busy=false;
       timeState();render();saved();
@@ -185,7 +172,7 @@ const PickBoard=(()=>{
   }
   function mount(){
     $('refresh').onclick=update;
-    $('pickQuery').oninput=render;$('pickMin').onchange=render;
+    $('pickQuery').oninput=render;$('pickMin').onchange=render;$('pickStatus').onchange=render;
     document.addEventListener('toggle',e=>{
       const d=e.target;
       if(!d.matches?.('.pick-chart'))return;
@@ -197,7 +184,7 @@ const PickBoard=(()=>{
       if(b.dataset.sortPick){
         order=b.dataset.sortPick;rows.sort(rank);
         for(const el of document.querySelectorAll('[data-sort-pick]'))el.setAttribute('aria-pressed',el.dataset.sortPick===order);
-        $('pickTie').textContent=order==='win'?'同勝率看淨利':'同淨利看勝率';
+        $('pickTie').textContent=order==='win'?'先看驗證與樣本，再按勝率':'先看驗證與樣本，再按淨利';
         render();return;
       }
       if(slimTab&&!b.dataset.tab){navigate(slimTab==='patterns'?'optimization':slimTab);return;}
@@ -216,7 +203,7 @@ const PickBoard=(()=>{
         const r=rows.find(r=>r.code===pickCalc);if(!r)return;
         const p=r.plan;
         $('side').value='short';$('entry').value=p.entry;$('stop').value=p.stop;$('target').value=p.target;
-        lastRef={...r,etf:false,pick:true,ready:false,date:data.date,past:!current,plan:{...p,rule:r.pattern}};
+        $('days').value=Math.ceil(p.hold*7/5);lastRef={...r,etf:false,pick:true,wave:true,ready:false,date:data.date,past:!current,plan:{...p,rule:r.pattern}};
         navigate('calc');
       }
     });

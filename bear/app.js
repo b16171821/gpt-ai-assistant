@@ -451,7 +451,7 @@ function calc(){
   const out=BearLeader.outcome({...v,etf},p);
   const deviation=v.entry/(lastRef?.close||v.entry)-1;
   const why=[!p.lots?'預算不足一張':'',p.rr<(tied&&lastRef.pick?1:2)?(tied&&lastRef.pick?'獲利空間小於風險':'淨風報比不足 2'):'',
-    !etf && (v.stop/v.entry>1.04+1e-9||v.stop/v.entry<(tied&&lastRef.pick?1.0075:1.01)-1e-9)?(tied&&lastRef.pick?'停損距離超出 0.75～4%':'停損距離超出 1～4%'):'',
+    !etf && !(tied&&lastRef.wave) && (v.stop/v.entry>1.04+1e-9||v.stop/v.entry<(tied&&lastRef.pick?1.0075:1.01)-1e-9)?(tied&&lastRef.pick?'停損距離超出 0.75～4%':'停損距離超出 1～4%'):'',
     [v.entry,v.target,v.stop].some(n=>BearPlans.tick(n,etf)!==n)?'價格不符合升降單位':'',
     tied&&(v.entry<lastRef.plan.lo||v.entry>lastRef.plan.hi||(!lastRef.rank&&!lastRef.pick&&Math.abs(deviation)>.01+1e-9))?'開盤超出區間，取消':'',
     tied&&!lastRef.rank&&(v.target!==lastRef.plan.target||v.stop!==lastRef.plan.stop)?'已另改目標或停損':'',

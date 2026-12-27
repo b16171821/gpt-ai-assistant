@@ -151,3 +151,10 @@ body:not(.slim) .top{flex-wrap:wrap}
 #optimization .wave-count b{font-size:clamp(15px,4vw,23px)}
 #optimization .wave-phase :is(th,td):first-child{width:29%}
 #optimization .wave-verdict strong{font-size:17px;line-height:1.5}
+#picks .wave-summary{color:#a8bbd2;font-size:13px;line-height:1.5;margin:8px 0}
+#pickStatus{width:100%;min-height:40px;margin:8px 0;color:var(--text,#e2e8f0);background:#121d2b;border:1px solid #334155;border-radius:8px;padding:6px 10px;font-size:14px}
+.wave-label{font-size:12px;line-height:1.5;color:#ffd185;margin:8px 0}.wave-label.pass{color:#7ee4bb}
+.wave-avg{font-size:13px;color:#a7b5c7;margin:5px 0 10px}
+#researchNav.unified-subnav{grid-template-columns:repeat(2,minmax(0,1fr))}
+#optimization .opt-table small{display:block;font-size:11px;color:#a8bbd2}
+#optimization .opt-table :is(td,th):first-child{width:38%}

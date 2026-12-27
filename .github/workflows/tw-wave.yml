@@ -1,0 +1,59 @@
+name: Taiwan main downswing daily research
+on:
+  workflow_dispatch:
+  schedule:
+    # 台灣時間 21:05，等主站完成當日正式收盤。
+    - cron: '5 13 * * 1-5'
+permissions:
+  contents: read
+concurrency:
+  group: tw-wave-only
+  cancel-in-progress: false
+jobs:
+  scan:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: main
+          fetch-depth: 2
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Check verified official session
+        id: check
+        run: |
+          python - <<'PY'
+          import json,os
+          d=json.load(open('data/latest.json'));m=d['meta'];date=m['officialDataDate']
+          assert m['freshnessStatus']=='COMPLETE' and m['strategyAsOfDate']==date and m['officialCoveragePct']>=95
+          prev=json.load(open('bear/tw-wave.json'))
+          print('official',date,'prior',prev['date'])
+          assert date>=prev['date']
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write(f"run={'yes' if date>prev['date'] or os.environ.get('GITHUB_EVENT_NAME')=='workflow_dispatch' else 'no'}\n")
+          PY
+      - if: steps.check.outputs.run == 'yes'
+        name: Fetch and validate individual daily OHLC
+        run: |
+          set -e
+          python -m pip install -q pandas numpy
+          python bear/tw-wave/test_tw_wave.py
+          python bear/tw-wave/fetch.py data/latest.json
+          python bear/tw-wave/repair.py bear/tw-wave/raw bear/tw-wave/repairs.json
+          python bear/tw-wave/tw_wave.py data/latest.json bear/tw-wave/raw bear
+      - if: steps.check.outputs.run == 'yes'
+        name: Publish only the verified research data
+        run: |
+          git fetch origin main
+          git diff --quiet HEAD origin/main -- data/latest.json bear/tw-wave bear/tw-wave.json bear/tw-wave-grid.csv .github/workflows/tw-wave.yml
+          git add -- bear/tw-wave.json bear/tw-wave-grid.csv
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git commit -m "Refresh Taiwan downswing daily observation list"
+          git rebase origin/main
+          git push origin HEAD:main

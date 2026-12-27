@@ -18,10 +18,10 @@
 <link rel="stylesheet" href="shape-ui.css?v=50">
 <script defer src="shape-chart.js?v=50"></script>
 <script defer src="shape-ui.js?v=50"></script>
-<link rel="stylesheet" href="shortlist.css?v=72">
-<script defer src="optimization-ui.js?v=2"></script>
-<script defer src="shortlist.js?v=71"></script>
-<script defer src="app.js?v=70"></script>
+<link rel="stylesheet" href="shortlist.css?v=80">
+<script defer src="optimization-ui.js?v=3"></script>
+<script defer src="shortlist.js?v=80"></script>
+<script defer src="app.js?v=71"></script>
 </head>
 <body class="slim">
 <header><div class="wrap top">
@@ -40,9 +40,7 @@
     <button data-tab="inverse" aria-pressed="false">買進反一</button>
   </div>
   <div id="researchNav" class="unified-subnav" role="group" aria-label="回測研究分類" hidden>
-    <button data-tab="optimization" aria-pressed="false">百年優化</button>
-    <button data-tab="patterns" aria-pressed="false">型態 K 線</button>
-    <button data-tab="rank" aria-pressed="false">策略勝率榜</button>
+    <button data-tab="optimization" aria-pressed="false">策略績效</button>
     <button data-tab="study" aria-pressed="false">歷史封存</button>
   </div>
   <details id="strictReview" class="research-review panel" hidden>
@@ -53,13 +51,14 @@
     <a href="shape-trades.csv.gz" download>原始逐筆模擬紀錄</a>
   </details>
   <section id="picks">
-    <div class="pick-heading"><h2>偏空名單 <span id="pickTotal"></span></h2><span id="pickDate">核對收盤中</span></div>
-    <div class="pick-filter"><input type="search" id="pickQuery" aria-label="搜尋代號、公司或型態" placeholder="搜尋代號、公司或型態">
-      <select id="pickMin" aria-label="最低達標淨利"><option value="3">淨利 ≥ 3%</option><option value="5">淨利 ≥ 5%</option><option value="8">淨利 ≥ 8%</option><option value="10">淨利 ≥ 10%</option><option value="15">淨利 ≥ 15%</option></select>
+    <div class="pick-heading"><h2>主跌段候選 <span id="pickTotal"></span></h2><span id="pickDate">核對收盤中</span></div>
+    <p id="pickSummary" class="wave-summary">核對資料中</p><div class="pick-filter"><input type="search" id="pickQuery" aria-label="搜尋代號、公司或型態" placeholder="搜尋代號、公司或型態">
+      <select id="pickMin" aria-label="毛停利目標"><option value="15">目標 ≥ 15%</option><option value="20">目標 ≥ 20%</option><option value="25">目標 ≥ 25%</option><option value="30">目標 ≥ 30%</option><option value="40">目標 ≥ 40%</option></select>
     </div>
+    <select id="pickStatus" aria-label="驗證狀態"><option value="positive">歷史獲利候選（至少5筆）</option><option value="all">全部型態候選</option><option value="validated">只看通過完整驗證</option></select>
     <div class="pick-sort" aria-label="排序">
       <button data-sort-pick="win" aria-pressed="true">勝率 ↓</button><button data-sort-pick="gain" aria-pressed="false">達標淨利 ↓</button>
-      <span id="pickTie">同勝率看淨利</span>
+      <span id="pickTie">先看驗證與樣本，再按勝率</span>
     </div>
     <div class="pick-list" id="pickList" aria-live="polite"><div class="pick-empty">正在核對逐檔回測…</div></div>
     <p id="pickWarning" hidden></p>
@@ -67,8 +66,7 @@
       <p>先放空賣出，跌到目標買回。漲到停損也要買回。次日開盤不在區間就跳過。</p>
       <p>達標淨利是到達目標時的試算，依區間最低與最高價計算，排序取較低值。歷史平均包含所有獲利與虧損。跳空可能讓損失更大。</p>
       <p id="pickMethod"></p><p id="pickAll"></p>
-      <p>試算採雙邊手續費各 0.1425%（每次至少 20 元）、單邊滑價 0.05%、賣出稅 0.3%、年券費 6%。卡片估 10 天券費，回測按持有日數。歷史績效不保證未來結果。</p>
-      <a href="short-trades.csv.gz" download>下載逐筆回測 ↗</a>
+      <a href="tw-wave-grid.csv" download>下載主跌段模型統計</a>
     </details>
   </section>
   <div class="pre"><span>台股收盤研究　／　模擬</span><span id="asof">核對日期中</span></div>
@@ -87,7 +85,7 @@
       <div id="breadth" hidden></div><div id="gap" hidden></div>
     </details>
   </section>
-  <details id="archiveLink" class="panel" open hidden><summary>舊版空方五燈封存</summary><p>原版規則、程式與資料已備份，僅供歷史研究，不列入現行選股。</p><a href="https://github.com/b16171821/gpt-ai-assistant/tree/eedfd401c2b7ba17161a1cd05feab0ea461c37e5/bear" target="_blank" rel="noopener noreferrer">查看封存版本 ↗</a>　<a href="decade.json" download>下載舊版回測統計</a></details>
+  <details id="archiveLink" class="panel" open hidden><summary>舊版空方五燈封存</summary><p>原版規則、程式與資料已備份，僅供歷史研究，不列入現行選股。</p><a href="https://github.com/b16171821/gpt-ai-assistant/tree/eedfd401c2b7ba17161a1cd05feab0ea461c37e5/bear" target="_blank" rel="noopener noreferrer">查看封存版本 ↗</a>　<a href="decade.json" download>下載舊版回測統計</a>　<a href="#patterns">舊型態K線</a>　<a href="#rank">舊策略勝率榜</a></details>
   <section id="study" hidden>正在核對歷史模擬…</section>
 
   <div id="stocks" hidden inert aria-hidden="true">
@@ -139,7 +137,7 @@
       </div>
     </div>
   </details>
-  <footer><a href="https://github.com/b16171821/gpt-ai-assistant/actions/workflows/bear-decade.yml">十年回測執行紀錄 ↗</a>　<a href="decade.json">前版統計 JSON ↗</a><br>資料來自 TWSE、TPEx 與 yfinance。僅供研究，未連接券商。<br><a href="https://github.com/b16171821/gpt-ai-assistant/actions/workflows/bear-research.yml">查看 GitHub 更新紀錄 ↗</a>　<a href="https://www.yuantaetfs.com/product/detail/00632R/Basic_information">00632R 產品說明 ↗</a></footer>
+  <footer><a href="https://github.com/b16171821/gpt-ai-assistant/actions/workflows/tw-wave.yml">主跌段更新紀錄 ↗</a>　<a href="tw-wave/PROMPT.md">選股研究規則 ↗</a><br>台股官方收盤核對 · Yahoo 日K線 · 僅供研究</footer>
 </main>
 <div role="status" id="toast" hidden></div><dialog id="clip"><textarea readonly aria-label="複製文字"></textarea><button onclick="this.parentElement.close()">關閉</button></dialog>
 </body></html>
