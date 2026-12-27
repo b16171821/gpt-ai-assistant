@@ -122,7 +122,7 @@ body:not(.slim) .top{flex-wrap:wrap}
 #optimization .opt-head p,#optimization .opt-muted{color:#a8bbd2;font-size:13px;margin:7px 0;line-height:1.55}
 #optimization .opt-status{border:1px solid #c58c42;background:#292017;border-radius:11px;padding:13px;margin:10px 0;color:#ffd99d}
 #optimization .opt-status p{margin:5px 0 0;color:#e9cda9;font-size:13px}
-#optimization .opt-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:13px 0}
+#optimization .opt-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:13px 0}
 #optimization .opt-tabs button{min-height:44px;border:1px solid #334155;border-radius:8px;font-size:14px;background:#111827}
 #optimization .opt-tabs button[aria-pressed=true]{border-color:#93c5fd;color:#fff;background:#1e293b}
 #optimization .opt-cards{display:grid;gap:10px}
@@ -146,3 +146,8 @@ body:not(.slim) .top{flex-wrap:wrap}
 #optimization .opt-source a{font-size:13px;color:#aac7ef;display:inline-block;padding:6px 4px 6px 0;margin-right:7px}
 @media(min-width:760px){#optimization .opt-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:345px){#researchNav button{font-size:11px;padding:6px 2px}#optimization .opt-card{padding:9px}#optimization .opt-table{font-size:11px}#optimization .opt-metrics b{font-size:15px}}
+
+#optimization .opt-tabs button{padding:6px 2px;white-space:normal;font-size:13px}
+#optimization .wave-count b{font-size:clamp(15px,4vw,23px)}
+#optimization .wave-phase :is(th,td):first-child{width:29%}
+#optimization .wave-verdict strong{font-size:17px;line-height:1.5}

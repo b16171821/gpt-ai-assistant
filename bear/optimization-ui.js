@@ -1,5 +1,5 @@
 const OptimizationView=(()=>{
-  let tw=null,century=null,busy=null,view='tw',phase='50';
+  let tw=null,century=null,wave=null,busy=null,view='wave',phase='50';
   const root=()=>document.getElementById('optimization');
   const n=v=>Number.isFinite(v)?v.toLocaleString('zh-TW'):'—';
   const pct=v=>Number.isFinite(v)?v.toFixed(2)+'%':'—';
@@ -44,17 +44,36 @@ const OptimizationView=(()=>{
       '<h3 class="opt-sub">康波週期敏感度</h3><article class="opt-card">'+(century.macroStudy?'<div class="opt-status"><strong>'+n(century.macroStudy.tested)+' 組分期回測 · '+n(century.macroStudy.robust)+' 組跨45／50／55年皆通過</strong><p>分期後通過完整門檻 '+n(century.macroStudy.qualified)+' 組。日期式週期沒有足夠證據成為正式訊號。</p></div>':'')+'<p class="opt-muted">以1929年10月作為假設冬季起點，測45、50、55年四季週期。這是研究用的固定時間假說，不是已確認的經濟分期，也未作為選股觸發條件。</p><p>'+esc(q?'事後研究對照：'+century.patterns[q.key]+'｜'+century.filters[q.env]:'研究對照')+'</p><label>假設週期 <select id="optPhase"><option value="45" '+(phase==='45'?'selected':'')+'>45年</option><option value="50" '+(phase==='50'?'selected':'')+'>50年</option><option value="55" '+(phase==='55'?'selected':'')+'>55年</option></select></label>'+table(['春','夏','秋','冬'].map(k=>[k,phases[k]]).filter(x=>x[1]))+'<p class="opt-note">百年只有約兩輪長週期，日期切換敏感；不能據此預言2027一定下跌。實際市場走弱（均線、回撤、型態）須獨立確認。</p></article>'+
       '<details><summary>資料與模擬限制</summary><p>道瓊歷史收盤來自 MeasuringWorth 歷史序列、2015–2025 原站匯出及2025–2026 FRED 收盤；重疊區段逐日核對。收盤後確認訊號，以下一交易觀測收盤作模擬進場，退出只按觀測收盤，不假設盤中成交。每筆假設雙邊總摩擦0.70%、年化借券6%及股息拖累3%，壓力測試再加0.20%；不是百年實際成本。無槓桿、單一未重疊持倉，收益逐筆等權而非資產累積。</p><p>訓練至1974年、驗證1975–1999年、測試2000年至末期；門檻各期≥55%勝率、正平均與正壓力結果、獲利因子≥1.1，訓練45筆、驗證25筆、測試30筆、全期100筆。各策略重疊，不是獨立實驗。</p><div class="opt-source"><a href="century.json" download>百年完整回測 JSON</a><a href="century-phase-grid.csv" download>康波分期全部組合 CSV</a><a href="https://measuringworth.com/datasets/DJA/index.php" target="_blank" rel="noopener">歷史資料來源</a><a href="https://fred.stlouisfed.org/series/DJIA" target="_blank" rel="noopener">FRED 收盤資料</a><a href="https://doi.org/10.1080/09538259.2023.2280803" target="_blank" rel="noopener">康波研究</a></div></details>';
   }
+  function waveCard(r,caption){
+    const phaseText=r.phase==='all'?'不分康波':r.phase.replace('-',' 年・');
+    return '<article class="opt-card"><h3>'+esc(caption)+'</h3><div class="opt-muted">'+esc(wave.patterns[r.pattern])+'｜'+esc(wave.environments[r.env])+'｜'+esc(phaseText)+'</div>'+metrics(r.full)+'<p class="opt-note">研究對照，未通過完整驗證</p><details><summary>查看模型條件與分期</summary><p>'+esc(wave.rules[r.pattern])+'。'+esc(wave.entries[r.entry])+'。</p><p>毛停利 '+n(r.target)+'%；停損觸發 '+n(r.stop)+'%；最長 '+n(r.hold)+' 個收盤觀測。跳空可能超過停損。</p>'+table([['1926–1974',r.train],['1975–1999',r.validation],['2000–末期',r.test],['全百年',r.full]])+'</details></article>';
+  }
+  function renderWave(){
+    if(!wave)return '<div class="pick-empty">主跌段回測讀取失敗。請按更新重試。其他研究與選股不受影響。</div>';
+    const g=wave.group, m=wave.mainWave, macro=wave.macroOverall, tiny=macro.smallSamples[0], best=m.bestMean[0], pbest=wave.macroBest30[0],tw=wave.taiwanArchive;
+    const macroRows=Object.entries(wave.phaseGroups).map(([k,v])=>'<tr><td>'+esc(k.replace('-','年・'))+'</td><td>'+n(v.tested)+'</td><td>'+n(v.hits100)+'</td><td>'+n(v.qualified)+'</td></tr>').join('');
+    const archive=tw?'<details><summary>台股十年對照（非新60日回測）</summary><p>原十年 '+n(tw.tested)+' 組條件重新核對；達60%勝率、10%平均淨報酬且滿100筆：'+n(tw.hits)+' 組。原個股逐筆K線最多11筆後續觀測，缺少完整60日價格、券源及公司行動紀錄，不能用其宣稱新版主跌段績效。</p><article class="opt-card"><h3>原空頭旗形＋廣度／開盤下半區</h3>'+metrics(tw.bestWin60n30.full)+'<p class="opt-note">舊研究30筆以上且勝率≥60%的最高平均淨報酬對照；非新模型，非正式訊號。</p></article></details>':'';
+    return '<p class="opt-muted">道瓊指數 '+esc(wave.start)+' ～ '+esc(wave.end)+' · '+n(wave.observations)+' 筆日收盤</p>'+
+      '<div class="opt-status wave-verdict"><strong>'+n(wave.qualified)+' 組通過完整門檻 · 不啟用新選股</strong><p>目標：勝率 ≥60%、每筆平均淨報酬 ≥10%、全期 ≥100 筆、各期獲利因子 ≥2。</p></div>'+
+      '<div class="opt-metrics wave-count"><div><small>測試模型</small><b>'+n(wave.total)+'</b></div><div><small>雙達標 ≥30 筆</small><b>'+n(wave.hits30)+'</b></div><div><small>雙達標最多樣本</small><b>'+n(wave.maxHitN)+' 筆</b></div></div>'+
+      '<p class="opt-muted">未分期 '+n(g.tested)+' 組、康波分期 '+n(wave.macroTested)+' 組。'+n(wave.rawHits)+' 組未限制樣本時表面雙達標，最多只有 '+n(wave.maxHitN)+' 筆；多組共享交易，不能當成獨立證據。</p>'+
+      '<h3 class="opt-sub">主跌段實測對照</h3><div class="opt-cards">'+(best?waveCard(best,'20～60日、至少100筆：平均淨報酬最高'):'')+(pbest?waveCard(pbest,'康波分期、至少30筆：平均淨報酬最高'):'')+'</div>'+
+      '<details><summary>表面達標但樣本不足的例子</summary>'+(tiny?waveCard(tiny,'最多'+n(tiny.full.n)+'筆的康波研究對照'):'<p>無表面雙達標案例。</p>')+'<p>同時有足夠樣本、各期穩定性及成本壓力證據才可考慮上線；不因歷史表面達標而放寬門檻。</p></details>'+
+      '<details><summary>康波45／50／55年敏感度</summary><p>用1929年10月作假設冬季起點，四季等分週期；重新模擬每個週期、季節及模型，不是事後挑出獲利交易。</p><table class="opt-table wave-phase"><thead><tr><th>分期</th><th>測試</th><th>雙達標100筆</th><th>完整通過</th></tr></thead><tbody>'+macroRows+'</tbody></table><p>跨三個長度全部通過：'+n(wave.robust)+' 組。不能由康波年份推論2027一定下跌。</p></details>'+archive+
+      '<details><summary>回測假設、成本及完整資料</summary><p>19種型態、5種市場環境、2種進場確認、毛停利15/20/25/30/40%、價格停損觸發3/4/5/6%、最長5/10/20/40/60個收盤觀測；無槓桿、單一不重疊持倉，以放空名目金額計算報酬。</p><p>訊號以收盤確認、其後才模擬進場；觸發停損/停利後下一筆收盤模擬退出，無日內成交假設、可能跳空；到達預設期限或資料末日以收盤計價。歷史成本用雙邊0.70%、年券費6%、股息拖累3%代理；壓力再加0.50%及年化3%。</p><p>訓練1926–1974至少40筆、驗證1975–1999至少25筆、測試2000–末期至少30筆；跨期交易只算全期。各期要求60%淨勝率、10%平均淨報酬、正壓力結果與獲利因子≥2。歷史區間已多次研究、並非真正前瞻樣本外。百年收盤是指數代理，非實盤道瓊、台股個股或反一；歷史券源與費用不完整。</p><div class="opt-source"><a href="deep-bear.json" download>研究摘要 JSON</a><a href="deep-bear-grid.csv.gz" download>完整未分期模型 CSV.GZ</a><a href="deep-bear-phase-summary.csv" download>康波分期摘要 CSV</a><a href="deep_bear.py">重現程式</a><a href="deep_bear.cpp">模擬引擎</a><a href="DEEP_BEAR.md">研究與驗證說明</a></div></details>';
+  }
   function paint(){
-    root().innerHTML='<div class="opt-head"><h2>空方策略優化</h2><p>十年台股型態驗證 × 百年市場環境研究</p></div><div class="opt-tabs" role="group" aria-label="優化資料"><button data-opt-view="tw" aria-pressed="'+(view==='tw')+'">台股十年</button><button data-opt-view="index" aria-pressed="'+(view==='index')+'">美股百年・康波</button></div>'+(view==='tw'?renderTW():renderIndex());
+    root().innerHTML='<div class="opt-head"><h2>空方策略優化</h2><p>主跌段高報酬研究 × 台股十年與百年指數</p></div><div class="opt-tabs" role="group" aria-label="優化資料"><button data-opt-view="wave" aria-pressed="'+(view==='wave')+'">主跌段10%</button><button data-opt-view="tw" aria-pressed="'+(view==='tw')+'">台股十年</button><button data-opt-view="index" aria-pressed="'+(view==='index')+'">美股百年・康波</button></div>'+(view==='wave'?renderWave():view==='tw'?renderTW():renderIndex());
     const select=document.getElementById('optPhase');
     if(select)select.onchange=e=>{phase=e.target.value;paint();document.getElementById('optPhase')?.focus();};
   }
   async function load(force=false){
     if(busy)return busy;
-    if(!force&&tw&&century){paint();return;}
-    busy=Promise.allSettled([get('optimization.json'),get('century.json')]).then(([a,b])=>{
+    if(!force&&tw&&century&&wave){paint();return;}
+    busy=Promise.allSettled([get('optimization.json'),get('century.json'),get('deep-bear.json')]).then(([a,b,c])=>{
       tw=a.status==='fulfilled'&&a.value.version===1&&Array.isArray(a.value.highHistorical)?a.value:null;
       century=b.status==='fulfilled'&&Array.isArray(b.value.results)&&b.value.phase?b.value:null;
+      wave=c.status==='fulfilled'&&c.value.version===1&&c.value.group&&c.value.mainWave&&c.value.macroOverall&&c.value.phaseGroups?c.value:null;
       paint();
     }).finally(()=>{busy=null;});return busy;
   }

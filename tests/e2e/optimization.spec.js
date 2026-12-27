@@ -9,6 +9,7 @@ test('百年優化獨立研究頁，台股與指數不混成勝率，舊選股�
   await expect(page.locator('#picks')).toBeVisible();
   await page.locator('[data-slim-tab="patterns"]').click();
   await expect(page.locator('#optimization')).toBeVisible();
+  await page.locator('[data-opt-view="tw"]').click();
   await expect(page.locator('#optimization .opt-status')).toContainText(tw.qualified+' 組通過完整門檻');
   await expect(page.locator('#optimization')).toContainText('研究候選');
   await expect(page.locator('#optimization .opt-card').first().locator('.opt-metrics')).toContainText(tw.highHistorical[0].full.win.toFixed(2)+'%');
@@ -39,9 +40,40 @@ test('百年研究資料故障時只顯示資料暫停，不影響台股研究�
   await page.route('https://raw.githubusercontent.com/**',r=>r.abort());
   await page.route('**/bear/century.json*',r=>r.abort());
   await page.goto('/bear/#optimization');
+  await page.locator('[data-opt-view="tw"]').click();
   await expect(page.locator('#optimization .opt-card').first()).toBeVisible();
   await page.locator('[data-opt-view="index"]').click();
   await expect(page.locator('#optimization')).toContainText('百年指數資料讀取失敗');
+  await page.locator('[data-slim-tab="picks"]').click();
+  await expect(page.locator('#picks')).toBeVisible();
+});
+
+test('主跌段10%研究預設顯示，實際統計不覆蓋選股',async({page,request})=>{
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.route('https://raw.githubusercontent.com/**',r=>r.abort());
+  const data=await (await request.get('/bear/deep-bear.json')).json();
+  await page.goto('/bear/#optimization');
+  await expect(page.locator('[data-opt-view="wave"]')).toHaveAttribute('aria-pressed','true');
+  await expect(page.locator('.wave-verdict')).toContainText(data.qualified+' 組通過完整門檻');
+  await expect(page.locator('.wave-count')).toContainText(data.total.toLocaleString('zh-TW'));
+  await expect(page.locator('#optimization')).toContainText('最多只有 '+data.maxHitN+' 筆');
+  await page.locator('#optimization details').filter({has:page.getByText('康波45／50／55年敏感度',{exact:true})}).locator('summary').click();
+  await expect(page.locator('.wave-phase tbody tr')).toHaveCount(12);
+  for(const width of [320,360,390,768,1440]){
+    await page.setViewportSize({width,height:844});
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+  }
+  await page.locator('[data-slim-tab="picks"]').click();
+  await expect(page.locator('#picks')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+test('主跌段研究故障時保留台股研究和正式選股',async({page})=>{
+  await page.route('https://raw.githubusercontent.com/**',r=>r.abort());
+  await page.route('**/bear/deep-bear.json*',r=>r.abort());
+  await page.goto('/bear/#optimization');
+  await expect(page.locator('#optimization')).toContainText('主跌段回測讀取失敗');
+  await page.locator('[data-opt-view="tw"]').click();
+  await expect(page.locator('#optimization')).toContainText('研究候選');
   await page.locator('[data-slim-tab="picks"]').click();
   await expect(page.locator('#picks')).toBeVisible();
 });
