@@ -44,7 +44,10 @@ test('各期的筆數與進場日門檻分別套用，達標邊界納入',()=>{
     const html=render(d,'stock',p,'win',true);
     assert.deepEqual(keys(html),['A01-1']);
     assert.match(html,/data-rank-frequent="0" aria-pressed="true"/);
-    assert.match(html,/data-rank-rule="A01-1"/);
+    assert.doesNotMatch(html,/data-rank-rule="A01-1"/);
+    assert.match(html,/歷史研究，非當日選股訊號/);
+    const etf=render(data(row("B01-1")), "etf", p, "win", true);
+    assert.match(etf,/data-rank-rule="B01-1"/);
   }
   assert.match(render(data(row('A01-1',null)),'stock','full','win',true),/沒有策略達到/);
   assert.match(render(data()),/尚無可核對/);

@@ -434,7 +434,7 @@ function inverseDecision(){
   const reasons=!current?'非當日有效收盤；禁止沿用舊價。':
     hits.length?'僅供新策略模擬，次日開盤仍需驗價；既有十年已被研究使用，未經新期間實測。':
     '亮滿五燈不等於有獲利優勢，不提供預設買點。';
-  const rankRows=v2.map(r=>'<tr><td>'+esc(r.name)+' · '+r.hold+'日</td><td>'+fmt(r.full.n,0)+'</td><td>'+delta(r.full.mean_ret)+'</td><td>'+delta(r.test.mean_ret)+'</td><td>'+delta(r.full.stress)+'</td><td>'+(r.qualified?'研究通過':'未通過')+'</td></tr>').join('');
+  const rankRows=v2.map(r=>'<tr><td>'+esc(r.name)+' · '+r.hold+'日</td><td>'+fmt(r.full.n,0)+'</td><td>'+fmt(r.full.win_rate)+'%</td><td>'+delta(r.full.mean_ret)+'</td><td>'+delta(r.test.mean_ret)+'（'+fmt(r.test.n,0)+'筆）'+'</td><td>'+delta(r.full.stress)+'</td><td>'+(r.qualified?'研究通過':'未通過')+'</td></tr>').join('');
   const names={'V2A':'空頭續跌・10日收盤新低','V2B':'弱勢反彈失敗・5日線再破','V2C':'月線轉空・首次跌破'};
   el.innerHTML=`<article class="panel card inverse-decision">
     <div class="title"><div><h3>00632R 反一決策</h3><small>${esc(original?.date||'資料待核')} 收盤研究</small></div><span class="pill wait">不下單</span></div>
@@ -446,7 +446,7 @@ function inverseDecision(){
     <p><b>同日型態：</b>${!daily?'等待新版同日資料':daily.length?daily.map(p=>esc(names[p.key?.split('-')[0]]||p.key)+' · '+esc(p.key?.split('-')[1])+'日').join('、'):'無符合條件'}。</p>
     ${current&&hits.length?hits.map(p=>'<p>模擬參考 '+esc(p.key)+'｜區間 '+fmt(p.lo)+'～'+fmt(p.hi)+'｜停損 '+fmt(p.stop)+'｜目標 '+fmt(p.target)+'｜淨R/R '+fmt(p.rr)+'</p>').join(''):''}
     <details><summary>V2 十年回測結果與成本</summary>
-      ${v2.length?`<p>${esc(inverseV2.from_date)}～${esc(inverseV2.to_date)}，真實ETF日線；歷史分期檢查，非未見過的盲測。</p><div style="overflow-x:auto"><table><thead><tr><th>型態</th><th>筆數</th><th>平均淨報酬</th><th>近兩年</th><th>三倍滑價</th><th>驗收</th></tr></thead><tbody>${rankRows}</tbody></table></div><a href="inverse-v2.json">完整回測 JSON</a>`:'<p>新版歷史回測尚未產出；不能把測試訊號視為策略獲利。</p>'}
+      ${v2.length?`<p>${esc(inverseV2.from_date)}～${esc(inverseV2.to_date)}，真實ETF日線；歷史分期檢查，非未見過的盲測。</p><div style="overflow-x:auto"><table><thead><tr><th>型態</th><th>筆數</th><th>勝率</th><th>平均淨報酬</th><th>近兩年</th><th>三倍滑價</th><th>驗收</th></tr></thead><tbody>${rankRows}</tbody></table></div><a href="inverse-v2.json">完整回測 JSON</a>`:'<p>新版歷史回測尚未產出；不能把測試訊號視為策略獲利。</p>'}
       <p>手續費雙邊各0.1425%（最低20元）、反一賣出稅0.1%、單邊滑價0.05%，壓力0.15%。模擬單筆風險0.25%、部位20%上限，不重疊持倉。跳空可能超出停損。</p>
     </details>
   </article>`;

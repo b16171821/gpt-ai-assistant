@@ -18,6 +18,9 @@ on:
       - 'bear/patterns.py'
       - 'bear/short_setups.py'
       - 'bear/inverse_setups.py'
+      - 'bear/inverse_v2.py'
+      - 'bear/test_inverse_v2.py'
+      - 'bear/rank-ui.node.cjs'
   schedule:
     # Asia/Taipei 16:32 and 20:42
     - cron: '32 8 * * 1-5'
@@ -89,7 +92,7 @@ jobs:
         if: steps.session.outputs.current == 'true'
         run: |
           git fetch origin main
-          git diff --quiet HEAD origin/main -- bear/collect.py bear/engine.js bear/model.js bear/publish.cjs bear/rules.py bear/simulator.py bear/screen.py bear/shape_study.py bear/shape_stock.py bear/shape_etf.py bear/patterns.py bear/short_setups.py bear/inverse_setups.py bear/report.json bear/shape-log .github/workflows/bear-research.yml scripts || { echo "::error::Sources changed while scanning"; exit 1; }
+          git diff --quiet HEAD origin/main -- bear/collect.py bear/engine.js bear/model.js bear/publish.cjs bear/rules.py bear/simulator.py bear/screen.py bear/shape_study.py bear/shape_stock.py bear/shape_etf.py bear/patterns.py bear/short_setups.py bear/inverse_setups.py bear/inverse_v2.py bear/report.json bear/shape-log .github/workflows/bear-research.yml scripts || { echo "::error::Sources changed while scanning"; exit 1; }
           git merge --ff-only origin/main
           cp "$BEAR_TEMP/bear/report.json" bear/report.json
           git add -- bear/report.json
