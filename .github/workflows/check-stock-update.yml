@@ -2,9 +2,14 @@ name: Stock Update Watchdog
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/check-stock-update.yml'
   schedule:
-    # Taiwan 15:17-22:17, weekdays; only dispatch if behind official data.
-    - cron: '17 7-14 * * 1-5'
+    # Taiwan 14:47 and 15:17-23:17, weekdays. Repair only stale outputs.
+    - cron: '47 6 * * 1-5'
+    - cron: '17 7-15 * * 1-5'
 
 permissions:
   contents: read
@@ -17,7 +22,7 @@ jobs:
   check:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     permissions:
       contents: read
       actions: write
@@ -47,6 +52,53 @@ jobs:
             gh workflow run update-data.yml --ref main
             echo '資料落後官方最新收盤日，已要求補跑 Update Stock Data。' >> "$GITHUB_STEP_SUMMARY"
           fi
-      - name: Report current data
+      - name: Identify stale downstream strategy data
         if: steps.freshness.outputs.needs_update == 'false'
-        run: echo '已是官方最新收盤日，無須補跑。' >> "$GITHUB_STEP_SUMMARY"
+        id: derived
+        run: |
+          PYTHONPATH=scripts python - <<'PY'
+          import json, os
+          from datetime import datetime
+          from check_update_freshness import TW
+          from pathlib import Path
+
+          def read_date(path):
+              try:
+                  return json.loads(Path(path).read_text(encoding="utf-8"))["date"]
+              except (OSError, ValueError, KeyError, TypeError):
+                  return ""
+
+          latest = json.loads(Path("data/latest.json").read_text(encoding="utf-8"))["meta"]["officialDataDate"]
+          now = datetime.now(TW)
+          same_session = latest == now.date().isoformat() and (now.hour, now.minute) >= (14, 30)
+          bear_needed = same_session and any(read_date(p) != latest for p in ("bear/report.json", "bear/shortlist.json"))
+          wave_needed = read_date("bear/tw-wave.json") != latest and (latest != now.date().isoformat() or same_session)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print("bear_needed=" + str(bear_needed).lower(), file=out)
+              print("wave_needed=" + str(wave_needed).lower(), file=out)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
+              print(f"官方收盤 {latest}；反一 {read_date('bear/report.json')}；主跌段 {read_date('bear/tw-wave.json')}", file=out)
+          PY
+      - name: Request catch-up for stale bear or downswing reports
+        if: steps.freshness.outputs.needs_update == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          BEAR_NEEDED: ${{ steps.derived.outputs.bear_needed }}
+          WAVE_NEEDED: ${{ steps.derived.outputs.wave_needed }}
+        run: |
+          set -euo pipefail
+          dispatch_if_idle() {
+            local workflow="$1"
+            local active
+            active=$(gh api "repos/$GH_REPO/actions/workflows/$workflow/runs?branch=main&per_page=30" \
+              --jq '[.workflow_runs[] | select(.status != "completed")] | length')
+            if [ "$active" -eq 0 ]; then
+              gh workflow run "$workflow" --ref main --repo "$GH_REPO"
+              echo "已要求補跑 $workflow" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "$workflow 已有執行中或排隊的更新。" >> "$GITHUB_STEP_SUMMARY"
+            fi
+          }
+          if [ "$BEAR_NEEDED" = true ]; then dispatch_if_idle bear-research.yml; fi
+          if [ "$WAVE_NEEDED" = true ]; then dispatch_if_idle tw-wave.yml; fi

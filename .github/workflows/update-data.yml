@@ -53,6 +53,7 @@ jobs:
     timeout-minutes: 45
     permissions:
       contents: write
+      actions: write
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -115,6 +116,11 @@ jobs:
             git commit -m update-data
             git push
           fi
+      - name: Request downstream freshness reconciliation after Taiwan publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow run check-stock-update.yml --ref main --repo "$GH_REPO"
       - name: Report incomplete US update after publishing valid Taiwan data
         if: ${{ success() && steps.us_update.outcome == 'failure' }}
         run: |

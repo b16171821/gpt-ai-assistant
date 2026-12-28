@@ -4,6 +4,8 @@ on:
   schedule:
     # 台灣時間 21:05，等主站完成當日正式收盤。
     - cron: '5 13 * * 1-5'
+    # 22:40 台灣時間再確認一次，未更新才執行。
+    - cron: '40 14 * * 1-5'
 permissions:
   contents: read
 concurrency:
@@ -27,6 +29,7 @@ jobs:
       - name: Check verified official session
         id: check
         run: |
+          python scripts/check_update_freshness.py
           python - <<'PY'
           import json,os
           d=json.load(open('data/latest.json'));m=d['meta'];date=m['officialDataDate']
@@ -45,6 +48,7 @@ jobs:
           python bear/tw-wave/fetch.py data/latest.json
           python bear/tw-wave/repair.py bear/tw-wave/raw bear/tw-wave/repairs.json
           python bear/tw-wave/tw_wave.py data/latest.json bear/tw-wave/raw bear
+          python -c 'import json; assert json.load(open("bear/tw-wave.json"))["date"] == json.load(open("data/latest.json"))["meta"]["officialDataDate"]'
       - if: steps.check.outputs.run == 'yes'
         name: Publish only the verified research data
         run: |
