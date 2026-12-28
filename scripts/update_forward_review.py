@@ -65,6 +65,25 @@ def seed(main,wave,bear,day):
             if not exp.get("plans"):
                 rows.append(dict(id=f"inverse:{day}:00632R:none",side="inverse",date=day,code="00632R",name="元大台灣50反一",rule="V2 無符合型態",cohort="research",status="NO_SIGNAL",lastDate=day,signalClose=quote.get("close"),bars=[]))
     return [r for r in rows if r is not None]
+def legacy_seed(payload,day,side):
+    # Only original persisted literal plans, never reconstruct prices from old masks.
+    exp=payload.get("experiments",{})
+    if exp.get("asOf")!=day:return []
+    out=[]
+    quotes={x["code"]:x for x in payload.get("rows",[])} if side=="short" else {"00632R":payload.get("etf") or {}}
+    plans=exp.get("stocks",{}) if side=="short" else {"00632R":exp.get("etf",{})}
+    prefix="S" if side=="short" else "E"
+    for code,variants in plans.items():
+        quote=quotes.get(code,{})
+        if quote.get("history") is not True:continue
+        for key,v in variants.items():
+            if key not in {prefix+str(i) for i in range(1,6)} or not isinstance(v,dict):continue
+            p=v.get("plan")
+            if not isinstance(p,dict) or v.get("market") is not True or sum(flag is True for flag in v.get("flags",[]))<4:continue
+            r=record(side,day,code,quote.get("name",code),"legacy-"+key,"legacy",p.get("lo"),p.get("hi"),p.get("stop"),p.get("target"),p.get("hold"),quote.get("close"))
+            if r:out.append(r)
+    return out
+
 def finish(r,status,day,price=None):
     r.update(status=status,exitDate=day,exit=price)
     if price is not None and r["entry"]:
@@ -139,7 +158,7 @@ def admissible(day,stamp,sessions):
             <datetime.combine(date.fromisoformat(next_day),time(9),TW))
 
 def archive(sessions,day,old):
-    paths={"long":"data/latest.json","short":"bear/tw-wave.json","inverse":"bear/report.json"}
+    paths={"long":"data/latest.json","short":"bear/tw-wave.json","inverse":"bear/report.json","legacyShort":"bear/report.json","legacyInverse":"bear/report.json"}
     coverage={side:{"datedSnapshots":[],"eligibleDates":[],"lateDates":[]} for side in paths}
     archived=[];quotes={}
     # Repeat scan on each run: recovers skipped publication dates, never recomputes historical signals.
@@ -157,6 +176,7 @@ def archive(sessions,day,old):
             # Only the current versions: older bear plans are not V2 or downswing cards.
             if side=="inverse" and not (payload.get("experiments",{}).get("inverseV2",{}).get("version")==2 and payload["experiments"]["inverseV2"].get("asOf")==d):continue
             if side=="short" and not isinstance(payload.get("rows"),list):continue
+            if side.startswith("legacy") and payload.get("experiments",{}).get("asOf")!=d:continue
             all_days.add(d)
             if side=="long":quotes.setdefault(d,{}).update(quote_rows(payload,d))
             if d in seen:continue
@@ -165,7 +185,8 @@ def archive(sessions,day,old):
             if side=="long":args=(payload,{}, {})
             elif side=="short":args=({"stocks":[]},payload,{})
             else:args=({"stocks":[]},{},payload)
-            records=seed(*args,d)
+            records=legacy_seed(payload,d,"short" if side=="legacyShort" else "inverse") if side.startswith("legacy") else seed(*args,d)
+            if side.startswith("legacy") and not records:continue
             for r in records:r.update(source="archive",snapshotSha=sha,snapshotTime=stamp)
             if not timely:
                 late.add(d)

@@ -1,5 +1,5 @@
 import unittest
-from scripts.update_forward_review import record, advance, update, admissible, apply_cost
+from scripts.update_forward_review import record, advance, update, admissible, apply_cost, legacy_seed
 def plan(side="short"):
     return record(side,"2026-12-28","1234","測試","W","research",99,101,104 if side=="short" else 96,85 if side=="short" else 115,2,100)
 def bar(o,h,l,c):
@@ -56,4 +56,12 @@ class ReviewTest(unittest.TestCase):
         out=update({"records":[]},{"stocks":[]},{},{},["2026-12-29"],{"2026-12-29":{"1234":bar(100,102,84,90)}},"2026-12-29",archived=[r])
         self.assertEqual(out["records"][0]["status"],"ARCHIVE_ONLY")
         self.assertNotIn("netReturnPct",out["records"][0])
+    def test_legacy_requires_original_plan_and_separate_cohort(self):
+        d="2026-12-24"
+        p={"lo":9,"hi":11,"stop":8,"target":12,"hold":5}
+        v={"flags":[True]*4+[False],"market":True,"plan":p}
+        raw={"date":d,"etf":{"code":"00632R","close":10,"history":True},"experiments":{"asOf":d,"etf":{"E1":v,"E2":{**v,"plan":None}}}}
+        rows=legacy_seed(raw,d,"inverse")
+        self.assertEqual(len(rows),1);self.assertEqual(rows[0]["cohort"],"legacy");self.assertEqual(rows[0]["rule"],"legacy-E1")
+        self.assertEqual(legacy_seed(raw,"2026-12-28","inverse"),[])
 if __name__=="__main__":unittest.main()
