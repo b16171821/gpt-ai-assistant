@@ -17,6 +17,7 @@ import pandas as pd
 from patterns import current
 from rules import bench, etf_signals, stock_signals, tick
 from shape_study import NAMES, daily
+from inverse_v2 import daily as inverse_v2_daily
 
 
 def _day(s):
@@ -206,6 +207,7 @@ def build(quotes, report, risk=None):
                 result['shapes']['00632R'] = shapes
             result['etf'] = _latest(f, market, etf=True)
             result['patterns']['00632R'] = current(f, market, True)
+            result['inverseV2'] = {'version':2, 'asOf':day, 'plans':inverse_v2_daily(f, market)}
             result['shapeCharts']['00632R'] = _chart(f, etf=True)
     return result
 

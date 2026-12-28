@@ -47,7 +47,7 @@ async function read() {
   let fallback=await get('../data/latest.json').catch(()=>get(raw+'data/latest.json'));
   return BearModel.build(fallback);
 }
-let breadth=null,gapData=null,whole=null;
+let breadth=null,gapData=null,whole=null,inverseV2=null;
 let rankScope=new URLSearchParams(location.search).get('scope')||'all';
 let rankings=null, pools={stock:[],etf:[]},rankSide=new URLSearchParams(location.search).get('side')==='etf'?'etf':'stock';
 let rankPeriod='full',rankOrder='win',rankDense=false,rankPage=1;
@@ -243,7 +243,7 @@ function selectView(reset=false){
     const side=prefix==='S'?'stock':'etf';
     let opts='';
     if(hasNew){
-      opts=`<option value="mix${prefix}">綜合觀察 · 按策略勝率</option><optgroup label="新型態 · 十年勝率排序">`+
+      opts=`<option value="mix${prefix}">預設風控 · 先驗收淨報酬</option><optgroup label="舊型態 · 僅研究對照">`+
        pools[side].map(v=>`<option value="${v.key}">${fmt(v.full.win_rate)}% · ${v.key} ${esc(v.name)} · ${esc(v.policy[0])}</option>`).join('')+'</optgroup>';
     }
     if(enabled)opts+='<optgroup label="歷史對照策略">'+Array.from({length:5},(_,i)=>prefix+(i+1)).map(k=>
@@ -251,7 +251,7 @@ function selectView(reset=false){
     if(key==='E0')opts='<option value="E0">目前無同日研究價位</option>'+opts;
     const m=(rankings?.results[key]||study?.results[key])?.full,base=key.endsWith('0');
     const count=prefix==='S'?rows.length+' 檔已核實。':'';
-    const hint=key.startsWith('mix')?count+'每檔先取燈數最多、同燈勝率最高的達頻率策略。顯示策略歷史勝率，未預測個股勝率。':
+    const hint=key.startsWith('mix')?count+'反一僅允許通過樣本、淨報酬、分期及滑價壓力門檻的策略進入綜合觀察；沒有合格組合即空手。':
       base?'原版五燈僅供模擬。':count+'灰框只供試算。'+(m?.mean_ret<0?'扣成本後平均虧損，五燈全亮也不進場。':'仍須新期間驗證，暫不啟動。');
     const title=m?`十年 ${fmt(m.n,0)} 筆　勝率 ${fmt(m.win_rate)}%　平均 ${delta(m.mean_ret)}`:'依策略十年勝率由高到低排列';
     $(node).innerHTML=`<details class="panel"><summary>比較其他反一研究策略</summary><div class="mode"><label>切換策略<select id="rule${prefix}" aria-label="${prefix==='S'?'個股':'反一'}研究版本">${opts}</select></label>
@@ -303,10 +303,23 @@ function studyHint(){
   el.innerHTML=`<div><b>原版個股 ${a.full.n} 筆，反一 ${b.full.n} 筆</b><p>這是十年內完成的模擬交易。${!study.picks.stock.qualified&&!study.picks.etf.qualified?'兩邊都未達高勝率門檻，今天僅作觀察。':'詳見保留期驗收。'}</p>${links.length?'<div class="quickLinks">'+links.join('')+'</div>':''}</div><button data-open="study">看十年回測 ↗</button>`;
 }
 
+async function loadInverseV2(){
+  try {
+    const d=await get('inverse-v2.json').catch(()=>get(raw+'bear/inverse-v2.json'));
+    const keys=['V2A-5','V2A-8','V2B-5','V2B-8','V2C-5','V2C-8'];
+    if(d?.version!==2||d.retrospective!==true||d.sessions<2400||
+       Object.keys(d.results||{}).length!==keys.length||
+       !keys.every(k=>d.results[k]?.key===k&&typeof d.results[k].qualified==='boolean'&&
+         ['full','train','validation','test','oot'].every(p=>Number.isInteger(d.results[k][p]?.n))))throw Error('invalid');
+    inverseV2=d;
+  } catch {inverseV2=null;}
+  if(original)extra();
+}
 async function load() {
   const tasks=[];
   if(!study)tasks.push(loadStudy());
   tasks.push(ShapeView.init());
+  tasks.push(loadInverseV2());
   if(!rankings||!gapData||!breadth)tasks.push(loadRanks());
   try {
     const r=await read();
@@ -402,12 +415,49 @@ function list() {
   $('list').innerHTML=partial+(found.length?found.slice(0,pageSize).map(r=>card(r)).join(''):`<div class="empty"><b>${report?'這組條件目前沒有結果':'等候完整行情'}</b><p>${report?'可以切回全部，或到下方看型態圖解。':'資料暫停時不顯示候選。'}</p></div>`);
   $('more').hidden=pageSize>=found.length;
 }
+function inverseDecision(){
+  const el=$('inverseDecision');
+  if(!el)return;
+  const quote=original?.etf, current=active()&&quote?.history===true;
+  const choices=pools.etf||[], checked=choices.length===84;
+  const allowed=choices.filter(BearLeader.inverseEligible);
+  const v2=Object.values(inverseV2?.results||{});
+  const passed=v2.filter(r=>r.qualified);
+  const exp=original?.experiments?.inverseV2;
+  const daily=exp?.version===2&&exp.asOf===original?.date&&Array.isArray(exp.plans)?exp.plans:null;
+  const hits=(daily||[]).filter(p=>passed.some(r=>r.key===p.key)&&
+    [p.lo,p.hi,p.stop,p.target,p.rr].every(Number.isFinite)&&p.rr>=2&&
+    p.stop<p.lo&&p.lo<=p.hi&&p.hi<p.target);
+  const prior=checked?choices.filter(r=>Number.isFinite(r.full.mean_ret)).sort((a,b)=>b.full.mean_ret-a.full.mean_ret):[];
+  const status=!current?'等待當日收盤資料':!checked?'等待回測核對':hits.length?'研究條件成立｜仍不啟動交易':
+    !allowed.length?'空手｜沒有通過驗收的策略':'空手｜等待新期間驗證';
+  const reasons=!current?'非當日有效收盤；禁止沿用舊價。':
+    hits.length?'僅供新策略模擬，次日開盤仍需驗價；既有十年已被研究使用，未經新期間實測。':
+    '亮滿五燈不等於有獲利優勢，不提供預設買點。';
+  const rankRows=v2.map(r=>'<tr><td>'+esc(r.name)+' · '+r.hold+'日</td><td>'+fmt(r.full.n,0)+'</td><td>'+delta(r.full.mean_ret)+'</td><td>'+delta(r.test.mean_ret)+'</td><td>'+delta(r.full.stress)+'</td><td>'+(r.qualified?'研究通過':'未通過')+'</td></tr>').join('');
+  const names={'V2A':'空頭續跌・10日收盤新低','V2B':'弱勢反彈失敗・5日線再破','V2C':'月線轉空・首次跌破'};
+  el.innerHTML=`<article class="panel card inverse-decision">
+    <div class="title"><div><h3>00632R 反一決策</h3><small>${esc(original?.date||'資料待核')} 收盤研究</small></div><span class="pill wait">不下單</span></div>
+    <h2 class="warn">${status}</h2><p>${reasons}</p>
+    ${metrics([['反一收盤',quote?fmt(quote.close):'—'],['舊組驗收',checked?allowed.length+' / '+choices.length:'待核'],['V2回測驗收',v2.length?passed.length+' / '+v2.length:'待產出']])}
+    ${prior.length?`<p>舊組最佳平均淨報酬 ${delta(prior[0].full.mean_ret)}（${esc(prior[0].key)}，${prior[0].full.n} 筆）。全期正報酬 ${prior.filter(r=>r.full.mean_ret>0).length} 組；勝率不單獨決策。</p>`:''}
+    <h3>反一 V2｜趨勢研究</h3>
+    <p>三種型態、5／8 日退出；臺灣50轉弱、反一站上5日與月線、量價確認、不追急漲。停損使用前14日波動、次日開盤重算淨風報比至少2，停損距離不超過4%。</p>
+    <p><b>同日型態：</b>${!daily?'等待新版同日資料':daily.length?daily.map(p=>esc(names[p.key?.split('-')[0]]||p.key)+' · '+esc(p.key?.split('-')[1])+'日').join('、'):'無符合條件'}。</p>
+    ${current&&hits.length?hits.map(p=>'<p>模擬參考 '+esc(p.key)+'｜區間 '+fmt(p.lo)+'～'+fmt(p.hi)+'｜停損 '+fmt(p.stop)+'｜目標 '+fmt(p.target)+'｜淨R/R '+fmt(p.rr)+'</p>').join(''):''}
+    <details><summary>V2 十年回測結果與成本</summary>
+      ${v2.length?`<p>${esc(inverseV2.from_date)}～${esc(inverseV2.to_date)}，真實ETF日線；歷史分期檢查，非未見過的盲測。</p><div style="overflow-x:auto"><table><thead><tr><th>型態</th><th>筆數</th><th>平均淨報酬</th><th>近兩年</th><th>三倍滑價</th><th>驗收</th></tr></thead><tbody>${rankRows}</tbody></table></div><a href="inverse-v2.json">完整回測 JSON</a>`:'<p>新版歷史回測尚未產出；不能把測試訊號視為策略獲利。</p>'}
+      <p>手續費雙邊各0.1425%（最低20元）、反一賣出稅0.1%、單邊滑價0.05%，壓力0.15%。模擬單筆風險0.25%、部位20%上限，不重疊持倉。跳空可能超出停損。</p>
+    </details>
+  </article>`;
+}
 function extra() {
+  inverseDecision();
   const etf=report?.etf,quote=original?.etf;
   const research=etf&&report?.ek!=='E0'&&etf.plan?.rule!=='E0';
   $('inverseDate').textContent=original?.date?original.date+(active()?' 收盤':' 歷史回顧'):'資料待核';
   const content=research?card({...etf,ready:false}):
-    quote?`<article class="card"><div class="title"><h3>${esc(quote.name||'元大台灣50反1')} <span class="ticker">00632R</span></h3><div class="price">${fmt(quote.close)}</div></div><p>目前沒有可核對的新版反一研究價位，不沿用舊版五燈或舊買賣點。</p><div class="actions">${yahoo(quote)}<button data-action="watch" data-code="00632R" data-mode="E0">${watch['00632R']?'移除追蹤':'＋ 追蹤'}</button></div></article>`:
+    quote?`<article class="card"><div class="title"><h3>${esc(quote.name||'元大台灣50反1')} <span class="ticker">00632R</span></h3><div class="price">${fmt(quote.close)}</div></div><p>預設不顯示未通過驗收的研究買點。舊組可由上方研究策略選單手動檢視，不作交易建議。</p><div class="actions">${yahoo(quote)}<button data-action="watch" data-code="00632R" data-mode="E0">${watch['00632R']?'移除追蹤':'＋ 追蹤'}</button></div></article>`:
     '<div class="empty"><b>反一資料暫停</b><p>臺灣 50 與 00632R 至少需 26 個對齊的交易日，不以加權指數替代。</p></div>';
   $('etfBody').innerHTML=`<div class="grid">${content}<details class="panel"><summary>反一策略與風險說明</summary>
     <p>00632R 追蹤臺灣 50 的單日反向一倍。多日報酬會受複利、追蹤誤差與成本影響。</p>

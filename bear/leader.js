@@ -29,12 +29,21 @@
       ||b.full.n-a.full.n||a.key.localeCompare(b.key));
   }
   const dense=r=>r.full.n>=100&&r.full.days>=60;
+  // ETF defaults must not promote a negative expectancy or a lucky small sample.
+  // Research-only even when all historical gates pass.
+  function inverseEligible(r){
+    return r?.side==='etf'&&r.qualified===true&&dense(r)&&
+      ['full','train','validation','test','oot'].every(k=>{
+        const m=r[k];
+        return m&&m.n>0&&m.mean_ret>0&&m.stress>0&&m.pf>=1.1&&m.book_ret>0;
+      });
+  }
   function match(r,bits,choices,auto){
     if(!r?.history||!bits)return null;
     let picked=null,best=-1,mask=0;
     for(const q of choices){
       const n=bits[q.key.split('-')[0]];
-      if(!Number.isInteger(n)||n<0||n>31||auto&&!dense(q)||q.side!==(r.etf?'etf':'stock'))continue;
+      if(!Number.isInteger(n)||n<0||n>31||auto&&!(r.etf?inverseEligible(q):dense(q))||q.side!==(r.etf?'etf':'stock'))continue;
       const count=n.toString(2).replaceAll('0','').length;
       if(count>best){best=count;picked=q;mask=n;}
       if(best===5)break;
@@ -78,6 +87,6 @@
     }
     return rows;
   }
-  const api={price,quote,pool,match,dense,outcome,edges};
+  const api={price,quote,pool,match,dense,inverseEligible,outcome,edges};
   if(node)module.exports=api;else root.BearLeader=api;
 })(globalThis);

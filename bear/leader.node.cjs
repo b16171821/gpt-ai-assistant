@@ -50,3 +50,17 @@ test('兩端與中間價分別依跳動單位重算，費用按實際張數或�
   assert.equal(outcome({entry:10,stop:9,target:8,etf:true}),null);
   assert.ok(outcome({entry:12,target:12.01,stop:11,etf:true}).gain<0);
 });
+
+test('ETF autoplay rejects loss-making or unvalidated historical strategies',()=>{
+  const {inverseEligible}=require('./leader.js');
+  const x={n:110,days:110,mean_ret:.4,stress:.2,pf:1.3,book_ret:1};
+  const row={key:'B01-1',name:'ETF',side:'etf',labels,policy,qualified:true,
+    full:x,train:x,validation:x,test:x,oot:x};
+  const r={history:true,etf:true,close:11.7};
+  assert.equal(inverseEligible(row),true);
+  for(const bad of [{qualified:false},{test:{...x,mean_ret:-.1}},{full:{...x,stress:-.1}},{full:{...x,n:99}}]){
+    assert.equal(match(r,{B01:31},[{...row,...bad}],true),null);
+    assert.equal(match(r,{B01:31},[{...row,...bad}],false).ready,false);
+  }
+  assert.equal(match(r,{B01:31},[row],true).ready,false);
+});
