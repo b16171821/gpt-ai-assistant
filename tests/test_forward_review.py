@@ -1,5 +1,5 @@
 import unittest
-from scripts.update_forward_review import record, advance, update
+from scripts.update_forward_review import record, advance, update, admissible, apply_cost
 def plan(side="short"):
     return record(side,"2026-12-28","1234","測試","W","research",99,101,104 if side=="short" else 96,85 if side=="short" else 115,2,100)
 def bar(o,h,l,c):
@@ -21,4 +21,39 @@ class ReviewTest(unittest.TestCase):
         self.assertEqual(out["records"][0]["status"],"WAIT")
     def test_same_date_no_rewrite(self):
         r=plan();advance(r,"2026-12-28",bar(100,105,80,90));self.assertEqual(r["status"],"WAIT")
+    def test_cost_long_and_short_and_inverse(self):
+        for side in ["long","short","inverse"]:
+            r=plan(side)
+            price=85 if side=="short" else 115
+            r.update(status="TARGET",entry=100,exit=price,entryDate="2026-12-29",exitDate="2026-12-29")
+            apply_cost(r)
+            self.assertGreater(r["cost"]["total"],0)
+            self.assertAlmostEqual(r["netReturnPct"],15-r["cost"]["total"]/1000,places=3)
+            self.assertAlmostEqual(r["cost"]["tax"],300 if side=="short" else 115 if side=="inverse" else 345)
+            self.assertEqual(r["cost"]["borrow"]>0,side=="short")
+    def test_cost_minimum_and_calendar(self):
+        r=plan("short");r.update(status="TIMEOUT",entry=10,exit=9,entryDate="2026-12-25",exitDate="2026-12-28")
+        apply_cost(r);self.assertEqual(r["cost"]["fee"],40);self.assertEqual(r["cost"]["calendarDays"],4)
+        self.assertAlmostEqual(r["cost"]["borrow"],6.58,places=2)
+    def test_point_in_time_archive(self):
+        dates=["2026-12-24","2026-12-28"]
+        self.assertTrue(admissible(dates[0],"2026-12-24T18:00:00+08:00",dates))
+        self.assertFalse(admissible(dates[0],"2026-12-28T09:01:00+08:00",dates))
+        self.assertFalse(admissible(dates[0],"2026-12-24T13:00:00+08:00",dates))
+    def test_three_strategies_next_day_idempotent(self):
+        day="2026-12-28";next_day="2026-12-29"
+        rows=[plan(side) for side in ["long","short","inverse"]]
+        for i,r in enumerate(rows):r["code"]=str(i);r["source"]="archive"
+        quotes={next_day:{str(i):bar(100,102,84,90) if r["side"]=="short" else bar(100,116,98,110) for i,r in enumerate(rows)}}
+        args=({"stocks":[]},{},{},[day,next_day],quotes,next_day)
+        a=update({"records":[]},*args,archived=rows)
+        self.assertEqual({r["status"] for r in a["records"]},{"TARGET"})
+        self.assertTrue(all(r["netReturnPct"]<r["returnPct"] for r in a["records"]))
+        b=update(a,*args,archived=rows)
+        self.assertEqual(a,b)
+    def test_late_archive_not_counted(self):
+        r=plan();r["status"]="ARCHIVE_ONLY"
+        out=update({"records":[]},{"stocks":[]},{},{},["2026-12-29"],{"2026-12-29":{"1234":bar(100,102,84,90)}},"2026-12-29",archived=[r])
+        self.assertEqual(out["records"][0]["status"],"ARCHIVE_ONLY")
+        self.assertNotIn("netReturnPct",out["records"][0])
 if __name__=="__main__":unittest.main()

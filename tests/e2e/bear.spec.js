@@ -154,7 +154,7 @@ test('手機跨日保留有日期的放空與反一歷史試算，不能當成�
       patterns:{'1319':{A01:0,A02:31},'00632R':{B01:31}}}};
   await page.route('**/bear/report.json*',r=>r.fulfill({json}));
   const cases=[
-    {tab:'inverse',selector:'#inverse',labels:['參考買入價','目標賣出價','停損賣出價'],prices:['11.27','11.16～11.38','11.40','11.04'],
+    {tab:'inverse',selector:'#etfBody',labels:['參考買入價','目標賣出價','停損賣出價'],prices:['11.27','11.16～11.38','11.40','11.04'],
       edges:[
         {key:'lo',label:'最低',entry:'11.16',target:'11.29',stop:'10.93',gain:'+0.68%',loss:'-2.54%'},
         {key:'hi',label:'最高',entry:'11.38',target:'11.52',stop:'11.15',gain:'+0.74%',loss:'-2.50%'}
@@ -166,6 +166,10 @@ test('手機跨日保留有日期的放空與反一歷史試算，不能當成�
   for(const {tab,selector,labels,prices,edges} of cases){
     await page.locator('[data-slim-tab="picks"]').click();
     await page.locator('[data-tab="'+tab+'"]').click();
+    await expect(page.locator('#inverseDecision')).toContainText('不下單');
+    await expect(page.locator('#etfBody .price-reference')).toHaveCount(0);
+    await page.locator('#etfMode summary').click();
+    await page.locator('#ruleE').selectOption('B01-1');
     const row=page.locator(selector+' .card');
     const history=row.locator('.price-reference');
     await expect(history).toBeVisible();
@@ -199,6 +203,10 @@ test('手機跨日保留有日期的放空與反一歷史試算，不能當成�
   for(const {tab,selector,prices} of cases){
     await page.locator('[data-slim-tab="picks"]').click();
     await page.locator('[data-tab="'+tab+'"]').click();
+    await expect(page.locator('#inverseDecision')).toContainText('不下單');
+    await expect(page.locator('#etfBody .ba-preview')).toHaveCount(0);
+    await page.locator('#etfMode summary').click();
+    await page.locator('#ruleE').selectOption('B01-1');
     const preview=page.locator(selector+' .card .ba-preview');
     await expect(preview).toBeVisible();
     for(const text of prices)await expect(preview).toContainText(text);
@@ -207,4 +215,5 @@ test('手機跨日保留有日期的放空與反一歷史試算，不能當成�
   }
   expect(errors).toEqual([]);
 });
+
 
