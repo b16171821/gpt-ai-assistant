@@ -53,7 +53,7 @@ body.slim{--bg:#0f172a;--panel:#111827;--line:#334155;--white:#f1f5f9;--dim:#a7b
 .pick-chart summary,.pick-help summary{padding:10px 0;color:#bfdbfe;font-size:14px}
 .pick-chart table{font-size:14px;border-collapse:collapse;width:100%;text-align:center}
 .pick-chart :is(td,th){padding:6px 0;border-bottom:1px solid #304058}
-.pick-actions{grid-template-columns:1fr 1fr 1.2fr}
+.pick-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
 .pick-actions :is(a,button){display:grid;place-items:center;margin:0;padding:7px 1px;font-size:14px;font-weight:650;background:#1e2c42;color:#dbebff;border-radius:8px;border:1px solid #344b67;min-height:42px}
 .pick-actions a{background:none;color:#a8d0ff}
 .pick-actions [data-pick-calc]{background:#2563eb;border-color:#2563eb;color:#fff}
@@ -83,7 +83,7 @@ body:not(.slim) .top{flex-wrap:wrap}
 /* Shared navigation; the two direction links stay in the same place on all screens. */
 .slim{background:#050919;color:#edf2fa}
 .slim header{background:#050919}
-.slim .apo-direction{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:9px 0 5px;margin:auto}
+.slim .apo-direction{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:9px 0 5px;margin:auto}
 .apo-direction a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 8px;border:1px solid #34445f;border-radius:9px;background:#111827;color:#c2ccdb;font-weight:750;text-align:center;text-decoration:none}
 .apo-direction a[aria-current=page]{color:#6ee7b7;background:#123b35;border-color:#34d399}
 #slimNav{background:#050919;margin-top:4px;padding:0}

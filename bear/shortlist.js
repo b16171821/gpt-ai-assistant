@@ -103,7 +103,7 @@ const PickBoard=(()=>{
         <p>2025年起測試期：${m.test.n} 筆，勝率 ${fmt(m.test.win_rate)}%，平均 ${delta(m.test.mean_ret)}。</p>
         <p>個股近兩年：${s.test?.n??0} 筆，平均 ${delta(s.test?.mean_ret)}。毛目標為模擬出場參數，非價格預測；跳空可能超過停損。</p>
       </details>
-      <div class="pick-actions"><button data-pick-calc="${code}">帶入試算</button><button data-pick-watch="${code}">${button}</button>
+      <div class="pick-actions"><a href="../review.html?side=short&amp;code=${encodeURIComponent(code)}">策略復盤</a><button data-pick-calc="${code}">帶入試算</button><button data-pick-watch="${code}">${button}</button>
         <a href="${href}" target="_blank" rel="noopener noreferrer" aria-label="${code} 查看 Yahoo 股價">Yahoo 股價 ↗</a></div>
     </article>`;
   }

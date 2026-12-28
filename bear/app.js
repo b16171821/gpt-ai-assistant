@@ -438,7 +438,7 @@ function inverseDecision(){
   const names={'V2A':'空頭續跌・10日收盤新低','V2B':'弱勢反彈失敗・5日線再破','V2C':'月線轉空・首次跌破'};
   el.innerHTML=`<article class="panel card inverse-decision">
     <div class="title"><div><h3>00632R 反一決策</h3><small>${esc(original?.date||'資料待核')} 收盤研究</small></div><span class="pill wait">不下單</span></div>
-    <h2 class="warn">${status}</h2><p>${reasons}</p>
+    <h2 class="warn">${status}</h2><p>${reasons}</p><p><a href="../review.html?side=inverse&amp;code=00632R">策略復盤｜逐日達標紀錄</a></p>
     ${metrics([['反一收盤',quote?fmt(quote.close):'—'],['舊組驗收',checked?allowed.length+' / '+choices.length:'待核'],['V2回測驗收',v2.length?passed.length+' / '+v2.length:'待產出']])}
     ${prior.length?`<p>舊組最佳平均淨報酬 ${delta(prior[0].full.mean_ret)}（${esc(prior[0].key)}，${prior[0].full.n} 筆）。全期正報酬 ${prior.filter(r=>r.full.mean_ret>0).length} 組；勝率不單獨決策。</p>`:''}
     <h3>反一 V2｜趨勢研究</h3>
