@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-29 01:17:07",
+    "updatedAt": "2026-12-29 02:11:10",
     "version": "strategy-tracking-v4",
     "activeCount": 80,
     "endedCount": 1006,
@@ -10,7 +10,7 @@
     "maxWaitingTradingDays": 15,
     "legacyLocksImported": 360,
     "legacySnapshotStocksImported": 500,
-    "lifecycleHistoriesEvaluated": 1084
+    "lifecycleHistoriesEvaluated": 984
   },
   "records": [
     {
@@ -48969,7 +48969,7 @@
       "strategyDataDate": "2026-06-16",
       "trackingCreatedDate": "2026-06-16",
       "maxCloseDuringTracking": 178.0,
-      "activeStop": 169.44,
+      "activeStop": 125.61,
       "exitPriceBasis": "close",
       "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
     },
@@ -49706,7 +49706,7 @@
       "strategyDataDate": "2026-07-17",
       "trackingCreatedDate": "2026-07-17",
       "maxCloseDuringTracking": 43.0,
-      "activeStop": 36.48,
+      "activeStop": 27.74,
       "exitPriceBasis": "close",
       "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
     },
@@ -50084,7 +50084,7 @@
       "strategyDataDate": "2026-07-09",
       "trackingCreatedDate": "2026-07-09",
       "maxCloseDuringTracking": 81.6,
-      "activeStop": 69.98,
+      "activeStop": 58.88,
       "exitPriceBasis": "close",
       "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
     },
@@ -50243,7 +50243,7 @@
       "strategyDataDate": "2026-06-08",
       "trackingCreatedDate": "2026-06-08",
       "maxCloseDuringTracking": 543.0,
-      "activeStop": 331.68,
+      "activeStop": 289.06,
       "exitPriceBasis": "close",
       "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
     },
@@ -50928,7 +50928,7 @@
       "strategyDataDate": "2026-06-25",
       "trackingCreatedDate": "2026-06-25",
       "maxCloseDuringTracking": 45.0,
-      "activeStop": 28.38,
+      "activeStop": 23.38,
       "exitPriceBasis": "close",
       "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
     },
@@ -51134,7 +51134,7 @@
       "strategyDataDate": "2026-06-29",
       "trackingCreatedDate": "2026-06-29",
       "maxCloseDuringTracking": 26.2,
-      "activeStop": 22.94,
+      "activeStop": 18.19,
       "exitPriceBasis": "close",
       "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
     },
@@ -51448,7 +51448,7 @@
       "strategyDataDate": "2026-06-08",
       "trackingCreatedDate": "2026-06-08",
       "maxCloseDuringTracking": 78.2,
-      "activeStop": 62.98,
+      "activeStop": 46.51,
       "exitPriceBasis": "close",
       "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
     },
@@ -52339,7 +52339,7 @@
       "strategyDataDate": "2026-06-26",
       "trackingCreatedDate": "2026-06-26",
       "maxCloseDuringTracking": 25.05,
-      "activeStop": 23.04,
+      "activeStop": 19.88,
       "exitPriceBasis": "close",
       "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
     },
@@ -53142,7 +53142,7 @@
       "strategyDataDate": "2026-06-23",
       "trackingCreatedDate": "2026-06-23",
       "maxCloseDuringTracking": 223.0,
-      "activeStop": 211.2,
+      "activeStop": 185.75,
       "exitPriceBasis": "close",
       "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
     },
@@ -54019,7 +54019,7 @@
       "strategyDataDate": "2026-06-04",
       "trackingCreatedDate": "2026-06-04",
       "maxCloseDuringTracking": 40.25,
-      "activeStop": 34.61,
+      "activeStop": 26.43,
       "exitPriceBasis": "close",
       "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
     },
@@ -85761,7 +85761,7 @@
       "manualRemoved": false,
       "manualRemovedAt": null,
       "maxCloseDuringTracking": 95.2,
-      "activeStop": 89.09,
+      "activeStop": 67.61,
       "exitPriceBasis": "close",
       "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
     },
@@ -91639,7 +91639,7 @@
       "manualRemoved": false,
       "manualRemovedAt": null,
       "maxCloseDuringTracking": 1485.0,
-      "activeStop": 1377.6,
+      "activeStop": 1320.0,
       "exitPriceBasis": "close",
       "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
     },
@@ -209366,7 +209366,7 @@
       "manualRemoved": false,
       "manualRemovedAt": null,
       "maxCloseDuringTracking": 87.3,
-      "activeStop": 83.81,
+      "activeStop": 76.8,
       "exitPriceBasis": "close",
       "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
     },
@@ -262578,7 +262578,7 @@
       "manualRemoved": false,
       "manualRemovedAt": null,
       "maxCloseDuringTracking": 32.7,
-      "activeStop": 27.55,
+      "activeStop": 25.06,
       "exitPriceBasis": "close",
       "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
     },
@@ -264105,7 +264105,7 @@
       "manualRemoved": false,
       "manualRemovedAt": null,
       "maxCloseDuringTracking": 36.9,
-      "activeStop": 32.35,
+      "activeStop": 29.6,
       "exitPriceBasis": "close",
       "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
     },
@@ -265633,7 +265633,7 @@
       "manualRemoved": false,
       "manualRemovedAt": null,
       "maxCloseDuringTracking": 133.0,
-      "activeStop": 127.68,
+      "activeStop": 115.64,
       "exitPriceBasis": "close",
       "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
     },
@@ -267686,7 +267686,7 @@
       "manualRemoved": false,
       "manualRemovedAt": null,
       "maxCloseDuringTracking": 77.4,
-      "activeStop": 74.3,
+      "activeStop": 67.58,
       "exitPriceBasis": "close",
       "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
     },
@@ -269459,7 +269459,7 @@
       "manualRemoved": false,
       "manualRemovedAt": null,
       "maxCloseDuringTracking": 12.15,
-      "activeStop": 11.66,
+      "activeStop": 10.61,
       "exitPriceBasis": "close",
       "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
     },
