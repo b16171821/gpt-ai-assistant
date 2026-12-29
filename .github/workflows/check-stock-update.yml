@@ -62,30 +62,49 @@ jobs:
           from check_update_freshness import TW
           from pathlib import Path
 
-          def read_date(path):
+          def read_json(path):
               try:
-                  return json.loads(Path(path).read_text(encoding="utf-8"))["date"]
-              except (OSError, ValueError, KeyError, TypeError):
-                  return ""
+                  data = json.loads(Path(path).read_text(encoding="utf-8"))
+                  return data if isinstance(data, dict) else {}
+              except (OSError, ValueError, TypeError):
+                  return {}
+
+          def read_date(path):
+              return read_json(path).get("date", "")
 
           latest = json.loads(Path("data/latest.json").read_text(encoding="utf-8"))["meta"]["officialDataDate"]
           now = datetime.now(TW)
           same_session = latest == now.date().isoformat() and (now.hour, now.minute) >= (14, 30)
-          bear_needed = same_session and any(read_date(p) != latest for p in ("bear/report.json", "bear/shortlist.json"))
-          wave_needed = read_date("bear/tw-wave.json") != latest and (latest != now.date().isoformat() or same_session)
+          bear = read_json("bear/report.json")
+          inverse = (bear.get("experiments") or {}).get("inverseV2") or {}
+          inverse_ready = (bear.get("date") == latest and inverse.get("version") == 2
+                           and inverse.get("asOf") == latest and isinstance(inverse.get("plans"), list))
+          wave_ready = read_date("bear/tw-wave.json") == latest
+          bear_needed = same_session and (not inverse_ready or read_date("bear/shortlist.json") != latest)
+          wave_needed = not wave_ready and (latest != now.date().isoformat() or same_session)
+          review = read_json("data/forward_review.json")
+          dates = review.get("sourceDates") or {}
+          review_ready = (review.get("version") == 2 and review.get("asOf") == latest
+                          and all(dates.get(side) == latest for side in ("long", "short", "inverse"))
+                          and isinstance(review.get("records"), list))
+          # The existing watchdog also reconciles the ledger after all three inputs are ready.
+          review_needed = bool(latest and inverse_ready and wave_ready and not review_ready
+                               and (review.get("asOf") or "") <= latest)
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
               print("bear_needed=" + str(bear_needed).lower(), file=out)
               print("wave_needed=" + str(wave_needed).lower(), file=out)
+              print("review_needed=" + str(review_needed).lower(), file=out)
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
-              print(f"官方收盤 {latest}；反一 {read_date('bear/report.json')}；主跌段 {read_date('bear/tw-wave.json')}", file=out)
+              print(f"官方收盤 {latest}；反一 {inverse.get('asOf', '')}；主跌段 {read_date('bear/tw-wave.json')}；復盤 {review.get('asOf', '')}", file=out)
           PY
-      - name: Request catch-up for stale bear or downswing reports
+      - name: Request catch-up for stale bear, downswing or forward review
         if: steps.freshness.outputs.needs_update == 'false'
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           BEAR_NEEDED: ${{ steps.derived.outputs.bear_needed }}
           WAVE_NEEDED: ${{ steps.derived.outputs.wave_needed }}
+          REVIEW_NEEDED: ${{ steps.derived.outputs.review_needed }}
         run: |
           set -euo pipefail
           dispatch_if_idle() {
@@ -102,3 +121,4 @@ jobs:
           }
           if [ "$BEAR_NEEDED" = true ]; then dispatch_if_idle bear-research.yml; fi
           if [ "$WAVE_NEEDED" = true ]; then dispatch_if_idle tw-wave.yml; fi
+          if [ "$REVIEW_NEEDED" = true ]; then dispatch_if_idle forward-review.yml; fi
