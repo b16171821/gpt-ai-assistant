@@ -117,6 +117,7 @@ const PickBoard=(()=>{
   }
   function render(){
     const query=$('pickQuery').value.trim().toLowerCase(),min=Number($('pickMin').value)||15;
+    $('pickHistoryLink').href='../review.html?side=short'+(query?'&code='+encodeURIComponent(query):'');
     const found=rows.filter(r=>r.plan.grossTarget>=min&&($('pickStatus').value==='all'||($('pickStatus').value==='validated'?r.status==='validated':r.stats.n>=5&&r.stats.mean_ret>0))&&(r.name+r.code+r.pattern).toLowerCase().includes(query));
     $('pickTotal').textContent=data?found.length+' 檔':'';
     $('pickList').innerHTML=found.length?found.map(r=>draw(r,rows.indexOf(r)+1)).join(''):

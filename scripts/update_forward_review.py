@@ -50,10 +50,16 @@ def seed(main,wave,bear,day):
         rows.append(record("long",day,x["code"],x["name"],str(x.get("pattern") or "五燈"),"qualified" if formal else "research",
                          x.get("chaseRangeLow"),x.get("chaseRangeHigh"),x.get("stopLoss"),x.get("target"),20,x["close"]))
     if wave.get("date")==day:
-        for x in wave.get("rows",[]):
+        for i,x in enumerate(wave.get("rows",[]),1):
             p=x["plan"]
-            rows.append(record("short",day,x["code"],x["name"],str(p["key"]),"qualified" if x.get("status")=="validated" else "research",
-                               p["lo"],p["hi"],p["stop"],p["target"],p["hold"],x["close"]))
+            r=record("short",day,x["code"],x["name"],str(p["key"]),"qualified" if x.get("status")=="validated" else "research",
+                     p["lo"],p["hi"],p["stop"],p["target"],p["hold"],x["close"])
+            if r:
+                stats=x.get("stats") or {}
+                r["originalCard"]=dict(sourceOrder=i,pattern=x.get("pattern"),ruleText=x.get("rule"),
+                    winRate=stats.get("win_rate"),sample=stats.get("n"),wins=stats.get("wins"),
+                    meanReturn=stats.get("mean_ret"),gain=p.get("gain"),gainTop=p.get("gainTop"))
+                rows.append(r)
     if bear.get("date")==day:
         exp=bear.get("experiments",{}).get("inverseV2",{})
         quote=bear.get("etf") or {}
@@ -120,12 +126,21 @@ def advance(r,day,b):
         finish(r,"STOP",day,r["stop"])
     elif target:finish(r,"TARGET",day,r["target"])
     elif r["days"]>=r["hold"]:finish(r,"TIMEOUT",day,b["close"])
+def preserve_original_card(existing, candidate):
+    """Fill missing display metadata only from a matching frozen original plan."""
+    if ("originalCard" not in existing and candidate.get("originalCard")
+        and all(existing.get(k)==candidate.get(k) for k in
+                ("id","lo","hi","stop","target","hold","signalClose"))):
+        existing["originalCard"]=candidate["originalCard"]
+
 def update(old, main, wave, bear, sessions, quotes, day, archived=(), coverage=None):
     # Append-only signal identity; a rerun never replaces frozen prices or a result.
     rows={r["id"]:r for r in old.get("records",[])}
     for r in archived:
         if r["id"] not in rows or rows[r["id"]]["status"]=="ARCHIVE_ONLY" and r["status"]!="ARCHIVE_ONLY":
             rows[r["id"]]=r
+        else:
+            preserve_original_card(rows[r["id"]],r)
     for r in rows.values():
         if r["status"] in TERMINAL:
             apply_cost(r)
@@ -136,7 +151,8 @@ def update(old, main, wave, bear, sessions, quotes, day, archived=(), coverage=N
                 if r.get("gapDate") or r["status"] in TERMINAL:break
     for r in seed(main,wave,bear,day):
         r["source"]="forward"
-        rows.setdefault(r["id"],r)
+        existing=rows.setdefault(r["id"],r)
+        preserve_original_card(existing,r)
     for r in rows.values():r.setdefault("source","forward")
     return dict(version=2,costModel=COST,archiveCoverage=coverage or old.get("archiveCoverage",{}),asOf=day,sourceDates={"long":day,"short":wave.get("date"),"inverse":bear.get("date")},records=sorted(rows.values(),key=lambda r:(r["date"],r["side"],r["code"],r["rule"]),reverse=True))
 def quote_rows(payload, day):

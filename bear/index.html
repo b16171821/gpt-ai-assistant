@@ -20,7 +20,7 @@
 <script defer src="shape-ui.js?v=50"></script>
 <link rel="stylesheet" href="shortlist.css?v=81">
 <script defer src="optimization-ui.js?v=3"></script>
-<script defer src="shortlist.js?v=81"></script>
+<script defer src="shortlist.js?v=82"></script>
 <script defer src="app.js?v=74"></script>
 </head>
 <body class="slim">
@@ -52,7 +52,7 @@
   </details>
   <section id="picks">
     <div class="pick-heading"><h2>主跌段候選 <span id="pickTotal"></span></h2><span id="pickDate">核對收盤中</span></div>
-    <p id="pickSummary" class="wave-summary">核對資料中</p><div class="pick-filter"><input type="search" id="pickQuery" aria-label="搜尋代號、公司或型態" placeholder="搜尋代號、公司或型態">
+    <p id="pickSummary" class="wave-summary">核對資料中</p><p><a id="pickHistoryLink" href="../review.html?side=short">查詢歷史策略卡／追蹤結果</a>（未入選也可查詢）</p><div class="pick-filter"><input type="search" id="pickQuery" aria-label="搜尋代號、公司或型態" placeholder="搜尋代號、公司或型態">
       <select id="pickMin" aria-label="毛停利目標"><option value="15">目標 ≥ 15%</option><option value="20">目標 ≥ 20%</option><option value="25">目標 ≥ 25%</option><option value="30">目標 ≥ 30%</option><option value="40">目標 ≥ 40%</option></select>
     </div>
     <select id="pickStatus" aria-label="驗證狀態"><option value="positive">歷史獲利候選（至少5筆）</option><option value="all">全部型態候選</option><option value="validated">只看通過完整驗證</option></select>
@@ -96,7 +96,7 @@
     <section id="list" class="grid"></section>
     <button id="more" hidden>再看 12 檔</button>
   </div>
-  <section id="inverse" hidden><div class="pick-heading"><h2>反一觀察</h2><span id="inverseDate">核對收盤中</span></div><div id="inverseDecision"></div><div id="etfMode"></div><div id="etfBody"><div class="pick-empty">正在核對反一資料…</div></div></section>
+  <section id="inverse" hidden><div class="pick-heading"><h2>反一觀察</h2><span id="inverseDate">核對收盤中</span></div><p><a href="../review.html?side=inverse">查詢反一歷史策略卡／追蹤結果</a></p><div id="inverseDecision"></div><div id="etfMode"></div><div id="etfBody"><div class="pick-empty">正在核對反一資料…</div></div></section>
   <section id="calc" class="panel" hidden>
     <div class="between"><h2>資金試算</h2><button id="reset">還原範例</button></div>
     <p id="origin"></p>

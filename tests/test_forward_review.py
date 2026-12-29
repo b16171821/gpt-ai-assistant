@@ -1,5 +1,5 @@
 import unittest
-from scripts.update_forward_review import record, advance, update, admissible, apply_cost, legacy_seed
+from scripts.update_forward_review import record, advance, update, admissible, apply_cost, legacy_seed, seed, preserve_original_card
 def plan(side="short"):
     return record(side,"2026-12-28","1234","測試","W","research",99,101,104 if side=="short" else 96,85 if side=="short" else 115,2,100)
 def bar(o,h,l,c):
@@ -56,6 +56,24 @@ class ReviewTest(unittest.TestCase):
         out=update({"records":[]},{"stocks":[]},{},{},["2026-12-29"],{"2026-12-29":{"1234":bar(100,102,84,90)}},"2026-12-29",archived=[r])
         self.assertEqual(out["records"][0]["status"],"ARCHIVE_ONLY")
         self.assertNotIn("netReturnPct",out["records"][0])
+    def test_short_original_card_immutable_and_archive_backfill(self):
+        day="2026-12-24"
+        wave={"date":day,"rows":[{"code":"1815","name":"富喬","close":86.9,"pattern":"下降趨勢續跌",
+            "rule":"原始規則","stats":{"win_rate":50,"n":8,"wins":4,"mean_ret":2.99},
+            "plan":{"key":"W","lo":85.6,"hi":88.2,"stop":90.3,"target":69.6,"hold":20,"gain":17.58,"gainTop":19.98}}]}
+        candidate=seed({"stocks":[]},wave,{},day)[0]
+        old={k:v for k,v in candidate.items() if k!="originalCard"}
+        old["status"]="NO_ENTRY"
+        preserve_original_card(old,{**candidate,"target":60})
+        self.assertNotIn("originalCard",old)
+        preserve_original_card(old,candidate)
+        self.assertEqual(old["originalCard"]["winRate"],50)
+        self.assertEqual(old["status"],"NO_ENTRY")
+        preserve_original_card(old,{**candidate,"originalCard":{"winRate":100}})
+        self.assertEqual(old["originalCard"]["winRate"],50)
+        out=update({"records":[old]},{"stocks":[]},{},{},["2026-12-28"],{},"2026-12-28")
+        self.assertEqual(out["records"][0]["target"],69.6)
+        self.assertEqual(out["records"][0]["originalCard"]["sample"],8)
     def test_legacy_requires_original_plan_and_separate_cohort(self):
         d="2026-12-24"
         p={"lo":9,"hi":11,"stop":8,"target":12,"hold":5}
