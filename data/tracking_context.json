@@ -1,1535 +1,1913 @@
 {
   "meta": {
-    "updatedAt": "2026-12-30T03:05:57.729536+00:00",
-    "asOfDate": "2026-12-29"
+    "updatedAt": "2026-12-30T14:54:23.511785+00:00",
+    "asOfDate": "2026-12-30"
   },
   "records": {
-    "台股:6579": {
+    "台股:3570": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 0.5988,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 60054288,
+      "stockReturn5Pct": 3.886,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 84208195,
       "minimumTurnover": 50000000.0,
       "liquidityOk": true,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:1215": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 2.8708,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 66813722,
+      "stockReturn5Pct": 0.4651,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 97588152,
       "minimumTurnover": 50000000.0,
       "liquidityOk": true,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:1259": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 8.2982,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 8390998,
+      "stockReturn5Pct": 4.782,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 2513853,
       "minimumTurnover": 50000000.0,
       "liquidityOk": false,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:1294": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 2.6052,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 1027788,
+      "stockReturn5Pct": 4.0,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 1850004,
       "minimumTurnover": 50000000.0,
       "liquidityOk": false,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:1432": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
       "stockReturn5Pct": 7.9245,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 766565,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 582910,
+      "minimumTurnover": 50000000.0,
+      "liquidityOk": false,
+      "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
+    },
+    "台股:1452": {
+      "status": "COMPLETE",
+      "asOfDate": "2026-12-30",
+      "windowDates": [
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
+      ],
+      "stockReturn5Pct": 10.0,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 16186511,
       "minimumTurnover": 50000000.0,
       "liquidityOk": false,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:1503": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 5.6047,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 369160471,
+      "stockReturn5Pct": 5.0296,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 136961662,
       "minimumTurnover": 50000000.0,
       "liquidityOk": true,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:1536": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 17.2457,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 1217546079,
+      "stockReturn5Pct": 14.9015,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 294909917,
       "minimumTurnover": 50000000.0,
       "liquidityOk": true,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:1731": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 0.9091,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 6393244,
+      "stockReturn5Pct": 0.0,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 2322985,
       "minimumTurnover": 50000000.0,
       "liquidityOk": false,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:1732": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 3.4632,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 1427738,
+      "stockReturn5Pct": 2.8261,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 946047,
       "minimumTurnover": 50000000.0,
       "liquidityOk": false,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:1733": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 2.2364,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 4817760,
+      "stockReturn5Pct": 1.9048,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 4920159,
+      "minimumTurnover": 50000000.0,
+      "liquidityOk": false,
+      "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
+    },
+    "台股:1734": {
+      "status": "COMPLETE",
+      "asOfDate": "2026-12-30",
+      "windowDates": [
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
+      ],
+      "stockReturn5Pct": 6.1818,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 18980321,
       "minimumTurnover": 50000000.0,
       "liquidityOk": false,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:1760": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 9.4142,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 9188430,
+      "stockReturn5Pct": 9.4693,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 15445884,
       "minimumTurnover": 50000000.0,
       "liquidityOk": false,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
-    "台股:2033": {
+    "台股:2049": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 24.8546,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 213030282,
+      "stockReturn5Pct": -6.0827,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 3007056572,
       "minimumTurnover": 50000000.0,
       "liquidityOk": true,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
-    "台股:2397": {
+    "台股:2321": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 7.6923,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 126146735,
+      "stockReturn5Pct": 18.3704,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 896637,
+      "minimumTurnover": 50000000.0,
+      "liquidityOk": false,
+      "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
+    },
+    "台股:2397": {
+      "status": "COMPLETE",
+      "asOfDate": "2026-12-30",
+      "windowDates": [
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
+      ],
+      "stockReturn5Pct": 5.3973,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 92847951,
       "minimumTurnover": 50000000.0,
       "liquidityOk": true,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:2420": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 4.5361,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 20233913,
+      "stockReturn5Pct": 4.09,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 18708295,
       "minimumTurnover": 50000000.0,
       "liquidityOk": false,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:2451": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 7.4866,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 1674692905,
+      "stockReturn5Pct": 4.6957,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 950868030,
       "minimumTurnover": 50000000.0,
       "liquidityOk": true,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
-    "台股:2605": {
+    "台股:2514": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": -1.2365,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 54581622,
+      "stockReturn5Pct": 8.1505,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 4059280,
+      "minimumTurnover": 50000000.0,
+      "liquidityOk": false,
+      "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
+    },
+    "台股:2605": {
+      "status": "COMPLETE",
+      "asOfDate": "2026-12-30",
+      "windowDates": [
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
+      ],
+      "stockReturn5Pct": 1.2346,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 94531731,
       "minimumTurnover": 50000000.0,
       "liquidityOk": true,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:2617": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 1.0563,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 12284690,
+      "stockReturn5Pct": 0.6849,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 26290126,
       "minimumTurnover": 50000000.0,
       "liquidityOk": false,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:2634": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 2.3766,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 379370376,
+      "stockReturn5Pct": -0.8834,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 434307462,
       "minimumTurnover": 50000000.0,
       "liquidityOk": true,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:2745": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 1.0025,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 2048690,
+      "stockReturn5Pct": 1.2579,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 1155175,
       "minimumTurnover": 50000000.0,
       "liquidityOk": false,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:2849": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
       "stockReturn5Pct": 0.2506,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 7568620,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 6171540,
       "minimumTurnover": 50000000.0,
       "liquidityOk": false,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:3005": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 4.9587,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 654161633,
+      "stockReturn5Pct": 3.2787,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 455498820,
       "minimumTurnover": 50000000.0,
       "liquidityOk": true,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:3022": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 6.8822,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 831776430,
+      "stockReturn5Pct": 5.87,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 1155241434,
       "minimumTurnover": 50000000.0,
       "liquidityOk": true,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
-    "台股:3036": {
+    "台股:3025": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 15.3846,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 3155071095,
+      "stockReturn5Pct": -6.0914,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 30291289,
+      "minimumTurnover": 50000000.0,
+      "liquidityOk": false,
+      "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
+    },
+    "台股:3029": {
+      "status": "COMPLETE",
+      "asOfDate": "2026-12-30",
+      "windowDates": [
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
+      ],
+      "stockReturn5Pct": 6.9565,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 5217376423,
       "minimumTurnover": 50000000.0,
       "liquidityOk": true,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:3088": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 3.3333,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 111665844,
+      "stockReturn5Pct": -1.2146,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 108501066,
       "minimumTurnover": 50000000.0,
       "liquidityOk": true,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
-    "台股:3379": {
+    "台股:3158": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 8.9202,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 196191611,
+      "stockReturn5Pct": 3.9867,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 6881461,
+      "minimumTurnover": 50000000.0,
+      "liquidityOk": false,
+      "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
+    },
+    "台股:3379": {
+      "status": "COMPLETE",
+      "asOfDate": "2026-12-30",
+      "windowDates": [
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
+      ],
+      "stockReturn5Pct": 12.9187,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 68849106,
       "minimumTurnover": 50000000.0,
       "liquidityOk": true,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:3447": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 10.8235,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 11536061,
+      "stockReturn5Pct": 11.4286,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 18271632,
       "minimumTurnover": 50000000.0,
       "liquidityOk": false,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
-    "台股:3596": {
-      "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
-      "windowDates": [
-        "2026-12-21",
-        "2026-12-22",
-        "2026-12-23",
-        "2026-12-24",
-        "2026-12-28",
-        "2026-12-29"
-      ],
-      "stockReturn5Pct": 21.7391,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 2152174920,
-      "minimumTurnover": 50000000.0,
-      "liquidityOk": true,
-      "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
-    },
     "台股:3607": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": -0.885,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 762899,
+      "stockReturn5Pct": 0.0,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 1052244,
       "minimumTurnover": 50000000.0,
       "liquidityOk": false,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:3664": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 29.8438,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 927961,
+      "stockReturn5Pct": 29.8296,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 3598545,
       "minimumTurnover": 50000000.0,
       "liquidityOk": false,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
-    "台股:4105": {
+    "台股:3702": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 2.2396,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 105609996,
+      "stockReturn5Pct": 3.3839,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 1137196062,
+      "minimumTurnover": 50000000.0,
+      "liquidityOk": true,
+      "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
+    },
+    "台股:3703": {
+      "status": "COMPLETE",
+      "asOfDate": "2026-12-30",
+      "windowDates": [
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
+      ],
+      "stockReturn5Pct": 3.2895,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 55992315,
+      "minimumTurnover": 50000000.0,
+      "liquidityOk": true,
+      "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
+    },
+    "台股:4105": {
+      "status": "COMPLETE",
+      "asOfDate": "2026-12-30",
+      "windowDates": [
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
+      ],
+      "stockReturn5Pct": 1.7758,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 52320352,
       "minimumTurnover": 50000000.0,
       "liquidityOk": true,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:4106": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 6.8136,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 15110603,
+      "stockReturn5Pct": 6.6132,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 6319947,
       "minimumTurnover": 50000000.0,
       "liquidityOk": false,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:4121": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 3.7736,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 979990,
+      "stockReturn5Pct": 0.0,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 3838838,
       "minimumTurnover": 50000000.0,
       "liquidityOk": false,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:4153": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 12.6332,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 18806064,
+      "stockReturn5Pct": 10.1382,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 11898328,
+      "minimumTurnover": 50000000.0,
+      "liquidityOk": false,
+      "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
+    },
+    "台股:4160": {
+      "status": "COMPLETE",
+      "asOfDate": "2026-12-30",
+      "windowDates": [
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
+      ],
+      "stockReturn5Pct": 36.96,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 26409996,
       "minimumTurnover": 50000000.0,
       "liquidityOk": false,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:4162": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 2.1858,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 19228611,
+      "stockReturn5Pct": -3.7671,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 11780644,
       "minimumTurnover": 50000000.0,
       "liquidityOk": false,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:4171": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 1.1194,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 852118,
+      "stockReturn5Pct": 6.4639,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 1322300,
       "minimumTurnover": 50000000.0,
       "liquidityOk": false,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:4419": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 2.8096,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 396731,
+      "stockReturn5Pct": 4.6826,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 5442862,
       "minimumTurnover": 50000000.0,
       "liquidityOk": false,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:4430": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": -2.994,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 6715791,
+      "stockReturn5Pct": 3.2468,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 2768341,
       "minimumTurnover": 50000000.0,
       "liquidityOk": false,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:4585": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": -3.4,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 63964897,
+      "stockReturn5Pct": -4.6332,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 68271788,
       "minimumTurnover": 50000000.0,
       "liquidityOk": true,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:4721": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 17.9078,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 172759352,
-      "minimumTurnover": 50000000.0,
-      "liquidityOk": true,
-      "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
-    },
-    "台股:4744": {
-      "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
-      "windowDates": [
-        "2026-12-21",
-        "2026-12-22",
-        "2026-12-23",
-        "2026-12-24",
-        "2026-12-28",
-        "2026-12-29"
-      ],
-      "stockReturn5Pct": 5.0152,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 82916614,
+      "stockReturn5Pct": 12.234,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 61861950,
       "minimumTurnover": 50000000.0,
       "liquidityOk": true,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:4938": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 9.7762,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 2044844814,
+      "stockReturn5Pct": 12.0996,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 1797061990,
       "minimumTurnover": 50000000.0,
       "liquidityOk": true,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:4950": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 4.9383,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 57953,
+      "stockReturn5Pct": 6.0606,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 603505,
       "minimumTurnover": 50000000.0,
       "liquidityOk": false,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:5258": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": -1.0545,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 93772435,
+      "stockReturn5Pct": 3.1746,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 337498843,
       "minimumTurnover": 50000000.0,
       "liquidityOk": true,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:5283": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": -1.3158,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 2662695,
+      "stockReturn5Pct": -0.1901,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 548257,
       "minimumTurnover": 50000000.0,
       "liquidityOk": false,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
-    "台股:5288": {
+    "台股:5353": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 8.2645,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 120264091,
+      "stockReturn5Pct": 40.8305,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 521713804,
       "minimumTurnover": 50000000.0,
       "liquidityOk": true,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:5388": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 33.2547,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 4631189401,
+      "stockReturn5Pct": 20.7082,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 633791475,
       "minimumTurnover": 50000000.0,
       "liquidityOk": true,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:5483": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 8.6667,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 2352233440,
+      "stockReturn5Pct": 9.4915,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 3636352088,
+      "minimumTurnover": 50000000.0,
+      "liquidityOk": true,
+      "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
+    },
+    "台股:5489": {
+      "status": "COMPLETE",
+      "asOfDate": "2026-12-30",
+      "windowDates": [
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
+      ],
+      "stockReturn5Pct": 14.2857,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 64566560,
       "minimumTurnover": 50000000.0,
       "liquidityOk": true,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:5547": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": -0.2451,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 81705,
+      "stockReturn5Pct": -0.4878,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 291352,
       "minimumTurnover": 50000000.0,
       "liquidityOk": false,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:5903": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 0.7937,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 2128647,
+      "stockReturn5Pct": 1.0638,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 4945320,
       "minimumTurnover": 50000000.0,
       "liquidityOk": false,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:6142": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 0.3348,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 4696178,
+      "stockReturn5Pct": 2.4581,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 7014077,
       "minimumTurnover": 50000000.0,
       "liquidityOk": false,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:6143": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 9.9702,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 40456481,
+      "stockReturn5Pct": 4.3847,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 52930245,
       "minimumTurnover": 50000000.0,
-      "liquidityOk": false,
+      "liquidityOk": true,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:6146": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 3.7471,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 163837348,
+      "stockReturn5Pct": 9.7448,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 720048136,
       "minimumTurnover": 50000000.0,
       "liquidityOk": true,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:6166": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 0.7168,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 1099221701,
+      "stockReturn5Pct": 1.8519,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 975089087,
       "minimumTurnover": 50000000.0,
       "liquidityOk": true,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:6170": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 2.5194,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 7026918,
+      "stockReturn5Pct": 3.2755,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 22893417,
       "minimumTurnover": 50000000.0,
       "liquidityOk": false,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:6176": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 6.4644,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 338802245,
+      "stockReturn5Pct": 2.682,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 289661823,
       "minimumTurnover": 50000000.0,
       "liquidityOk": true,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:6184": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 0.1289,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 1698016,
+      "stockReturn5Pct": -1.0309,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 1787136,
       "minimumTurnover": 50000000.0,
       "liquidityOk": false,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:6192": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 4.3165,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 22093911,
+      "stockReturn5Pct": 2.7749,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 19270500,
       "minimumTurnover": 50000000.0,
       "liquidityOk": false,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
-    "台股:6214": {
+    "台股:6206": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 2.1327,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 373736909,
+      "stockReturn5Pct": 3.5857,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 125115250,
+      "minimumTurnover": 50000000.0,
+      "liquidityOk": true,
+      "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
+    },
+    "台股:6214": {
+      "status": "COMPLETE",
+      "asOfDate": "2026-12-30",
+      "windowDates": [
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
+      ],
+      "stockReturn5Pct": 10.7477,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 965765283,
       "minimumTurnover": 50000000.0,
       "liquidityOk": true,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:6216": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 1.8568,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 1412140,
+      "stockReturn5Pct": -1.7115,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 4032220,
       "minimumTurnover": 50000000.0,
       "liquidityOk": false,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:6235": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 1.0811,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 7063382,
+      "stockReturn5Pct": -4.3328,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 3643614,
       "minimumTurnover": 50000000.0,
       "liquidityOk": false,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:6241": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": -10.8392,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 17907222,
+      "stockReturn5Pct": -0.8834,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 16914711,
       "minimumTurnover": 50000000.0,
       "liquidityOk": false,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:6270": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": -0.5825,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 7083161,
+      "stockReturn5Pct": -1.3889,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 7369888,
+      "minimumTurnover": 50000000.0,
+      "liquidityOk": false,
+      "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
+    },
+    "台股:6277": {
+      "status": "COMPLETE",
+      "asOfDate": "2026-12-30",
+      "windowDates": [
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
+      ],
+      "stockReturn5Pct": -1.2956,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 48023601,
       "minimumTurnover": 50000000.0,
       "liquidityOk": false,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:6285": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": -4.3321,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 6039191000,
+      "stockReturn5Pct": -2.8623,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 10095470932,
       "minimumTurnover": 50000000.0,
       "liquidityOk": true,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:6414": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 2.8767,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 442933792,
+      "stockReturn5Pct": -1.2064,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 360690011,
       "minimumTurnover": 50000000.0,
       "liquidityOk": true,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:6446": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 13.1783,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 2889097640,
+      "stockReturn5Pct": 7.5472,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 3853597575,
+      "minimumTurnover": 50000000.0,
+      "liquidityOk": true,
+      "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
+    },
+    "台股:6470": {
+      "status": "COMPLETE",
+      "asOfDate": "2026-12-30",
+      "windowDates": [
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
+      ],
+      "stockReturn5Pct": 32.6754,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 209258186,
+      "minimumTurnover": 50000000.0,
+      "liquidityOk": true,
+      "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
+    },
+    "台股:6486": {
+      "status": "COMPLETE",
+      "asOfDate": "2026-12-30",
+      "windowDates": [
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
+      ],
+      "stockReturn5Pct": 7.2816,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 110264679,
+      "minimumTurnover": 50000000.0,
+      "liquidityOk": true,
+      "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
+    },
+    "台股:6541": {
+      "status": "COMPLETE",
+      "asOfDate": "2026-12-30",
+      "windowDates": [
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
+      ],
+      "stockReturn5Pct": 60.5578,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 224432473,
       "minimumTurnover": 50000000.0,
       "liquidityOk": true,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:6561": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 5.2279,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 147476772,
+      "stockReturn5Pct": 7.0292,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 238935349,
       "minimumTurnover": 50000000.0,
       "liquidityOk": true,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:6569": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 4.7354,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 2406700,
+      "stockReturn5Pct": -4.8162,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 980956,
       "minimumTurnover": 50000000.0,
       "liquidityOk": false,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
-    "台股:6670": {
+    "台股:6579": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 0.1712,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 55890022,
+      "stockReturn5Pct": 0.59,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 178746062,
+      "minimumTurnover": 50000000.0,
+      "liquidityOk": true,
+      "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
+    },
+    "台股:6670": {
+      "status": "COMPLETE",
+      "asOfDate": "2026-12-30",
+      "windowDates": [
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
+      ],
+      "stockReturn5Pct": -1.1885,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 36223680,
+      "minimumTurnover": 50000000.0,
+      "liquidityOk": false,
+      "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
+    },
+    "台股:6690": {
+      "status": "COMPLETE",
+      "asOfDate": "2026-12-30",
+      "windowDates": [
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
+      ],
+      "stockReturn5Pct": 9.0667,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 1710483808,
       "minimumTurnover": 50000000.0,
       "liquidityOk": true,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:6719": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 2.3324,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 41837094,
+      "stockReturn5Pct": 0.5618,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 99389034,
       "minimumTurnover": 50000000.0,
-      "liquidityOk": false,
+      "liquidityOk": true,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:6733": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 45.4094,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 29438178,
+      "stockReturn5Pct": 45.4988,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 54955243,
       "minimumTurnover": 50000000.0,
-      "liquidityOk": false,
+      "liquidityOk": true,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:6752": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": -9.7015,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 132606925,
+      "stockReturn5Pct": 2.3077,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 239323259,
       "minimumTurnover": 50000000.0,
       "liquidityOk": true,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:6753": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 14.7059,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 402360094,
+      "stockReturn5Pct": 6.8,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 192548652,
       "minimumTurnover": 50000000.0,
       "liquidityOk": true,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:6763": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 13.8508,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 32197884,
+      "stockReturn5Pct": 15.6863,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 46128415,
       "minimumTurnover": 50000000.0,
       "liquidityOk": false,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:6767": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 9.9338,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 778000,
+      "stockReturn5Pct": -2.0161,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 317139,
       "minimumTurnover": 50000000.0,
       "liquidityOk": false,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
-    "台股:6914": {
+    "台股:6887": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 2.3474,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 3266839,
+      "stockReturn5Pct": 13.9241,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 2698668,
+      "minimumTurnover": 50000000.0,
+      "liquidityOk": false,
+      "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
+    },
+    "台股:6907": {
+      "status": "COMPLETE",
+      "asOfDate": "2026-12-30",
+      "windowDates": [
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
+      ],
+      "stockReturn5Pct": 22.5681,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 895829760,
+      "minimumTurnover": 50000000.0,
+      "liquidityOk": true,
+      "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
+    },
+    "台股:6913": {
+      "status": "COMPLETE",
+      "asOfDate": "2026-12-30",
+      "windowDates": [
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
+      ],
+      "stockReturn5Pct": 14.0426,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 64349078,
+      "minimumTurnover": 50000000.0,
+      "liquidityOk": true,
+      "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
+    },
+    "台股:6914": {
+      "status": "COMPLETE",
+      "asOfDate": "2026-12-30",
+      "windowDates": [
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
+      ],
+      "stockReturn5Pct": 0.9174,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 1890900,
       "minimumTurnover": 50000000.0,
       "liquidityOk": false,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:6982": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": -0.7289,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 2019607,
+      "stockReturn5Pct": -1.1765,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 1837752,
+      "minimumTurnover": 50000000.0,
+      "liquidityOk": false,
+      "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
+    },
+    "台股:7747": {
+      "status": "COMPLETE",
+      "asOfDate": "2026-12-30",
+      "windowDates": [
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
+      ],
+      "stockReturn5Pct": 6.2992,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 2381535,
       "minimumTurnover": 50000000.0,
       "liquidityOk": false,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:7805": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 18.136,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 108661672,
+      "stockReturn5Pct": 6.9874,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 130240696,
       "minimumTurnover": 50000000.0,
       "liquidityOk": true,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:8050": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 12.7874,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 1821112708,
+      "stockReturn5Pct": 6.1224,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 1432539966,
       "minimumTurnover": 50000000.0,
       "liquidityOk": true,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:8076": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 0.0,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 26608926,
+      "stockReturn5Pct": 2.5381,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 38244922,
       "minimumTurnover": 50000000.0,
       "liquidityOk": false,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:8249": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 3.9216,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 5914132,
+      "stockReturn5Pct": 1.9139,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 3936144,
       "minimumTurnover": 50000000.0,
       "liquidityOk": false,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
-    "台股:8411": {
+    "台股:8374": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 7.4672,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 3156990,
+      "stockReturn5Pct": 11.6084,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 379318367,
+      "minimumTurnover": 50000000.0,
+      "liquidityOk": true,
+      "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
+    },
+    "台股:8411": {
+      "status": "COMPLETE",
+      "asOfDate": "2026-12-30",
+      "windowDates": [
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
+      ],
+      "stockReturn5Pct": 5.4455,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 1969674,
       "minimumTurnover": 50000000.0,
       "liquidityOk": false,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:8421": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 5.2448,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 2824132,
+      "stockReturn5Pct": 5.2265,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 1918606,
       "minimumTurnover": 50000000.0,
       "liquidityOk": false,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
-    "台股:9934": {
+    "台股:8478": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 8.5919,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 23381594,
+      "stockReturn5Pct": 14.4105,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 82205382,
+      "minimumTurnover": 50000000.0,
+      "liquidityOk": true,
+      "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
+    },
+    "台股:9934": {
+      "status": "COMPLETE",
+      "asOfDate": "2026-12-30",
+      "windowDates": [
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
+      ],
+      "stockReturn5Pct": 12.7685,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 25414489,
       "minimumTurnover": 50000000.0,
       "liquidityOk": false,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:9935": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": 8.802,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 26887990,
+      "stockReturn5Pct": 9.3137,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 19784002,
       "minimumTurnover": 50000000.0,
       "liquidityOk": false,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
     },
     "台股:9939": {
       "status": "COMPLETE",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "windowDates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
-      "stockReturn5Pct": -0.7407,
-      "marketReturn5Pct": -1.8883,
-      "turnover": 283762956,
+      "stockReturn5Pct": 0.0,
+      "marketReturn5Pct": 1.0562,
+      "turnover": 88621680,
       "minimumTurnover": 50000000.0,
       "liquidityOk": true,
       "source": "Yahoo Finance 完整日K／臺灣證券交易所加權指數"
