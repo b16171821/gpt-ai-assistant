@@ -1,7 +1,7 @@
 {
   "meta": {
-    "updatedAtET": "2026/12/30 22:06:58 EST",
-    "updatedAtTW": "2026/12/31 11:06:58 CST",
+    "updatedAtET": "2026/12/31 09:56:13 EST",
+    "updatedAtTW": "2026/12/31 22:56:13 CST",
     "strategyAsOfDate": "2026-12-30",
     "completedDataDate": "2026-12-30",
     "strategySystem": "apo-five-lights-1.0",
@@ -12,7 +12,7 @@
     "staleCount": 0,
     "priceType": "收盤確認價",
     "dataPolicy": "只使用完整收盤日K。指標用還原價，買賣價用原始收盤。均量與頸線不含當日。",
-    "sessionStatus": "收盤後",
+    "sessionStatus": "盤中",
     "mode": "apo-five-lights-1.0",
     "source": "Yahoo Finance via yfinance",
     "totalWatchlist": 74,
@@ -39,45 +39,20 @@
         "櫃買同步轉弱"
       ],
       "warnings": [
+        "大盤未再創高，短線動能轉弱。主升段買點全部降級，避免在轉弱位置追價。",
         "大盤轉弱，主升段股容易補跌。"
       ],
-      "noNewHighWarning": false,
+      "noNewHighWarning": true,
       "weighted": {
         "name": "加權指數",
-        "date": "2026-12-30",
+        "date": "2026-12-31",
         "status": "高檔震盪",
-        "close": 7331.44,
-        "ma5": 7390.64,
-        "ma10": 7309.24,
-        "ma20": 7246.26,
+        "close": 7287.21,
+        "ma5": 7372.39,
+        "ma10": 7340.56,
+        "ma20": 7240.56,
         "recentHigh": 7844.52,
-        "closeToHighPct": 6.54,
-        "newHigh": false,
-        "nearRecentHigh": false,
-        "closeAboveMA5": false,
-        "closeAboveMA10": true,
-        "closeAboveMA20": true,
-        "ma5Up": true,
-        "ma20Up": false,
-        "ma20FlatOrDown": true,
-        "failedNewHigh": false,
-        "lowerLow": false,
-        "lowerLows": true,
-        "longBlack": false,
-        "supportBroken": false,
-        "isWeak": false,
-        "dataOk": true
-      },
-      "otc": {
-        "name": "櫃買指數",
-        "date": "2026-12-30",
-        "status": "高檔震盪",
-        "close": 24729.82,
-        "ma5": 24994.58,
-        "ma10": 24749.3,
-        "ma20": 24319.74,
-        "recentHigh": 27722.75,
-        "closeToHighPct": 10.8,
+        "closeToHighPct": 7.1,
         "newHigh": false,
         "nearRecentHigh": false,
         "closeAboveMA5": false,
@@ -88,7 +63,33 @@
         "ma20FlatOrDown": true,
         "failedNewHigh": true,
         "lowerLow": false,
-        "lowerLows": false,
+        "lowerLows": true,
+        "longBlack": false,
+        "supportBroken": false,
+        "isWeak": true,
+        "dataOk": true
+      },
+      "otc": {
+        "name": "櫃買指數",
+        "date": "2026-12-31",
+        "status": "高檔震盪",
+        "close": 24544.75,
+        "ma5": 24897.74,
+        "ma10": 24858.93,
+        "ma20": 24312.53,
+        "recentHigh": 27722.75,
+        "closeToHighPct": 11.46,
+        "newHigh": false,
+        "nearRecentHigh": false,
+        "closeAboveMA5": false,
+        "closeAboveMA10": false,
+        "closeAboveMA20": true,
+        "ma5Up": false,
+        "ma20Up": false,
+        "ma20FlatOrDown": true,
+        "failedNewHigh": true,
+        "lowerLow": false,
+        "lowerLows": true,
         "longBlack": false,
         "supportBroken": false,
         "isWeak": true,
@@ -103,7 +104,7 @@
     },
     "errors": [],
     "profileEnriched": true,
-    "profileUpdatedAt": "2026-12-31 11:07:04"
+    "profileUpdatedAt": "2026-12-31 22:56:30"
   },
   "market": {
     "indexes": {
@@ -148,45 +149,20 @@
         "櫃買同步轉弱"
       ],
       "warnings": [
+        "大盤未再創高，短線動能轉弱。主升段買點全部降級，避免在轉弱位置追價。",
         "大盤轉弱，主升段股容易補跌。"
       ],
-      "noNewHighWarning": false,
+      "noNewHighWarning": true,
       "weighted": {
         "name": "加權指數",
-        "date": "2026-12-30",
+        "date": "2026-12-31",
         "status": "高檔震盪",
-        "close": 7331.44,
-        "ma5": 7390.64,
-        "ma10": 7309.24,
-        "ma20": 7246.26,
+        "close": 7287.21,
+        "ma5": 7372.39,
+        "ma10": 7340.56,
+        "ma20": 7240.56,
         "recentHigh": 7844.52,
-        "closeToHighPct": 6.54,
-        "newHigh": false,
-        "nearRecentHigh": false,
-        "closeAboveMA5": false,
-        "closeAboveMA10": true,
-        "closeAboveMA20": true,
-        "ma5Up": true,
-        "ma20Up": false,
-        "ma20FlatOrDown": true,
-        "failedNewHigh": false,
-        "lowerLow": false,
-        "lowerLows": true,
-        "longBlack": false,
-        "supportBroken": false,
-        "isWeak": false,
-        "dataOk": true
-      },
-      "otc": {
-        "name": "櫃買指數",
-        "date": "2026-12-30",
-        "status": "高檔震盪",
-        "close": 24729.82,
-        "ma5": 24994.58,
-        "ma10": 24749.3,
-        "ma20": 24319.74,
-        "recentHigh": 27722.75,
-        "closeToHighPct": 10.8,
+        "closeToHighPct": 7.1,
         "newHigh": false,
         "nearRecentHigh": false,
         "closeAboveMA5": false,
@@ -197,7 +173,33 @@
         "ma20FlatOrDown": true,
         "failedNewHigh": true,
         "lowerLow": false,
-        "lowerLows": false,
+        "lowerLows": true,
+        "longBlack": false,
+        "supportBroken": false,
+        "isWeak": true,
+        "dataOk": true
+      },
+      "otc": {
+        "name": "櫃買指數",
+        "date": "2026-12-31",
+        "status": "高檔震盪",
+        "close": 24544.75,
+        "ma5": 24897.74,
+        "ma10": 24858.93,
+        "ma20": 24312.53,
+        "recentHigh": 27722.75,
+        "closeToHighPct": 11.46,
+        "newHigh": false,
+        "nearRecentHigh": false,
+        "closeAboveMA5": false,
+        "closeAboveMA10": false,
+        "closeAboveMA20": true,
+        "ma5Up": false,
+        "ma20Up": false,
+        "ma20FlatOrDown": true,
+        "failedNewHigh": true,
+        "lowerLow": false,
+        "lowerLows": true,
         "longBlack": false,
         "supportBroken": false,
         "isWeak": true,
@@ -214,6 +216,7 @@
     "regimeLabel": "停止進場",
     "strategy": "停止新進場，先保留現金，等待大盤止跌。",
     "warnings": [
+      "大盤未再創高，短線動能轉弱。主升段買點全部降級，避免在轉弱位置追價。",
       "大盤轉弱，主升段股容易補跌。"
     ]
   },
@@ -1211,7 +1214,7 @@
       "companyProfile": "REGN目前以技術型態、量能與位置作為觀察重點。",
       "recentInfo": "重大資訊待補，請以公開資訊觀測站、公司公告或券商資訊為準。",
       "profileSource": "scanner fallback",
-      "profileUpdatedAt": "2026-12-31 11:07:04"
+      "profileUpdatedAt": "2026-12-31 22:56:30"
     },
     {
       "date": "2026-12-30",
@@ -1543,7 +1546,7 @@
       "companyProfile": "AMZN目前以技術型態、量能與位置作為觀察重點。",
       "recentInfo": "重大資訊待補，請以公開資訊觀測站、公司公告或券商資訊為準。",
       "profileSource": "scanner fallback",
-      "profileUpdatedAt": "2026-12-31 11:07:04"
+      "profileUpdatedAt": "2026-12-31 22:56:30"
     },
     {
       "date": "2026-12-30",
@@ -2045,7 +2048,7 @@
       "companyProfile": "RBLX目前以技術型態、量能與位置作為觀察重點。",
       "recentInfo": "重大資訊待補，請以公開資訊觀測站、公司公告或券商資訊為準。",
       "profileSource": "scanner fallback",
-      "profileUpdatedAt": "2026-12-31 11:07:04"
+      "profileUpdatedAt": "2026-12-31 22:56:30"
     },
     {
       "date": "2026-12-30",
@@ -2212,7 +2215,7 @@
       "companyProfile": "MPWR目前以技術型態、量能與位置作為觀察重點。",
       "recentInfo": "重大資訊待補，請以公開資訊觀測站、公司公告或券商資訊為準。",
       "profileSource": "scanner fallback",
-      "profileUpdatedAt": "2026-12-31 11:07:04"
+      "profileUpdatedAt": "2026-12-31 22:56:30"
     },
     {
       "date": "2026-12-30",
@@ -2548,7 +2551,7 @@
       "companyProfile": "APP目前以技術型態、量能與位置作為觀察重點。",
       "recentInfo": "重大資訊待補，請以公開資訊觀測站、公司公告或券商資訊為準。",
       "profileSource": "scanner fallback",
-      "profileUpdatedAt": "2026-12-31 11:07:04"
+      "profileUpdatedAt": "2026-12-31 22:56:30"
     },
     {
       "date": "2026-12-30",
@@ -3217,7 +3220,7 @@
       "companyProfile": "IONQ目前以技術型態、量能與位置作為觀察重點。",
       "recentInfo": "重大資訊待補，請以公開資訊觀測站、公司公告或券商資訊為準。",
       "profileSource": "scanner fallback",
-      "profileUpdatedAt": "2026-12-31 11:07:04"
+      "profileUpdatedAt": "2026-12-31 22:56:30"
     },
     {
       "date": "2026-12-30",
@@ -3385,7 +3388,7 @@
       "companyProfile": "INTC目前以技術型態、量能與位置作為觀察重點。",
       "recentInfo": "重大資訊待補，請以公開資訊觀測站、公司公告或券商資訊為準。",
       "profileSource": "scanner fallback",
-      "profileUpdatedAt": "2026-12-31 11:07:04"
+      "profileUpdatedAt": "2026-12-31 22:56:30"
     },
     {
       "date": "2026-12-30",
@@ -3553,7 +3556,7 @@
       "companyProfile": "SOFI目前以技術型態、量能與位置作為觀察重點。",
       "recentInfo": "重大資訊待補，請以公開資訊觀測站、公司公告或券商資訊為準。",
       "profileSource": "scanner fallback",
-      "profileUpdatedAt": "2026-12-31 11:07:04"
+      "profileUpdatedAt": "2026-12-31 22:56:30"
     },
     {
       "date": "2026-12-30",
@@ -3721,7 +3724,7 @@
       "companyProfile": "AAPL目前以技術型態、量能與位置作為觀察重點。",
       "recentInfo": "重大資訊待補，請以公開資訊觀測站、公司公告或券商資訊為準。",
       "profileSource": "scanner fallback",
-      "profileUpdatedAt": "2026-12-31 11:07:04"
+      "profileUpdatedAt": "2026-12-31 22:56:30"
     },
     {
       "date": "2026-12-30",
@@ -3889,7 +3892,7 @@
       "companyProfile": "BBAI目前以技術型態、量能與位置作為觀察重點。",
       "recentInfo": "重大資訊待補，請以公開資訊觀測站、公司公告或券商資訊為準。",
       "profileSource": "scanner fallback",
-      "profileUpdatedAt": "2026-12-31 11:07:04"
+      "profileUpdatedAt": "2026-12-31 22:56:30"
     },
     {
       "date": "2026-12-30",
@@ -4057,7 +4060,7 @@
       "companyProfile": "NFLX目前以技術型態、量能與位置作為觀察重點。",
       "recentInfo": "重大資訊待補，請以公開資訊觀測站、公司公告或券商資訊為準。",
       "profileSource": "scanner fallback",
-      "profileUpdatedAt": "2026-12-31 11:07:04"
+      "profileUpdatedAt": "2026-12-31 22:56:30"
     },
     {
       "date": "2026-12-30",
@@ -4225,7 +4228,7 @@
       "companyProfile": "MSTR目前以技術型態、量能與位置作為觀察重點。",
       "recentInfo": "重大資訊待補，請以公開資訊觀測站、公司公告或券商資訊為準。",
       "profileSource": "scanner fallback",
-      "profileUpdatedAt": "2026-12-31 11:07:04"
+      "profileUpdatedAt": "2026-12-31 22:56:30"
     },
     {
       "date": "2026-12-30",
@@ -4729,7 +4732,7 @@
       "companyProfile": "SOUN目前以技術型態、量能與位置作為觀察重點。",
       "recentInfo": "重大資訊待補，請以公開資訊觀測站、公司公告或券商資訊為準。",
       "profileSource": "scanner fallback",
-      "profileUpdatedAt": "2026-12-31 11:07:04"
+      "profileUpdatedAt": "2026-12-31 22:56:30"
     },
     {
       "date": "2026-12-30",
@@ -4897,7 +4900,7 @@
       "companyProfile": "UBER目前以技術型態、量能與位置作為觀察重點。",
       "recentInfo": "重大資訊待補，請以公開資訊觀測站、公司公告或券商資訊為準。",
       "profileSource": "scanner fallback",
-      "profileUpdatedAt": "2026-12-31 11:07:04"
+      "profileUpdatedAt": "2026-12-31 22:56:30"
     },
     {
       "date": "2026-12-30",
@@ -5065,7 +5068,7 @@
       "companyProfile": "GOOGL目前以技術型態、量能與位置作為觀察重點。",
       "recentInfo": "重大資訊待補，請以公開資訊觀測站、公司公告或券商資訊為準。",
       "profileSource": "scanner fallback",
-      "profileUpdatedAt": "2026-12-31 11:07:04"
+      "profileUpdatedAt": "2026-12-31 22:56:30"
     },
     {
       "date": "2026-12-30",
@@ -5233,7 +5236,7 @@
       "companyProfile": "TSLA目前以技術型態、量能與位置作為觀察重點。",
       "recentInfo": "重大資訊待補，請以公開資訊觀測站、公司公告或券商資訊為準。",
       "profileSource": "scanner fallback",
-      "profileUpdatedAt": "2026-12-31 11:07:04"
+      "profileUpdatedAt": "2026-12-31 22:56:30"
     },
     {
       "date": "2026-12-30",
@@ -6409,7 +6412,7 @@
       "companyProfile": "SE目前以技術型態、量能與位置作為觀察重點。",
       "recentInfo": "重大資訊待補，請以公開資訊觀測站、公司公告或券商資訊為準。",
       "profileSource": "scanner fallback",
-      "profileUpdatedAt": "2026-12-31 11:07:04"
+      "profileUpdatedAt": "2026-12-31 22:56:30"
     },
     {
       "date": "2026-12-30",
@@ -6913,7 +6916,7 @@
       "companyProfile": "NVO目前以技術型態、量能與位置作為觀察重點。",
       "recentInfo": "重大資訊待補，請以公開資訊觀測站、公司公告或券商資訊為準。",
       "profileSource": "scanner fallback",
-      "profileUpdatedAt": "2026-12-31 11:07:04"
+      "profileUpdatedAt": "2026-12-31 22:56:30"
     },
     {
       "date": "2026-12-30",
@@ -7417,7 +7420,7 @@
       "companyProfile": "COIN目前以技術型態、量能與位置作為觀察重點。",
       "recentInfo": "重大資訊待補，請以公開資訊觀測站、公司公告或券商資訊為準。",
       "profileSource": "scanner fallback",
-      "profileUpdatedAt": "2026-12-31 11:07:04"
+      "profileUpdatedAt": "2026-12-31 22:56:30"
     },
     {
       "date": "2026-12-30",
@@ -9097,7 +9100,7 @@
       "companyProfile": "VRT目前以技術型態、量能與位置作為觀察重點。",
       "recentInfo": "重大資訊待補，請以公開資訊觀測站、公司公告或券商資訊為準。",
       "profileSource": "scanner fallback",
-      "profileUpdatedAt": "2026-12-31 11:07:04"
+      "profileUpdatedAt": "2026-12-31 22:56:30"
     },
     {
       "date": "2026-12-30",
@@ -9936,7 +9939,7 @@
       "companyProfile": "GEV目前以技術型態、量能與位置作為觀察重點。",
       "recentInfo": "重大資訊待補，請以公開資訊觀測站、公司公告或券商資訊為準。",
       "profileSource": "scanner fallback",
-      "profileUpdatedAt": "2026-12-31 11:07:04"
+      "profileUpdatedAt": "2026-12-31 22:56:30"
     },
     {
       "date": "2026-12-30",
@@ -10272,7 +10275,7 @@
       "companyProfile": "ISRG目前以技術型態、量能與位置作為觀察重點。",
       "recentInfo": "重大資訊待補，請以公開資訊觀測站、公司公告或券商資訊為準。",
       "profileSource": "scanner fallback",
-      "profileUpdatedAt": "2026-12-31 11:07:04"
+      "profileUpdatedAt": "2026-12-31 22:56:30"
     },
     {
       "date": "2026-12-30",
@@ -10608,7 +10611,7 @@
       "companyProfile": "ETN目前以技術型態、量能與位置作為觀察重點。",
       "recentInfo": "重大資訊待補，請以公開資訊觀測站、公司公告或券商資訊為準。",
       "profileSource": "scanner fallback",
-      "profileUpdatedAt": "2026-12-31 11:07:04"
+      "profileUpdatedAt": "2026-12-31 22:56:30"
     },
     {
       "date": "2026-12-30",
@@ -10776,7 +10779,7 @@
       "companyProfile": "LLY目前以技術型態、量能與位置作為觀察重點。",
       "recentInfo": "重大資訊待補，請以公開資訊觀測站、公司公告或券商資訊為準。",
       "profileSource": "scanner fallback",
-      "profileUpdatedAt": "2026-12-31 11:07:04"
+      "profileUpdatedAt": "2026-12-31 22:56:30"
     },
     {
       "date": "2026-12-30",
@@ -11112,7 +11115,7 @@
       "companyProfile": "VRTX目前以技術型態、量能與位置作為觀察重點。",
       "recentInfo": "重大資訊待補，請以公開資訊觀測站、公司公告或券商資訊為準。",
       "profileSource": "scanner fallback",
-      "profileUpdatedAt": "2026-12-31 11:07:04"
+      "profileUpdatedAt": "2026-12-31 22:56:30"
     },
     {
       "date": "2026-12-30",
@@ -11616,7 +11619,7 @@
       "companyProfile": "MELI目前以技術型態、量能與位置作為觀察重點。",
       "recentInfo": "重大資訊待補，請以公開資訊觀測站、公司公告或券商資訊為準。",
       "profileSource": "scanner fallback",
-      "profileUpdatedAt": "2026-12-31 11:07:04"
+      "profileUpdatedAt": "2026-12-31 22:56:30"
     },
     {
       "date": "2026-12-30",
@@ -11784,7 +11787,7 @@
       "companyProfile": "EME目前以技術型態、量能與位置作為觀察重點。",
       "recentInfo": "重大資訊待補，請以公開資訊觀測站、公司公告或券商資訊為準。",
       "profileSource": "scanner fallback",
-      "profileUpdatedAt": "2026-12-31 11:07:04"
+      "profileUpdatedAt": "2026-12-31 22:56:30"
     }
   ]
 }
