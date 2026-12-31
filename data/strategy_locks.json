@@ -697,7 +697,7 @@
     "recentCloses": [],
     "holderAction": "未達第一目標前，守風險區續抱觀察。",
     "emptyAction": "空手不追高，等突破確認或回踩不破。",
-    "updatedAt": "2026-12-31 02:27:06"
+    "updatedAt": "2026-12-31 11:07:06"
   },
   "台股:1733": {
     "key": "台股:1733",
@@ -1872,7 +1872,7 @@
     "recentCloses": [],
     "holderAction": "未達第一目標前，守風險區續抱觀察。",
     "emptyAction": "空手不追高，等突破確認或回踩不破。",
-    "updatedAt": "2026-12-31 02:27:05"
+    "updatedAt": "2026-12-31 11:07:05"
   },
   "台股:2849": {
     "key": "台股:2849",
@@ -3147,7 +3147,7 @@
     "recentCloses": [],
     "holderAction": "未達第一目標前，守風險區續抱觀察。",
     "emptyAction": "空手不追高，等突破確認或回踩不破。",
-    "updatedAt": "2026-12-31 02:27:04"
+    "updatedAt": "2026-12-31 11:07:05"
   },
   "台股:3577": {
     "key": "台股:3577",
@@ -3347,7 +3347,7 @@
     "recentCloses": [],
     "holderAction": "未達第一目標前，守風險區續抱觀察。",
     "emptyAction": "空手不追高，等突破確認或回踩不破。",
-    "updatedAt": "2026-12-31 02:27:05"
+    "updatedAt": "2026-12-31 11:07:05"
   },
   "台股:3704": {
     "key": "台股:3704",
@@ -3722,7 +3722,7 @@
     "recentCloses": [],
     "holderAction": "未達第一目標前，守風險區續抱觀察。",
     "emptyAction": "空手不追高，等突破確認或回踩不破。",
-    "updatedAt": "2026-12-31 02:27:06"
+    "updatedAt": "2026-12-31 11:07:06"
   },
   "台股:4442": {
     "key": "台股:4442",
@@ -5572,7 +5572,7 @@
     "recentCloses": [],
     "holderAction": "未達第一目標前，守風險區續抱觀察。",
     "emptyAction": "空手不追高，等突破確認或回踩不破。",
-    "updatedAt": "2026-12-31 02:27:05"
+    "updatedAt": "2026-12-31 11:07:06"
   },
   "台股:6207": {
     "key": "台股:6207",
@@ -6247,7 +6247,7 @@
     "recentCloses": [],
     "holderAction": "未達第一目標前，守風險區續抱觀察。",
     "emptyAction": "空手不追高，等突破確認或回踩不破。",
-    "updatedAt": "2026-12-31 02:27:06"
+    "updatedAt": "2026-12-31 11:07:06"
   },
   "台股:6574": {
     "key": "台股:6574",
@@ -6547,7 +6547,7 @@
     "recentCloses": [],
     "holderAction": "未達第一目標前，守風險區續抱觀察。",
     "emptyAction": "空手不追高，等突破確認或回踩不破。",
-    "updatedAt": "2026-12-31 02:27:05"
+    "updatedAt": "2026-12-31 11:07:05"
   },
   "台股:6684": {
     "key": "台股:6684",
@@ -8197,7 +8197,7 @@
     "recentCloses": [],
     "holderAction": "未達第一目標前，守風險區續抱觀察。",
     "emptyAction": "空手不追高，等突破確認或回踩不破。",
-    "updatedAt": "2026-12-31 02:27:06"
+    "updatedAt": "2026-12-31 11:07:06"
   },
   "台股:9949": {
     "key": "台股:9949",
@@ -8473,6 +8473,31 @@
     "holderAction": "跌破原始停損，依紀律處理。",
     "emptyAction": "取消觀察，等待新結構。",
     "updatedAt": "2026-06-27 07:47:02"
+  },
+  "美股:CEG": {
+    "key": "美股:CEG",
+    "market": "美股",
+    "code": "CEG",
+    "name": "CEG",
+    "createdAt": "2026-12-30",
+    "originalBuyLow": 266.07,
+    "originalBuyHigh": 274.21,
+    "originalStopLoss": 266.07,
+    "originalTarget": 311.64,
+    "originalNeckline": 271.5,
+    "originalStage": "回踩確認",
+    "originalWinRate": "不適用",
+    "status": "active",
+    "createdBy": "strategy-lock-v1",
+    "trackingStatus": "策略追蹤中",
+    "currentPrice": 270.99,
+    "currentTarget": 311.64,
+    "currentStopLoss": 266.07,
+    "extensionTarget": null,
+    "recentCloses": [],
+    "holderAction": "未達第一目標前，守風險區續抱觀察。",
+    "emptyAction": "空手不追高，等突破確認或回踩不破。",
+    "updatedAt": "2026-12-31 11:07:06"
   },
   "美股:CRM": {
     "key": "美股:CRM",
