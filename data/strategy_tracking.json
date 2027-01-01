@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2027-01-01 02:42:15",
+    "updatedAt": "2027-01-01 11:17:28",
     "version": "strategy-tracking-v4",
     "activeCount": 129,
     "endedCount": 1034,
@@ -10,169 +10,9 @@
     "maxWaitingTradingDays": 15,
     "legacyLocksImported": 375,
     "legacySnapshotStocksImported": 554,
-    "lifecycleHistoriesEvaluated": 1052
+    "lifecycleHistoriesEvaluated": 1161
   },
   "records": [
-    {
-      "trackingId": "美股:CEG:2026-12-30",
-      "market": "美股",
-      "stockCode": "CEG",
-      "stockName": "CEG",
-      "firstSignalDate": "2026-12-30",
-      "strategyDataDate": "2026-12-30",
-      "trackingCreatedDate": "2026-12-30",
-      "trackingOrigin": "LEGACY_IMPORT",
-      "lastUpdateDate": "2026-12-30",
-      "endDate": null,
-      "endedAt": null,
-      "endReason": "",
-      "endPriority": null,
-      "maxHighDuringTracking": 270.99,
-      "targetHitDate": null,
-      "stopLossHitDate": null,
-      "finalTrackingStatus": null,
-      "currentProfitPct": 0.31,
-      "maxProfitPct": 0.31,
-      "result": "",
-      "trackingStatus": "PULLBACK_CONFIRM",
-      "trackingStatusText": "回踩不破，可持續追蹤",
-      "originalStrategy": {
-        "originalStage": "突破後縮量回測支撐",
-        "originalSignal": "三燈通過，只觀察。",
-        "originalNeckline": 271.5,
-        "originalWatchPrice": 270.99,
-        "originalBuyZoneLow": 266.07,
-        "originalBuyZoneHigh": 274.21,
-        "originalStopLoss": 266.07,
-        "originalTarget": 311.64,
-        "originalRiskReward": 6.0,
-        "originalSafetyScore": 60,
-        "originalMarketRegime": "NO_DATA",
-        "originalMarketRegimeImpact": "資料不足"
-      },
-      "latestStatus": {
-        "latestClose": 270.99,
-        "latestHigh": 280.58,
-        "latestLow": 267.75,
-        "latestVolume": 2413700,
-        "latestMA5": 277.44,
-        "latestMA10": 274.14,
-        "latestMA20": 258.84,
-        "latestSafetyScore": 60,
-        "latestRiskReward": 6.0,
-        "latestMarketRegime": "STOP",
-        "latestSignal": "回踩買點",
-        "adjustedSignal": "取消新進場，只保留觀察",
-        "holderAction": "只看續抱、停利或停損，不新增部位。",
-        "cashAction": "停止新進場，先保留現金。",
-        "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
-        "latestDataDate": "2026-12-30"
-      },
-      "progress": {
-        "brokeNeckline": true,
-        "closeHeldNeckline": false,
-        "inBuyZone": true,
-        "aboveBuyZoneHigh": false,
-        "pullbackHeld": true,
-        "stopBroken": false,
-        "nearTarget": false,
-        "targetHit": false,
-        "patternFailed": false,
-        "expired": false,
-        "everBrokeNeckline": true,
-        "trackingDays": 1
-      },
-      "notes": {
-        "systemNotes": [
-          {
-            "date": "2026-12-30",
-            "text": "由舊版近 5 日策略紀錄建立追蹤，原始欄位以最早一筆保存。"
-          },
-          {
-            "date": "2026-12-30",
-            "text": "已匯入舊版近 5 日策略紀錄 1 筆，原始策略維持不變。"
-          },
-          {
-            "date": "2026-12-31",
-            "text": "已匯入舊版策略鎖定資料，原始策略維持不變。"
-          },
-          {
-            "date": "2026-12-30",
-            "text": "今日重新出現新觀察訊號，但既有持股仍以原始策略為準。新策略僅供空手者參考。"
-          }
-        ],
-        "manualNote": "",
-        "legacySnapshots": [
-          {
-            "date": "2026-12-30",
-            "market": "美股",
-            "code": "CEG",
-            "name": "CEG",
-            "grade": "觀察",
-            "safeScore": 60,
-            "riskRewardRatio": 6.0,
-            "category": "突破後縮量回測支撐",
-            "close": 270.99,
-            "neckline": 271.5,
-            "buyLow": 266.07,
-            "buyHigh": 274.21,
-            "stopLoss": 266.07,
-            "target": 311.64,
-            "action": "三燈通過，只觀察。"
-          }
-        ],
-        "legacyLock": {
-          "strategyDate": "2026-12-30",
-          "market": "美股",
-          "code": "CEG",
-          "name": "CEG",
-          "originalStage": "回踩確認",
-          "originalSignal": "策略追蹤中",
-          "originalNeckline": 271.5,
-          "originalBuyLow": 266.07,
-          "originalBuyHigh": 274.21,
-          "originalStopLoss": 266.07,
-          "originalTarget": 311.64,
-          "legacyStatus": "active",
-          "trackingStatus": "策略追蹤中",
-          "updatedAt": "2026-12-31 11:07:06"
-        }
-      },
-      "trackingDates": [
-        "2026-12-30"
-      ],
-      "statusHistory": [
-        {
-          "date": "2026-12-30",
-          "status": "PULLBACK_CONFIRM",
-          "close": 270.99,
-          "latestStatus": {
-            "latestClose": 270.99,
-            "latestHigh": 280.58,
-            "latestLow": 267.75,
-            "latestVolume": 2413700,
-            "latestMA5": 277.44,
-            "latestMA10": 274.14,
-            "latestMA20": 258.84,
-            "latestSafetyScore": 60,
-            "latestRiskReward": 6.0,
-            "latestMarketRegime": "STOP",
-            "latestSignal": "回踩買點",
-            "adjustedSignal": "取消新進場，只保留觀察",
-            "holderAction": "只看續抱、停利或停損，不新增部位。",
-            "cashAction": "停止新進場，先保留現金。",
-            "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
-            "latestDataDate": "2026-12-30"
-          }
-        }
-      ],
-      "manualRemoved": false,
-      "manualRemovedAt": null,
-      "maxCloseDuringTracking": 270.99,
-      "activeStop": 266.07,
-      "exitPriceBasis": "close",
-      "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
-    },
     {
       "trackingId": "台股:1215:2026-12-22",
       "market": "台股",
@@ -28756,6 +28596,190 @@
       "manualRemovedAt": null,
       "maxCloseDuringTracking": 138.0,
       "activeStop": 131.81,
+      "exitPriceBasis": "close",
+      "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
+    },
+    {
+      "trackingId": "美股:CEG:2026-12-30",
+      "market": "美股",
+      "stockCode": "CEG",
+      "stockName": "CEG",
+      "firstSignalDate": "2026-12-30",
+      "strategyDataDate": "2026-12-30",
+      "trackingCreatedDate": "2026-12-30",
+      "trackingOrigin": "LEGACY_IMPORT",
+      "lastUpdateDate": "2026-12-31",
+      "endDate": null,
+      "endedAt": null,
+      "endReason": "",
+      "endPriority": null,
+      "maxHighDuringTracking": 270.99,
+      "targetHitDate": null,
+      "stopLossHitDate": null,
+      "finalTrackingStatus": null,
+      "currentProfitPct": -1.09,
+      "maxProfitPct": 0.31,
+      "result": "",
+      "trackingStatus": "WAIT_CONFIRM",
+      "trackingStatusText": "接近買點，等待收盤確認",
+      "originalStrategy": {
+        "originalStage": "突破後縮量回測支撐",
+        "originalSignal": "三燈通過，只觀察。",
+        "originalNeckline": 271.5,
+        "originalWatchPrice": 270.99,
+        "originalBuyZoneLow": 266.07,
+        "originalBuyZoneHigh": 274.21,
+        "originalStopLoss": 266.07,
+        "originalTarget": 311.64,
+        "originalRiskReward": 6.0,
+        "originalSafetyScore": 60,
+        "originalMarketRegime": "NO_DATA",
+        "originalMarketRegimeImpact": "資料不足"
+      },
+      "latestStatus": {
+        "latestClose": 267.2,
+        "latestHigh": 271.6,
+        "latestLow": 266.21,
+        "latestVolume": 1659000,
+        "latestMA5": 274.55,
+        "latestMA10": 275.66,
+        "latestMA20": 259.15,
+        "latestSafetyScore": 0,
+        "latestRiskReward": 3.14,
+        "latestMarketRegime": "STOP",
+        "latestSignal": "觀察",
+        "adjustedSignal": "取消新進場，只保留觀察",
+        "holderAction": "只看續抱、停利或停損，不新增部位。",
+        "cashAction": "停止新進場，先保留現金。",
+        "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
+        "latestDataDate": "2026-12-31"
+      },
+      "progress": {
+        "brokeNeckline": true,
+        "closeHeldNeckline": false,
+        "inBuyZone": true,
+        "aboveBuyZoneHigh": false,
+        "pullbackHeld": false,
+        "stopBroken": false,
+        "nearTarget": false,
+        "targetHit": false,
+        "patternFailed": false,
+        "expired": false,
+        "everBrokeNeckline": true,
+        "trackingDays": 2
+      },
+      "notes": {
+        "systemNotes": [
+          {
+            "date": "2026-12-30",
+            "text": "由舊版近 5 日策略紀錄建立追蹤，原始欄位以最早一筆保存。"
+          },
+          {
+            "date": "2026-12-30",
+            "text": "已匯入舊版近 5 日策略紀錄 1 筆，原始策略維持不變。"
+          },
+          {
+            "date": "2026-12-31",
+            "text": "已匯入舊版策略鎖定資料，原始策略維持不變。"
+          },
+          {
+            "date": "2026-12-30",
+            "text": "今日重新出現新觀察訊號，但既有持股仍以原始策略為準。新策略僅供空手者參考。"
+          }
+        ],
+        "manualNote": "",
+        "legacySnapshots": [
+          {
+            "date": "2026-12-30",
+            "market": "美股",
+            "code": "CEG",
+            "name": "CEG",
+            "grade": "觀察",
+            "safeScore": 60,
+            "riskRewardRatio": 6.0,
+            "category": "突破後縮量回測支撐",
+            "close": 270.99,
+            "neckline": 271.5,
+            "buyLow": 266.07,
+            "buyHigh": 274.21,
+            "stopLoss": 266.07,
+            "target": 311.64,
+            "action": "三燈通過，只觀察。"
+          }
+        ],
+        "legacyLock": {
+          "strategyDate": "2026-12-30",
+          "market": "美股",
+          "code": "CEG",
+          "name": "CEG",
+          "originalStage": "回踩確認",
+          "originalSignal": "策略追蹤中",
+          "originalNeckline": 271.5,
+          "originalBuyLow": 266.07,
+          "originalBuyHigh": 274.21,
+          "originalStopLoss": 266.07,
+          "originalTarget": 311.64,
+          "legacyStatus": "active",
+          "trackingStatus": "策略追蹤中",
+          "updatedAt": "2026-12-31 11:07:06"
+        }
+      },
+      "trackingDates": [
+        "2026-12-30",
+        "2026-12-31"
+      ],
+      "statusHistory": [
+        {
+          "date": "2026-12-30",
+          "status": "PULLBACK_CONFIRM",
+          "close": 270.99,
+          "latestStatus": {
+            "latestClose": 270.99,
+            "latestHigh": 280.58,
+            "latestLow": 267.75,
+            "latestVolume": 2413700,
+            "latestMA5": 277.44,
+            "latestMA10": 274.14,
+            "latestMA20": 258.84,
+            "latestSafetyScore": 60,
+            "latestRiskReward": 6.0,
+            "latestMarketRegime": "STOP",
+            "latestSignal": "回踩買點",
+            "adjustedSignal": "取消新進場，只保留觀察",
+            "holderAction": "只看續抱、停利或停損，不新增部位。",
+            "cashAction": "停止新進場，先保留現金。",
+            "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
+            "latestDataDate": "2026-12-30"
+          }
+        },
+        {
+          "date": "2026-12-31",
+          "status": "WAIT_CONFIRM",
+          "close": 267.2,
+          "latestStatus": {
+            "latestClose": 267.2,
+            "latestHigh": 271.6,
+            "latestLow": 266.21,
+            "latestVolume": 1659000,
+            "latestMA5": 274.55,
+            "latestMA10": 275.66,
+            "latestMA20": 259.15,
+            "latestSafetyScore": 0,
+            "latestRiskReward": 3.14,
+            "latestMarketRegime": "STOP",
+            "latestSignal": "觀察",
+            "adjustedSignal": "取消新進場，只保留觀察",
+            "holderAction": "只看續抱、停利或停損，不新增部位。",
+            "cashAction": "停止新進場，先保留現金。",
+            "riskWarning": "停止新進場，禁止把追蹤紀錄視為進場訊號。",
+            "latestDataDate": "2026-12-31"
+          }
+        }
+      ],
+      "manualRemoved": false,
+      "manualRemovedAt": null,
+      "maxCloseDuringTracking": 270.99,
+      "activeStop": 266.07,
       "exitPriceBasis": "close",
       "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
     },
@@ -66114,7 +66138,7 @@
       "strategyDataDate": "2026-06-12",
       "trackingCreatedDate": "2026-06-12",
       "maxCloseDuringTracking": 49.8,
-      "activeStop": 40.89,
+      "activeStop": 46.08,
       "exitPriceBasis": "close",
       "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
     },
@@ -66349,7 +66373,7 @@
       "strategyDataDate": "2026-06-04",
       "trackingCreatedDate": "2026-06-04",
       "maxCloseDuringTracking": 40.25,
-      "activeStop": 26.43,
+      "activeStop": 34.61,
       "exitPriceBasis": "close",
       "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
     },
@@ -69232,7 +69256,7 @@
       "strategyDataDate": "2026-07-06",
       "trackingCreatedDate": "2026-07-06",
       "maxCloseDuringTracking": 23.72,
-      "activeStop": 18.33,
+      "activeStop": 22.56,
       "exitPriceBasis": "close",
       "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
     },
@@ -70937,7 +70961,7 @@
       "strategyDataDate": "2026-07-13",
       "trackingCreatedDate": "2026-07-13",
       "maxCloseDuringTracking": 26.18,
-      "activeStop": 16.05,
+      "activeStop": 23.29,
       "exitPriceBasis": "close",
       "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
     },
@@ -74099,7 +74123,7 @@
       "strategyDataDate": "2026-06-16",
       "trackingCreatedDate": "2026-06-16",
       "maxCloseDuringTracking": 242.0,
-      "activeStop": 182.84,
+      "activeStop": 218.4,
       "exitPriceBasis": "close",
       "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
     },
@@ -207760,7 +207784,7 @@
       "manualRemoved": false,
       "manualRemovedAt": null,
       "maxCloseDuringTracking": 93.6,
-      "activeStop": 81.7,
+      "activeStop": 89.86,
       "exitPriceBasis": "close",
       "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
     },
@@ -221928,7 +221952,7 @@
       "manualRemoved": false,
       "manualRemovedAt": null,
       "maxCloseDuringTracking": 33.9,
-      "activeStop": 29.66,
+      "activeStop": 30.72,
       "exitPriceBasis": "close",
       "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
     },
@@ -222171,7 +222195,7 @@
       "manualRemoved": false,
       "manualRemovedAt": null,
       "maxCloseDuringTracking": 87.3,
-      "activeStop": 76.8,
+      "activeStop": 83.81,
       "exitPriceBasis": "close",
       "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
     },
@@ -256990,7 +257014,7 @@
       "manualRemoved": false,
       "manualRemovedAt": null,
       "maxCloseDuringTracking": 75.3,
-      "activeStop": 65.76,
+      "activeStop": 70.37,
       "exitPriceBasis": "close",
       "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
     },
@@ -275530,7 +275554,7 @@
       "manualRemoved": false,
       "manualRemovedAt": null,
       "maxCloseDuringTracking": 32.7,
-      "activeStop": 25.06,
+      "activeStop": 27.55,
       "exitPriceBasis": "close",
       "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
     },
@@ -277057,7 +277081,7 @@
       "manualRemoved": false,
       "manualRemovedAt": null,
       "maxCloseDuringTracking": 36.9,
-      "activeStop": 29.6,
+      "activeStop": 32.35,
       "exitPriceBasis": "close",
       "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
     },
@@ -278287,7 +278311,7 @@
       "manualRemoved": false,
       "manualRemovedAt": null,
       "maxCloseDuringTracking": 26.0,
-      "activeStop": 22.15,
+      "activeStop": 24.24,
       "exitPriceBasis": "close",
       "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
     },
@@ -280743,7 +280767,7 @@
       "manualRemoved": false,
       "manualRemovedAt": null,
       "maxCloseDuringTracking": 77.4,
-      "activeStop": 67.58,
+      "activeStop": 74.3,
       "exitPriceBasis": "close",
       "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
     },
@@ -282600,7 +282624,7 @@
       "manualRemoved": false,
       "manualRemovedAt": null,
       "maxCloseDuringTracking": 12.15,
-      "activeStop": 10.61,
+      "activeStop": 11.66,
       "exitPriceBasis": "close",
       "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
     },
@@ -288502,7 +288526,7 @@
       "manualRemoved": false,
       "manualRemovedAt": null,
       "maxCloseDuringTracking": 208.5,
-      "activeStop": 186.72,
+      "activeStop": 200.16,
       "exitPriceBasis": "close",
       "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
     },
@@ -290949,7 +290973,7 @@
       "manualRemoved": false,
       "manualRemovedAt": null,
       "maxCloseDuringTracking": 213.5,
-      "activeStop": 188.64,
+      "activeStop": 204.96,
       "exitPriceBasis": "close",
       "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
     },
@@ -291370,7 +291394,7 @@
       "manualRemoved": false,
       "manualRemovedAt": null,
       "maxCloseDuringTracking": 94.0,
-      "activeStop": 82.08,
+      "activeStop": 90.24,
       "exitPriceBasis": "close",
       "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
     },
@@ -291680,7 +291704,7 @@
       "manualRemoved": false,
       "manualRemovedAt": null,
       "maxCloseDuringTracking": 111.0,
-      "activeStop": 92.71,
+      "activeStop": 106.56,
       "exitPriceBasis": "close",
       "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
     },
@@ -291888,7 +291912,7 @@
       "manualRemoved": false,
       "manualRemovedAt": null,
       "maxCloseDuringTracking": 10.05,
-      "activeStop": 8.77,
+      "activeStop": 9.65,
       "exitPriceBasis": "close",
       "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
     },
@@ -292355,7 +292379,7 @@
       "manualRemoved": false,
       "manualRemovedAt": null,
       "maxCloseDuringTracking": 120.0,
-      "activeStop": 108.48,
+      "activeStop": 115.2,
       "exitPriceBasis": "close",
       "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
     },
@@ -292636,7 +292660,7 @@
       "manualRemoved": false,
       "manualRemovedAt": null,
       "maxCloseDuringTracking": 260.5,
-      "activeStop": 227.52,
+      "activeStop": 248.64,
       "exitPriceBasis": "close",
       "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
     },
@@ -293235,7 +293259,7 @@
       "manualRemoved": false,
       "manualRemovedAt": null,
       "maxCloseDuringTracking": 138.5,
-      "activeStop": 127.68,
+      "activeStop": 132.96,
       "exitPriceBasis": "close",
       "trailingStopRule": "收盤相對進場價上漲 10% 後，有效停損上移到收盤價的 96%，只升不降；當日仍用上移前的停損判斷。目標與停損都以收盤價判斷。"
     }
