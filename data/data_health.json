@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2027-01-01T03:17:35+00:00",
+    "updatedAt": "2027-01-01T15:25:03+00:00",
     "status": "WARNING",
     "errorCount": 0,
     "warningCount": 1,
@@ -10,7 +10,7 @@
     "twStocks": {
       "market": "台股",
       "status": "WARNING",
-      "updatedAt": "2027-01-01T11:16:13.798119+08:00",
+      "updatedAt": "2027-01-01T23:22:59.206519+08:00",
       "lastTradingDate": "2026-12-31",
       "completenessPct": 100.0,
       "rowCount": 1864,
@@ -31,7 +31,7 @@
     "usStocks": {
       "market": "美股",
       "status": "HEALTHY",
-      "updatedAt": "2027/01/01 11:16:20 CST",
+      "updatedAt": "2027/01/01 23:23:07 CST",
       "lastTradingDate": "2026-12-31",
       "completenessPct": 100.0,
       "rowCount": 69,
@@ -42,7 +42,7 @@
     },
     "disposition": {
       "status": "HEALTHY",
-      "updatedAt": "2027-01-01T11:16:29+08:00",
+      "updatedAt": "2027-01-01T23:23:21+08:00",
       "recordCount": 1864,
       "sourceHealth": {
         "TWSE": true,
